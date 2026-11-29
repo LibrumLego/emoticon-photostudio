@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://librumlego.github.io/emoticon-photostudio/sitemap.xml
