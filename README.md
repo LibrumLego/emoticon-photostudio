@@ -2,7 +2,7 @@
 
 카카오톡 이모티콘 PNG를 제안하기 전에 점검하는 무료 웹 도구예요. 이미지는 서버로 전송되지 않고 브라우저 안에서만 처리돼요.
 
-**사이트:** https://librumlego.github.io/emoticon-photostudio/ · 예시 바로 보기: https://librumlego.github.io/emoticon-photostudio/?demo
+**사이트:** https://emoticonphoto.com/ · 예시 바로 보기: https://emoticonphoto.com/?demo
 
 ## 기능
 - **규격 검수:** 개수, 크기, 용량, 형식, 빈칸, 투명 배경(흰색·둥근 네모 판 포함), 움직이는 WebP의 개수와 프레임 수를 확인해요. 그림 뒤에는 투명 표시용 바둑판 무늬가 깔려요. 이것이 규격 위반이고 빨강으로 표시해요.
