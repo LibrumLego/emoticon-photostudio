@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 방문·사용 통계를 위한 https://gateway.umami.is 연결만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f5FjOea2hnPemLircsTBqXqezT+m+TCCG82a1U60VnU='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KfXt0Zlj/Om7Sjt9SP0RN+Iu8KwJDi+vK6eRq464wV8='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 사진관 · 이모티콘 제안 전 검수</title>
@@ -349,7 +349,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
         <p class="muted hint" id="hint0"></p>
         <p class="muted disc">카카오와 관련 없는 개인 도구예요. 카카오 이모티콘 스튜디오의 공식 검수가 아니에요.</p>
         <p class="muted disc">올린 파일은 이 브라우저 안에서만 열고, 저장하거나 서버로 보내지 않아요. 창을 닫으면 사라져요. 방문 수 같은 숫자만 익명으로 세요(Umami).</p>
-        <details class="guide">
+        <details class="guide" id="howto">
           <summary>사용법·표시 보는 법</summary>
           <ul class="notes">
             <li><svg class="i"><use href="#i-ok"/></svg><span><b>빨강 표시(손볼 칸):</b> 규격 위반이에요(크기·용량·형식·빈칸·투명 배경 아님·프레임). 제안 전에 고쳐 주세요.</span></li>
@@ -433,7 +433,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
 <footer>
   <span>이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요</span>
   <span>테마 색과 표시 크기는 실제 카톡을 비슷하게 맞춘 값이에요</span>
-  <!--email_off--><a href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의 (hello@emoticonphoto.com)</a><!--/email_off-->
+  <!--email_off--><a id="contactLink" href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의 (hello@emoticonphoto.com)</a><!--/email_off-->
   <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
 </footer>
 
@@ -492,10 +492,10 @@ const kbText = kb => kb >= 1024 ? (kb / 1024).toFixed(2) + 'MB' : kb.toFixed(1) 
 const limitText = () => K().maxKB >= 1024 ? (K().maxKB / 1024) + 'MB' : K().maxKB + 'KB';
 
 /* ===== 익명 사용 통계 (Umami Cloud) =====
-   보내는 것: 방문 1회, upload(kind·파일 개수 구간·sheet·switched), sample(kind), tab(tab), print.
-   파일 이름, 이미지, 크기·용량 숫자, 검사 결과는 보내지 않아요. 외부 스크립트 없이 여기서 직접 보내요. */
+   보내는 것: 방문 1회, upload(kind·파일 개수 구간·sheet·switched), sample(kind), tab(tab), print, guide(part), contact, filter(filter), skin(mode), scene(scene).
+   파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요. 외부 스크립트 없이 여기서 직접 보내요. */
 const UMAMI = { website: 'c2701a57-300d-43ba-8bb2-024a4d6f359f', endpoint: 'https://gateway.umami.is/api/send', hosts: ['emoticonphoto.com', 'librumlego.github.io'] };
-const tabSeen = new Set();
+const onceSeen = new Set();
 function trackOn() {
   try {
     if (!UMAMI.hosts.includes(location.hostname)) return false;      // 로컬이나 파일로 연 경우는 보내지 않아요
@@ -514,6 +514,11 @@ function track(name, data) {
     fetch(UMAMI.endpoint, { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json', 'x-umami-website-id': UMAMI.website, 'x-umami-hostname': location.hostname }, body: JSON.stringify({ type: 'event', payload }) }).catch(() => {});
   } catch {}
 }
+function trackOnce(key, name, data) {
+  if (onceSeen.has(key)) return;
+  onceSeen.add(key);
+  track(name, data);
+}
 const fileBand = n => n === 1 ? '1' : n <= 10 ? '2-10' : n <= 50 ? '11-50' : '51+';
 
 /* ===== 화면 전환 ===== */
@@ -530,7 +535,7 @@ function go(v) {
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (v === 'look') drawLook();
   if (v === 'themes') drawThemes();
-  if ((v === 'look' || v === 'themes') && !tabSeen.has(v)) { tabSeen.add(v); track('tab', { tab: v }); }
+  if (v === 'look' || v === 'themes') trackOnce('tab:' + v, 'tab', { tab: v });
   scrollTo({ top: 0 });
 }
 
@@ -575,6 +580,9 @@ document.addEventListener('drop', e => {
   e.dataTransfer.files.length && ingest([...e.dataTransfer.files]);
 });
 $('#printBtn').onclick = () => { track('print'); drawLook(); print(); };
+$('#howto').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:howto', 'guide', { part: 'howto' }); });
+$('#guide').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:spec', 'guide', { part: 'spec' }); });
+$('#contactLink').onclick = () => trackOnce('contact', 'contact');
 
 function showIntake() {
   ++requestId; loading = false; itemsVer++;
@@ -1044,7 +1052,11 @@ $('#prints').onclick = e => {
   drawInspector();
   if (matchMedia('(max-width:1180px)').matches) $('#inspector').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
-$('#night').onchange = () => $('#prints').classList.toggle('night', $('#night').checked);
+$('#night').onchange = () => {
+  const on = $('#night').checked;
+  $('#prints').classList.toggle('night', on);
+  if (on) trackOnce('filter:night', 'filter', { filter: 'night' });
+};
 $('#onlyBad').onchange = () => {
   const only = $('#onlyBad').checked;
   const btns = $('#prints').children;
@@ -1052,6 +1064,7 @@ $('#onlyBad').onchange = () => {
     const it = items[i];
     btns[i].style.visibility = (only && !it.bad.length && !it.note.length && !it.changed) ? 'hidden' : '';
   }
+  if (only) trackOnce('filter:only_bad', 'filter', { filter: 'only_bad' });
 };
 
 // 출력 시트 안에서만 원본(축소)을 더 작게 그려요. 접수 미리보기와 실제 크기 탭은 VIEW를 그대로 써요
@@ -1606,7 +1619,7 @@ document.addEventListener('change', async e => {
   const image = new Image(); image.src = url;
   try {
     await image.decode();
-    if (id === photoRequest) { setWallpaper(url, '배경 사진을 적용했어요.'); return; }
+    if (id === photoRequest) { setWallpaper(url, '배경 사진을 적용했어요.'); trackOnce('skin:photo', 'skin', { mode: 'photo' }); return; }
   } catch {
     if (id === photoRequest) document.querySelectorAll('[data-photo-status]').forEach(el => el.textContent = '사진을 열 수 없어요. 다른 이미지로 시도해 주세요.');
   }
@@ -1653,22 +1666,23 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-photo-pick]')) { e.target.closest('.skinp').querySelector('[data-photo]').click(); return; }
   if (e.target.closest('[data-photo-clear]')) { photoRequest++; setWallpaper('', '배경색으로 돌아왔어요.'); return; }
   if (sw || ph) { photoRequest++; setWallpaper('', ''); }
-  if (sw) skin = { ...PRESETS[+sw.dataset.sw] };
-  else if (tone) skin = tone.dataset.tone === 'dark' ? darkOf(skin) : lightOf(skin);
-  else if (ph) skin = { ...PRESETS[+ph.dataset.sk] };
+  if (sw) { skin = { ...PRESETS[+sw.dataset.sw] }; trackOnce('skin:preset', 'skin', { mode: 'preset' }); }
+  else if (tone) { skin = tone.dataset.tone === 'dark' ? darkOf(skin) : lightOf(skin); trackOnce('skin:tone', 'skin', { mode: 'tone' }); }
+  else if (ph) { skin = { ...PRESETS[+ph.dataset.sk] }; trackOnce('skin:preset', 'skin', { mode: 'preset' }); }
   else return;
   applySkin();
   if (focused) $(`.phone[data-sk="${ph.dataset.sk}"] .phone-pick`)?.focus({ preventScroll: true });
 });
-document.addEventListener('input', e => { const i = e.target.closest('[data-ck]'); if (!i) return; if (i.dataset.ck === 'bg') { photoRequest++; setWallpaper('', ''); } skin[i.dataset.ck] = i.value; applySkin(); });
+document.addEventListener('input', e => { const i = e.target.closest('[data-ck]'); if (!i) return; if (i.dataset.ck === 'bg') { photoRequest++; setWallpaper('', ''); } skin[i.dataset.ck] = i.value; trackOnce('skin:color', 'skin', { mode: 'color' }); applySkin(); });
 const SCENES = {
   '연인': [['other', '오늘 회사 너무 힘들었어'], ['mine', '헐 고생했어'], ['other', '맛있는 거 사줘'], ['mine', ''], ['other', '고마워!!'], ['mine', '잘 자 내일 봐']],
   '친구 단톡': [['other', '이번 주 토요일 다들 시간 돼?'], ['mine', '나 완전 콜'], ['other', '아 나 그날 알바'], ['mine', ''], ['other', '대신 다음엔 내가 쏠게'], ['mine', '오 진짜?']],
   '회사': [['other', '자료 공유드렸습니다'], ['mine', '확인했습니다 감사합니다'], ['other', '수정 사항 있으면 말씀 주세요'], ['mine', ''], ['other', '내일 회의 10시입니다'], ['mine', '넵 알겠습니다']],
 };
+const SCENE_CODE = { '연인': 'couple', '친구 단톡': 'group', '회사': 'work' };
 let scene = '연인';
 $('#scenes').innerHTML = Object.keys(SCENES).map(s => `<button data-s="${s}" aria-pressed="${s === scene}">${s}</button>`).join('');
-$('#scenes').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; scene = b.dataset.s; $('#scenes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawThemes(); };
+$('#scenes').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; if (b.dataset.s !== scene) trackOnce('scene:' + SCENE_CODE[b.dataset.s], 'scene', { scene: SCENE_CODE[b.dataset.s] }); scene = b.dataset.s; $('#scenes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawThemes(); };
 let themesKey = '', themesLines = null;
 function drawThemes() {
   const box = $('#phones');

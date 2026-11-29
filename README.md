@@ -39,9 +39,9 @@
 - **테스트 이미지**는 `qa/`나 `_test/`에 두고 커밋하지 않아요(`.gitignore`에 있어요).
 
 ## 익명 통계 (Umami Cloud)
-방문 수 같은 숫자만 익명으로 세요. 파일 이름, 이미지, 크기·용량 숫자, 검사 결과는 보내지 않아요.
-- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo` 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리, 페이지를 열 때마다 각 탭의 첫 선택 1회), `print`
+방문 수와 기능 사용 횟수만 익명으로 세요. 파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요.
+- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo` 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리), `print`, `guide`(사용법 또는 종류별 안내 펼치기), `contact`(문의 링크 클릭), `filter`(검정 배경 또는 표시가 있는 칸만 켜기), `skin`(대화방 색 견본·밝기·직접 고르기·배경 사진 적용), `scene`(대화 상황 전환) — `tab`·`guide`·`contact`·`filter`·`skin`·`scene`은 페이지를 열 때마다 항목당 첫 1회만 보내요.
 - **안 보내는 경우:** 로컬이나 파일로 연 경우, 브라우저의 Do Not Track 또는 Global Privacy Control이 켜진 경우, 주소에 `?notrack`이 있는 경우
 - **운영자 자기 방문 제외:** 주소 끝에 `?notrack`을 붙이면 그 주소로 연 페이지에서는 보내지 않아요.
 - 보내는 주소는 `https://gateway.umami.is/api/send` 하나예요. 외부 추적 스크립트는 넣지 않아요.
-- 요청에는 이 사이트의 Umami 사이트 ID(`website`, `x-umami-website-id` 헤더)와 호스트 헤더가 함께 가고, 쿠키는 보내지 않아요(`credentials: 'omit'`). 종류와 탭 값은 영어 코드(`mini`·`still`·`anim`·`large`, `look`·`themes`)로 보내요.
+- 요청에는 이 사이트의 Umami 사이트 ID(`website`, `x-umami-website-id` 헤더)와 호스트 헤더가 함께 가고, 쿠키는 보내지 않아요(`credentials: 'omit'`). 이벤트 값은 모두 고정 영어 코드(`mini`·`still`·`anim`·`large`, `look`·`themes`, `howto`·`spec`, `night`·`only_bad`, `preset`·`tone`·`color`·`photo`, `couple`·`group`·`work`)로 보내요.
