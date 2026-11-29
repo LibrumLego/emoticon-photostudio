@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 방문·사용 통계를 위한 https://gateway.umami.is 연결만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KfXt0Zlj/Om7Sjt9SP0RN+Iu8KwJDi+vK6eRq464wV8='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LxMEN6Z1OsX85eI+Vjp52ql+EIY9TNmtDJ0BJhyT8B0='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 사진관 · 이모티콘 제안 전 검수</title>
@@ -258,6 +258,8 @@ body.dragging #veil{display:grid}
 
 .empty-tab{padding:48px 24px;text-align:center;color:var(--ink-2)}
 .empty-tab .btn{margin-top:14px}
+.print.fhide{visibility:hidden}
+.filter-empty{padding:28px 16px;text-align:center;margin:0}
 
 footer{max-width:1320px;margin:0 auto;padding:6px 20px 36px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sky-ink)}
 footer a{color:var(--navy);text-underline-offset:3px}
@@ -269,15 +271,19 @@ footer a{color:var(--navy);text-underline-offset:3px}
 @media (max-width:760px){
   .top-in{gap:10px}
   .tabs{order:3;width:100%;overflow-x:auto}
-  .tabs button{flex:none}
+  .tabs button{flex:none;padding:7px 12px;font-size:13.5px}
   .intake{grid-template-columns:1fr;padding:26px 20px}
   .desk{grid-template-columns:1fr}
   .rail{position:static;max-height:none;overflow:visible}
   .prints{--cols:3 !important;gap:8px;padding:10px}
   .sheet-row{gap:14px;flex-wrap:wrap}
 }
+@media (max-width:420px){
+  .top-in{padding:10px 14px}
+  .tabs button{padding:7px 10px;font-size:13px}
+}
 @media print{
-  .top,.rail .printout,.reload,.tabs,.kinds,footer,#v-themes,.skin-slot,.board-head .toggle{display:none !important}
+  .top,.rail .printout,.reload,.tabs,.kinds,footer,#v-themes,.skin-slot,.board-head .toggle,.filter-empty{display:none !important}
   body,html{background:#fff}
   .view{display:block !important}
   .desk{grid-template-columns:1fr}
@@ -286,7 +292,8 @@ footer a{color:var(--navy);text-underline-offset:3px}
   .card{box-shadow:none;border:1px solid var(--line)}
   .rail,.inspector,.panel,.pair,.print{break-inside:avoid}
   .receipt .row{padding:6px 0}
-  .prints{--cols:6 !important}
+  .prints{--cols:6 !important;display:grid !important}
+  .prints .print.fhide{visibility:visible !important}
   .board-head,.panel > h2{break-after:avoid}
   /* 결과가 나타나는 중에 인쇄해도 모든 칸이 다 찍히게 해요. 다크모드 띠·말풍선 색은 배경 인쇄가 꺼져 있어도 남겨요 */
   .print.dev .face{animation:none !important}
@@ -391,6 +398,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
           <label class="toggle"><input type="checkbox" id="night"> 검정 배경</label>
           <label class="toggle"><input type="checkbox" id="onlyBad"> 표시가 있는 칸만</label>
         </div>
+        <p class="muted filter-empty" id="filterEmpty" hidden>표시가 있는 칸이 없어요.</p>
         <div class="prints" id="prints"></div>
         <p class="muted checker-note">바둑판 무늬는 투명한 부분이에요. 흰색이나 다른 색으로 칠한 배경은 무늬를 가려서 바로 보여요.</p>
       </section>
@@ -490,6 +498,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const kbText = kb => kb >= 1024 ? (kb / 1024).toFixed(2) + 'MB' : kb.toFixed(1) + 'KB';
 const limitText = () => K().maxKB >= 1024 ? (K().maxKB / 1024) + 'MB' : K().maxKB + 'KB';
+const kbAtLimit = kb => kbText(kb) === kbText(K().maxKB);
+const kbVal = (kb, over) => over && kbAtLimit(kb) ? limitText() + ' 초과' : kbText(kb);
 
 /* ===== 익명 사용 통계 (Umami Cloud) =====
    보내는 것: 방문 1회, upload(kind·파일 개수 구간·sheet·switched), sample(kind), tab(tab), print, guide(part), contact, filter(filter), skin(mode), scene(scene).
@@ -580,6 +590,7 @@ document.addEventListener('drop', e => {
   e.dataTransfer.files.length && ingest([...e.dataTransfer.files]);
 });
 $('#printBtn').onclick = () => { track('print'); drawLook(); print(); };
+window.addEventListener('beforeprint', () => { if (items.length) drawLook(); });
 $('#howto').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:howto', 'guide', { part: 'howto' }); });
 $('#guide').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:spec', 'guide', { part: 'spec' }); });
 $('#contactLink').onclick = () => trackOnce('contact', 'contact');
@@ -745,7 +756,7 @@ function webpInfo(buf) {
     if (tag === 'ANMF') frames++;
     o += 8 + size + (size & 1);
   }
-  return { animated: anim || flag, frames: Math.max(frames, 1) };
+  return { animated: (anim || flag) && frames > 1, frames: Math.max(frames, 1) };
 }
 // 가능하면 마지막 장면을 꺼내요 (ImageDecoder가 없거나 실패하면 null → 첫 장면으로 검사)
 async function lastFrame(buf) {
@@ -927,7 +938,7 @@ function sayProblem(key, it) {
     open: it.huge ? ['너무 큰 파일이라 열지 않았어요', '가로·세로 4096px, 20MB 이하로 줄여 주세요.'] : ['열 수 없는 파일이에요', '이미지 파일이 맞는지, 손상되지 않았는지 확인해 주세요.'],
     type: [`${it.type.toUpperCase() || '이 형식'} 파일은 받지 않아요`, `${k.types.join('/').toUpperCase()}로 저장해 주세요.`],
     size: [`크기가 ${it.w}×${it.h}px이에요`, `${k.dims.map(d => d.join('×')).join(' / ')}px로 맞춰 주세요.`],
-    weight: [`용량이 ${kbText(it.kb)}예요`, `${limitText()} 이하로 줄여 주세요.`],
+    weight: [kbAtLimit(it.kb) ? `용량이 ${limitText()}를 조금 넘어요` : `용량이 ${kbText(it.kb)}예요`, `${limitText()} 이하로 줄여 주세요.`],
     blank: ['그림이 없는 빈칸이에요', '그림을 넣거나 칸을 빼 주세요.'],
     frames: [`프레임이 ${it.frames}개예요`, `${k.motion ? k.motion.maxFrames : 24}프레임 이하로 줄여 주세요.`],
     square: ['배경이 칠해져 있어요', '이모티콘 스튜디오 안내서는 배경을 투명하게 만들라고 해요.'],
@@ -988,7 +999,7 @@ function drawReceipt() {
     ['개수', !diff, `${items.length} / ${k.need}`, diff > 0 ? `${diff}개 더 필요해요` : diff < 0 ? `${-diff}개 많아요` : ''],
     ['파일 형식', !bad, bad ? `${bad}개` : '통과', n('open') ? `열 수 없는 파일 ${n('open')}개 포함` : ''],
     ['크기', !n('size'), n('size') ? `${n('size')}개` : '통과'],
-    ['용량', !n('weight'), kbText(maxKb), `최대 ${limitText()}`],
+    ['용량', !n('weight'), kbVal(maxKb, n('weight') > 0), `최대 ${limitText()}`],
     ['빈칸', !n('blank'), n('blank') ? `${n('blank')}칸` : '없음'],
     ['투명 배경', !n('square'), n('square') ? `${n('square')}칸` : '통과', n('square') ? '안내서는 배경을 투명하게 만들라고 해요' : ''],
   ];
@@ -1012,6 +1023,13 @@ function printMarks(it) {
   return tags.slice(0, 2).map(([t, c]) => `<span${c ? ` class="${c}"` : ''}>${t}</span>`).join('')
     + (tags.length > 2 ? `<span class="more">+${tags.length - 2}</span>` : '');
 }
+function syncFilterEmpty() {
+  const only = $('#onlyBad').checked;
+  const shown = [...$('#prints').children].some(b => !b.classList.contains('fhide'));
+  const empty = only && items.length > 0 && !shown;
+  $('#filterEmpty').hidden = !empty;
+  $('#prints').hidden = empty;
+}
 function drawPrints(develop) {
   const box = $('#prints');
   // 데스크톱은 네 종류 모두 한 줄 6칸이에요 (760px 이하는 CSS에서 3칸)
@@ -1026,16 +1044,17 @@ function drawPrints(develop) {
   $('#retakeCount').className = 'chip ' + (bad || issues.length ? 'retake' : 'pass');
   $('#noteCount').textContent = `참고 ${noted}`; $('#noteCount').hidden = !noted;
   box.innerHTML = items.map((it, i) => {
-    // 「표시가 있는 칸만」: 위반·참고·바뀜이 있는 칸은 남기고 나머지는 자리만 남겨요
+    // 「표시가 있는 칸만」: 위반·참고·바뀜이 있는 칸은 남기고 나머지는 자리만 남겨요 (인쇄에서는 CSS로 전부 보여요)
     const hide = only && !it.bad.length && !it.note.length && !it.changed;
     // 전체 목록은 aria-label에 있어요
     const detail = (it.bad.length ? `, 손볼 것: ${it.bad.map(b => SHORT[b]).join(', ')}` : '')
       + (it.note.length ? `, 참고: ${it.note.map(b => SHORT[b]).join(', ')}` : '') || ', 통과';
-    return `<button class="print${it.bad.length ? ' bad' : ''}${develop ? ' dev' : ''}" style="--n:${i}${hide ? ';visibility:hidden' : ''}" data-i="${i}" aria-pressed="${i === selected}" aria-label="${it.no}번 칸${detail}">
+    return `<button class="print${it.bad.length ? ' bad' : ''}${develop ? ' dev' : ''}${hide ? ' fhide' : ''}" style="--n:${i}" data-i="${i}" aria-pressed="${i === selected}" aria-label="${it.no}번 칸${detail}">
       <div class="face">${it.src ? `<img src="${it.src}" decoding="async" alt="">` : ''}</div>
       <span class="no">${it.no}</span>
       <span class="mark">${printMarks(it)}</span></button>`;
   }).join('');
+  syncFilterEmpty();
 }
 $('#prints').onclick = e => {
   const b = e.target.closest('.print'); if (!b) return;
@@ -1047,7 +1066,7 @@ $('#prints').onclick = e => {
   if (it.changed) {
     it.changed = false;
     b.querySelector('.mark').innerHTML = printMarks(it);
-    if ($('#onlyBad').checked && !it.bad.length && !it.note.length) b.style.visibility = 'hidden';
+    if ($('#onlyBad').checked && !it.bad.length && !it.note.length) { b.classList.add('fhide'); syncFilterEmpty(); }
   }
   drawInspector();
   if (matchMedia('(max-width:1180px)').matches) $('#inspector').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1062,8 +1081,9 @@ $('#onlyBad').onchange = () => {
   const btns = $('#prints').children;
   for (let i = 0; i < btns.length; i++) {
     const it = items[i];
-    btns[i].style.visibility = (only && !it.bad.length && !it.note.length && !it.changed) ? 'hidden' : '';
+    btns[i].classList.toggle('fhide', only && !it.bad.length && !it.note.length && !it.changed);
   }
+  syncFilterEmpty();
   if (only) trackOnce('filter:only_bad', 'filter', { filter: 'only_bad' });
 };
 
@@ -1096,7 +1116,7 @@ function drawInspector() {
     ${it.src ? `<div class="sheet-row">${sheetRow(it, false)}</div><div class="sheet-row dark">${sheetRow(it, true)}</div>` : ''}
     <div class="facts">
       <div class="row"><span>크기</span><span class="${it.problems.size ? 'bad' : ''}">${it.broken ? '알 수 없음' : `${it.w}×${it.h}px`}</span></div>
-      <div class="row"><span>용량</span><span class="${it.problems.weight ? 'bad' : ''}">${kbText(it.kb)}</span></div>
+      <div class="row"><span>용량</span><span class="${it.problems.weight ? 'bad' : ''}">${kbVal(it.kb, !!it.problems.weight)}</span></div>
       <div class="row"><span>형식</span><span class="${it.problems.type ? 'bad' : ''}">${esc(it.type.toUpperCase())}${format}</span></div>
       ${rest}
     </div>
