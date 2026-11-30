@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qtEo+X1fFyGe5+oc0nUznTSSMF90qR5d2GUyAFMusXQ='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pT2xwXZpLQdNiNkza7PwhROx7zYD7haQP8yiKsCtqL0='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -116,8 +116,33 @@ h1,h2,h3{letter-spacing:-.03em;margin:0}
 .chip.note{background:var(--note-bg);color:var(--note)}
 
 /* 접수(빈 화면) */
-.intake{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:44px;align-items:center}
-.intake h1{font-size:clamp(28px,3.4vw,42px);line-height:1.25;color:var(--navy);margin:14px 0 14px}
+.intake{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:44px;align-items:start}
+.intake h1{font-size:clamp(28px,3.4vw,42px);line-height:1.25;color:var(--navy);margin:0 0 18px}
+.intake-main{min-width:0}
+.spec-sum{margin:16px 0 22px;border-radius:12px;background:var(--sky);padding:10px 14px;max-width:34em}
+.spec-sum summary{cursor:pointer;display:flex;gap:6px 12px;align-items:baseline;justify-content:space-between;font-size:14px;color:var(--ink-2);list-style:none}
+.spec-sum summary::-webkit-details-marker{display:none}
+.sum-text{font-weight:700;color:var(--navy);min-width:0}
+.sum-more{flex:none;font-size:13px;font-weight:700;color:var(--sky-ink);text-decoration:underline;text-underline-offset:3px}
+.spec-sum[open] .sum-more::after{content:" 접기"}
+.spec-body{margin-top:10px}
+.spec-body h3{font-size:13px;color:var(--navy);margin:10px 0 6px}
+.spec-body .notes{margin:0 0 4px;gap:6px}
+.spec-body .notes li{font-size:13px}
+.spec-body .src{margin:8px 0 0;font-size:12px}
+.drop-hint{margin:10px 0 0;font-size:13px}
+.privacy-line{display:flex;gap:6px;align-items:center;margin:16px 0 0;font-size:13px;color:var(--sky-ink)}
+.privacy-line svg{flex:none}
+.linkbtn{border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.demo-label{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--navy)}
+.demo-stage{flex:1;min-height:0;display:flex;gap:12px;align-items:stretch}
+.demo-stage #demo{min-width:0}
+.demo-sheet{flex:none;width:148px;align-self:flex-end;background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 2px rgba(29,43,58,.06),0 6px 16px rgba(29,43,58,.1);display:grid;gap:8px}
+.demo-sheet h4{margin:0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--navy)}
+.sheet-cell{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;font-size:11px;color:var(--ink-2)}
+.sheet-cell .pic{width:44px;height:44px;border-radius:8px;background:repeating-conic-gradient(#eef3f8 0 25%,#fff 0 50%) 0 0/12px 12px;display:grid;place-items:center}
+.sheet-cell>span:last-child{display:grid;gap:3px;justify-items:start}.sheet-cell .chip{font-size:11px;padding:2px 7px;line-height:1.35;white-space:nowrap}
+.sheet-note{margin:0;font-size:11px;color:var(--sky-ink)}
 .intake p.lead{font-size:16px;color:var(--ink-2);margin:0 0 26px;max-width:34em}
 .intake .acts{display:flex;gap:10px;flex-wrap:wrap}
 .intake .hint{margin-top:14px}
@@ -163,7 +188,7 @@ h1,h2,h3{letter-spacing:-.03em;margin:0}
 .dm-tag{display:inline-flex;align-items:center;gap:5px;align-self:center;font-size:12px;font-weight:700;color:var(--navy);background:#fff;border-radius:999px;padding:4px 9px}
 .dm-tag::before{content:"";border-left:7px solid var(--navy);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
 .dm-cap{flex:none;margin:0;font-size:12px;line-height:1.4;color:var(--sky-ink);text-align:center}
-@media (max-width:760px){.demo{height:460px;padding:14px}}
+@media (max-width:760px){.demo{height:auto;padding:14px}.demo-stage{flex-direction:column}.demo-stage #demo{flex:none;height:380px}.demo-sheet{width:auto;align-self:stretch;grid-template-columns:repeat(3,minmax(0,1fr))}.demo-sheet h4,.sheet-note{grid-column:1/-1}.sheet-cell{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .err{margin:14px 0 0;color:var(--retake);font-weight:600;white-space:pre-line}
 .errbar{background:var(--retake-bg);border-radius:var(--radius);padding:12px 16px;margin:0 0 14px;color:var(--retake);font-weight:600;white-space:pre-line}
 .notes{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;max-width:36em}
@@ -272,6 +297,7 @@ body.dragging #veil{display:grid}
 /* 테마 갤러리 */
 .scene{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;margin-bottom:16px}
 .phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.phones .empty-tab{grid-column:1/-1}
 .phone{background:var(--paper);border-radius:22px;padding:8px;box-shadow:var(--shadow)}
 .phone[data-sk]{position:relative}
 .phone-pick{position:absolute;inset:0;border:0;border-radius:inherit;background:transparent;cursor:pointer}
@@ -288,6 +314,7 @@ body.dragging #veil{display:grid}
 
 .empty-tab{padding:48px 24px;text-align:center;color:var(--ink-2)}
 .empty-tab .btn{margin-top:14px}
+.empty-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .print.fhide{visibility:hidden}
 .filter-empty{padding:28px 16px;text-align:center;margin:0}
 .seo-ref{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;margin-top:18px}
@@ -379,7 +406,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
       <button role="tab" data-view="look" aria-selected="false" tabindex="-1">실제 크기·비슷한 짝</button>
       <button role="tab" data-view="themes" aria-selected="false" tabindex="-1">테마 갤러리</button>
     </nav>
-    <span class="free"><svg class="i"><use href="#i-lock"/></svg>파일은 기기 밖으로 안 나가요 <b>무료 공개 중</b></span>
+    <span class="free"><b>무료 공개 중</b></span>
   </div>
 </header>
 
@@ -392,43 +419,32 @@ footer a{color:var(--navy);text-underline-offset:3px}
     <!-- 접수: 아무것도 안 올렸을 때 -->
     <p class="errbar" id="errDesk" role="alert" hidden></p>
     <div class="card intake" id="intake">
-      <div>
-        <div class="kinds" id="kinds0" role="group" aria-label="이모티콘 종류"></div>
+      <div class="intake-main">
         <h1>이모티콘 제안 전 규격 검사</h1>
-        <p class="lead" id="introLead">글자 사이에 쏙 들어가는 작은 이모티콘이에요. 42개를 시트 한 장(1080×1260px, 6열 7행)으로 올리거나 180×180px 낱장으로 올려 주세요.</p>
-        <ul class="notes" id="introNotes">
-          <li><svg class="i"><use href="#i-ok"/></svg><span>글자 크기(약 20px)로 줄어도 표정이 보이는지가 가장 중요해요</span></li>
-          <li><svg class="i"><use href="#i-ok"/></svg><span>여러 개를 이어 붙이는 연결 칸은 칸 끝에 닿아도 괜찮아요</span></li>
-          <li><svg class="i"><use href="#i-ok"/></svg><span>배경은 투명으로 만들어 주세요. 채팅방과 말풍선 색 위에서도 잘 보이는지 확인해 주세요</span></li>
-          <li><svg class="i"><use href="#i-ok"/></svg><span>한 장에 100KB까지 돼요</span></li>
-        </ul>
+        <div class="kinds" id="kinds0" role="group" aria-label="이모티콘 종류"></div>
+        <details class="spec-sum" id="specSum">
+          <summary><span class="sum-text" id="sumText"></span><span class="sum-more">규격 보기</span></summary>
+          <div class="spec-body" id="specBody"></div>
+        </details>
         <div class="acts">
           <button class="btn btn-main" data-act="pick"><svg class="i"><use href="#i-up"/></svg><span class="pl">PNG 맡기기</span></button>
-          <button class="btn btn-soft" data-act="sample"><svg class="i"><use href="#i-play"/></svg>예시로 둘러보기</button>
-          <button class="btn btn-line" id="copyUrlBtn" type="button"><svg class="i"><use href="#i-link"/></svg><span>주소 복사</span></button>
+          <button class="btn btn-line" data-act="sample"><svg class="i"><use href="#i-play"/></svg>예시로 검사해 보기</button>
         </div>
-        <p class="muted hint" id="hint0">카카오 이모티콘 스튜디오가 공개한 안내서를 기준으로 했어요(2026년 11월 확인). 규격은 바뀔 수 있어요.</p>
-        <p class="muted disc">카카오와 관련 없는 개인 도구예요. 카카오 이모티콘 스튜디오의 공식 검수가 아니에요.</p>
-        <p class="muted disc">올린 파일은 이 브라우저 안에서만 열고, 저장하거나 서버로 보내지 않아요. 창을 닫으면 사라져요. 방문 수 같은 숫자만 익명으로 세요(Umami).</p>
-        <details class="guide" id="howto">
-          <summary>사용법·표시 보는 법</summary>
-          <ul class="notes">
-            <li><svg class="i"><use href="#i-ok"/></svg><span><b>빨강 표시(손볼 칸):</b> 규격 위반이에요(크기·용량·형식·빈칸·투명 배경 아님·프레임). 제안 전에 고쳐 주세요.</span></li>
-            <li><svg class="i"><use href="#i-info"/></svg><span><b>하늘색 표시(참고):</b> 다크모드·여백 보기 점검이에요. 규격 위반은 아니라서 괜찮으면 그대로 써도 돼요.</span></li>
-            <li><svg class="i"><use href="#i-ok"/></svg><span><b>파랑 「바뀜」:</b> 수정한 파일을 다시 맡기면 이전보다 달라진 칸만 표시해 줘요.</span></li>
-            <li><svg class="i"><use href="#i-ok"/></svg><span><b>위쪽 탭 3개:</b> 검수 뒤 「실제 크기·비슷한 짝」과 「테마 갤러리」에서 실제 채팅 모습을 비교해 보세요.</span></li>
-          </ul>
-        </details>
+        <p class="muted drop-hint">또는 화면에 파일을 끌어다 놓아도 돼요</p>
+        <p class="privacy-line"><svg class="i"><use href="#i-lock"/></svg>이 브라우저에서만 처리해요 · 카카오와 무관한 개인 도구</p>
         <p class="err" id="err" hidden></p>
       </div>
       <div class="demo-col">
         <div class="demo" aria-hidden="true">
-          <div id="demo"></div>
+          <p class="demo-label">검사·채팅 예시</p>
+          <div class="demo-stage">
+            <div id="demo"></div>
+            <div class="demo-sheet" id="demoSheet"></div>
+          </div>
         </div>
         <p class="muted hint" id="motionPreviewError" hidden>
           <span role="status"></span> <button type="button" class="btn btn-line btn-s" id="motionRetry">다시 불러오기</button>
         </p>
-        <div id="skin0"></div>
       </div>
     </div>
 
@@ -494,6 +510,15 @@ footer a{color:var(--navy);text-underline-offset:3px}
       <div class="card">
         <h2>자주 묻는 질문</h2>
         <div class="faq-list">
+          <details id="howto">
+            <summary>사용법·표시 보는 법</summary>
+            <ul class="notes how-notes">
+              <li><svg class="i"><use href="#i-ok"/></svg><span><b>빨강 표시(손볼 칸):</b> 규격 위반이에요(크기·용량·형식·빈칸·투명 배경 아님·프레임). 제안 전에 고쳐 주세요.</span></li>
+              <li><svg class="i"><use href="#i-info"/></svg><span><b>하늘색 표시(참고):</b> 다크모드·여백 보기 점검이에요. 규격 위반은 아니라서 괜찮으면 그대로 써도 돼요.</span></li>
+              <li><svg class="i"><use href="#i-ok"/></svg><span><b>파랑 「바뀜」:</b> 수정한 파일을 다시 맡기면 이전보다 달라진 칸만 표시해 줘요.</span></li>
+              <li><svg class="i"><use href="#i-ok"/></svg><span><b>위쪽 탭 3개:</b> 검수 뒤 「실제 크기·비슷한 짝」과 「테마 갤러리」에서 실제 채팅 모습을 비교해 보세요.</span></li>
+            </ul>
+          </details>
           <details>
             <summary>시트 한 장을 낱장 PNG로 자를 수 있나요?</summary>
             <p>네. 미니(1080×1260px, 6열 7행)나 360px 칸으로 이어 붙인 멈춰있는 시트 한 장을 올리면 자동으로 칸별 검수 후 접수증 아래 「시트 낱장 PNG 받기 (ZIP)」 버튼으로 내려받을 수 있어요. 미니는 01.png부터 42.png까지, 멈춰있는 시트는 인식된 칸 수만큼 순서대로 나와요.</p>
@@ -553,6 +578,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
 <footer>
   <span>이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요</span>
   <span>테마 색과 표시 크기는 실제 카톡을 비슷하게 맞춘 값이에요</span>
+  <button class="linkbtn" id="copyUrlBtn" type="button"><span>주소 복사</span></button>
   <!--email_off--><a id="contactLink" href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의 (hello@emoticonphoto.com)</a><!--/email_off-->
   <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
 </footer>
@@ -578,13 +604,17 @@ const VIEW = {
 VIEW.anim = VIEW.still;
 const INTRO = {
   mini: { lead: '글자 사이에 쏙 들어가는 작은 이모티콘이에요. 42개를 시트 한 장(1080×1260px, 6열 7행)으로 올리거나 180×180px 낱장으로 올려 주세요.',
-    notes: ['글자 크기(약 20px)로 줄어도 표정이 보이는지가 가장 중요해요', '여러 개를 이어 붙이는 연결 칸은 칸 끝에 닿아도 괜찮아요', '배경은 투명으로 만들어 주세요. 채팅방과 말풍선 색 위에서도 잘 보이는지 확인해 주세요', '한 장에 100KB까지 돼요'] },
+    rules: ['배경은 투명으로 만들어 주세요', '한 장에 100KB까지 돼요'],
+    tips: ['글자 크기(약 20px)로 줄어도 표정이 보이는지가 가장 중요해요', '여러 개를 이어 붙이는 연결 칸은 칸 끝에 닿아도 괜찮아요', '채팅방과 말풍선 색 위에서도 잘 보이는지 확인해 주세요'] },
   still: { lead: '말풍선 위에 크게 붙는 기본 이모티콘이에요. 32개를 360×360px PNG 낱장으로 올려 주세요. 360px 칸으로 이어 붙인 시트 한 장도 읽을 수 있어요.',
-    notes: ['배경은 투명해야 해요. 배경을 칠하면 네모난 판처럼 보여요', '키보드 목록에서는 아주 작게 보여요. 글자에는 흰색 아웃라인을 넣으면 다크모드에서도 잘 보여요', '한 장에 150KB까지 돼요'] },
+    rules: ['배경은 투명해야 해요. 배경을 칠하면 네모난 판처럼 보여요', '한 장에 150KB까지 돼요'],
+    tips: ['키보드 목록에서는 아주 작게 보여요. 글자에는 흰색 아웃라인을 넣으면 다크모드에서도 잘 보여요'] },
   anim: { lead: '움직이는 이모티콘 24개예요. 360×360px 파일로 올려 주세요. 움직이는 WebP는 3개 이상 필요하고, 나머지는 PNG로 내도 돼요.',
-    notes: ['움직이는 WebP 3개 이상은 실제로 움직여야 해요', '24프레임 이하로 만들어 주세요. 배경은 투명으로 만들어 주세요', '여백과 다크모드는 가능하면 마지막 장면 기준으로 봐요. 재생 시간과 움직임의 자연스러움은 검사하지 못해요', '한 장에 650KB까지 돼요'] },
+    rules: ['움직이는 WebP 3개 이상은 실제로 움직여야 해요', '24프레임 이하로 만들어 주세요', '배경은 투명으로 만들어 주세요', '한 장에 650KB까지 돼요'],
+    tips: ['여백과 다크모드는 가능하면 마지막 장면 기준으로 봐요. 재생 시간과 움직임의 자연스러움은 검사하지 못해요'] },
   large: { lead: '채팅창에 크게 보이는 이모티콘 16개예요. 크기는 정사각형(540×540), 가로형(540×300), 세로형(300×540) 중 하나여야 해요. 움직이는 WebP는 3개 이상 필요해요.',
-    notes: ['세 가지 크기 중 어느 것과도 다르면 「크기」로 표시해요', '24프레임 이하로 만들어 주세요. 재생이 끝나는 마지막 장면이 이모티콘샵과 키보드 미리보기에 쓰여요', '배경은 투명으로 만들어 주세요', '한 장에 1MB까지 돼요'] },
+    rules: ['세 가지 크기 중 어느 것과도 다르면 「크기」로 표시해요', '24프레임 이하로 만들어 주세요', '배경은 투명으로 만들어 주세요', '한 장에 1MB까지 돼요'],
+    tips: ['재생이 끝나는 마지막 장면이 이모티콘샵과 키보드 미리보기에 쓰여요'] },
 };
 // 모든 종류가 같은 출처 안내를 써요
 const SOURCE_HINT = '카카오 이모티콘 스튜디오가 공개한 안내서를 기준으로 했어요(2026년 11월 확인). 규격은 바뀔 수 있어요.';
@@ -659,14 +689,25 @@ function go(v) {
 /* ===== 종류 ===== */
 const kindLabel = k => k.name.endsWith('이모티콘') ? k.name : k.name + ' 이모티콘';
 const specText = k => (Array.isArray(k.grid) ? `시트 ${k.dims[0][0] * k.grid[0]}×${k.dims[0][1] * k.grid[1]}px 또는 ` : '') + `낱장 ${k.dims.map(d => d.join('×')).join(' / ')}px`;
+// 첫 화면 입력 요약 한 줄: 규격 값(KINDS)에서 만들어 값이 어긋나지 않아요
+function inputSummary(k) {
+  const type = k.types.length === 1 ? k.types[0].toUpperCase() : 'PNG·WebP';
+  const dims = (Array.isArray(k.grid) ? `시트 ${k.dims[0][0] * k.grid[0]}×${k.dims[0][1] * k.grid[1]} 또는 ` : '') + k.dims.map(d => d.join('×')).join(' / ') + 'px';
+  return [type, dims, `${k.need}개`, `${limitText()} 이하`].concat(k.motion ? [`움직이는 WebP ${k.motion.min}개 이상`] : []).join(' · ');
+}
+// 규격(꼭 맞출 것)과 조언(참고)을 나눠서 보여 줘요
+function specGroupsHTML(intro) {
+  const li = (n, ic) => `<li><svg class="i"><use href="#${ic}"/></svg><span>${n}</span></li>`;
+  return `<h3>규격</h3><ul class="notes">${intro.rules.map(n => li(n, 'i-ok')).join('')}</ul><h3>조언 (참고)</h3><ul class="notes">${intro.tips.map(n => li(n, 'i-info')).join('')}</ul><p class="muted src">${intro.hint}</p>`;
+}
 function drawKinds(withDemo = true) {
   const html = Object.entries(KINDS).map(([k, v]) => `<button data-k="${k}" aria-pressed="${k === kind}">${v.name}</button>`).join('');
   $('#kinds0').innerHTML = html; $('#kinds1').innerHTML = html;
   const k = K(), intro = INTRO[kind];
-  const notes = intro.notes.map(n => `<li><svg class="i"><use href="#i-ok"/></svg><span>${n}</span></li>`).join('');
-  $('#introLead').textContent = intro.lead; $('#introNotes').innerHTML = notes;
-  $('#hint0').textContent = intro.hint;
-  $('#guide').innerHTML = `<summary>${k.name} 안내 보기</summary><p>${esc(intro.lead)}</p><ul class="notes">${notes}</ul><p class="muted">${intro.hint}</p>`;
+  $('#sumText').textContent = inputSummary(k);
+  const body = specGroupsHTML(intro);
+  $('#specBody').innerHTML = body;
+  $('#guide').innerHTML = `<summary>${k.name} 안내 보기</summary><p>${esc(intro.lead)}</p>${body}`;
   const what = k.types.length === 1 ? 'PNG' : '파일';
   $('.pl').textContent = what + ' 맡기기'; $('.pl2').textContent = '다른 ' + what + ' 맡기기';
   $('#picker').accept = k.types.map(t => '.' + t).join(',');
@@ -1749,6 +1790,10 @@ const DEMO_BUILD = (() => {
   const input = '<div class="ph-in"><span>메시지 입력</span><i></i></div>';
   const scene = (body, foot, cap) => `<div class="ph"><div class="ph-top"><b>수아</b></div><div class="ph-body">${body}</div>${foot}</div><p class="dm-cap">${cap}</p>`;
   return {
+    sheet: () => {
+      const cell = (n, num, chip) => `<div class="sheet-cell"><span class="pic">${face(n, 36)}</span><span>${num}${chip ? `<span class="chip ${chip[0]}">${chip[1]}</span>` : ''}</span></div>`;
+      return `<h4>출력지 예시<span class="chip note">예시</span></h4>${cell(2, '03')}${cell(6, '07', ['retake', '용량 초과'])}${cell(9, '12', ['note', '다크 참고'])}<p class="sheet-note">예시 그림이에요. 실제 검사 결과가 아니에요</p>`;
+    },
     mini: () => scene(
       you('나 카페 도착') + me('혹시 창가 자리 됨?') +
       you(`이미 두 자리 잡음 ${face(6, 24)}`) +
@@ -1777,6 +1822,7 @@ function drawDemo() {
   error.querySelector('span').textContent = '';
   if (!demoCache[key]) demoCache[key] = DEMO_BUILD[key]();
   demo.innerHTML = demoCache[key];
+  $('#demoSheet').innerHTML = demoCache.sheet || (demoCache.sheet = DEMO_BUILD.sheet());
   if (motionPreviewUrl) URL.revokeObjectURL(motionPreviewUrl);
   motionPreviewUrl = null;
   if (K().motion) loadMotionPreview(key, demo.querySelector('.ph-row.me img'));
@@ -1806,7 +1852,7 @@ async function loadMotionPreview(key, placeholder) {
 $('#motionRetry').onclick = drawDemo;
 
 /* ===== 실제 크기·비슷한 짝 ===== */
-function noFile(box) { box.innerHTML = `<div class="empty-tab">먼저 PNG를 맡기거나 예시로 둘러보세요.<br><button class="btn btn-soft btn-s" data-act="sample">예시로 둘러보기</button></div>`; }
+function noFile(box) { box.innerHTML = `<div class="empty-tab">아직 맡긴 파일이 없어요.<br><span class="muted">파일을 맡기거나 예시로 먼저 살펴보세요.</span><div class="empty-acts"><button class="btn btn-main btn-s" data-act="pick"><svg class="i"><use href="#i-up"/></svg>${K().types.length === 1 ? "PNG" : "파일"} 맡기기</button><button class="btn btn-line btn-s" data-act="sample"><svg class="i"><use href="#i-play"/></svg>예시로 검사해 보기</button></div></div>`; }
 let lookKey = '';
 function drawLook() {
   const mini = kind === 'mini';
@@ -1917,7 +1963,7 @@ function skinPanelHTML(open) {
 }
 function drawSkinPanels() {
   const open = innerWidth > 760 ? ' open' : '';
-  ['#skin0', '#skin1', '#skin2'].forEach(id => { $(id).innerHTML = skinPanelHTML(open); });
+  ['#skin1', '#skin2'].forEach(id => { $(id).innerHTML = skinPanelHTML(open); });
 }
 function applySkin() {
   const r = document.documentElement.style, dark = lumOf(skin.bg) < .25;
@@ -1962,6 +2008,7 @@ let themesKey = '', themesLines = null;
 function drawThemes() {
   const box = $('#phones');
   if (loading) { themesKey = ''; box.innerHTML = '<div class="empty-tab">파일을 불러오는 중이에요.</div>'; return; }
+  if (!items.length) { themesKey = ''; noFile(box); return; }
   const key = `${itemsVer}:${kind}:${scene}`;
   if (key === themesKey && themesLines && box.firstElementChild?.classList.contains('phone')) {
     const room = box.firstElementChild.querySelector('.room');
