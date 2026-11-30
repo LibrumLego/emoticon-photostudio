@@ -140,10 +140,10 @@ test('서비스 워커는 https 또는 로컬에서만 등록하고, 설치 버�
 });
 
 test('_headers가 sw.js와 매니페스트를 설정하고 _redirects가 막지 않아요', () => {
-  const h = readFileSync(root + '_headers', 'utf8');
+  const h = readFileSync(root + '_headers', 'utf8').replace(/\r\n/g, '\n'); // Windows 체크아웃(CRLF)에서도 같게
   assert.match(h, /\/sw\.js\n\s+Cache-Control: no-cache\n\s+Content-Security-Policy: default-src 'self'/);
   assert.match(h, /\/manifest\.webmanifest\n\s+Content-Type: application\/manifest\+json/);
-  const r = readFileSync(root + '_redirects', 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.trim().split(/\s+/)[0]);
+  const r = readFileSync(root + '_redirects', 'utf8').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).map(l => l.trim().split(/\s+/)[0]);
   for (const p of ['/sw.js', '/manifest.webmanifest', '/assets/icons/icon-192.png']) {
     assert.equal(r.some(from => from === p || (from.endsWith('*') && p.startsWith(from.slice(0, -1)))), false, p);
   }
