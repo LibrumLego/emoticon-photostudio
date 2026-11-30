@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kGhc3eEN9cmR3D35F9N2LadbwbUmWc63oPx63OSdhWk='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sv9Afi3d9+5GQ1wGUboidOvSDTCjtzPnZYB+s1iOmnU='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -783,8 +783,11 @@ document.addEventListener('click', e => {
 // 규격표의 종류 이름: 그 종류를 고른 채로 위쪽 검사 도구로 돌아가요 (종류 전환은 위 [data-k] 처리가 해요)
 document.addEventListener('click', e => {
   const j = e.target.closest('[data-spec-jump]'); if (!j) return;
-  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  document.querySelector(`#${$('#desk').hidden ? 'kinds0' : 'kinds1'} [data-k="${j.dataset.k}"]`)?.focus({ preventScroll: true });
+  // 종류를 바꾸면 화면이 다시 그려져서 Safari는 부드러운 스크롤이 끊겨요. 다음 프레임에 바로 올려요
+  requestAnimationFrame(() => {
+    scrollTo(0, 0);
+    document.querySelector(`#${$('#desk').hidden ? 'kinds0' : 'kinds1'} [data-k="${j.dataset.k}"]`)?.focus({ preventScroll: true });
+  });
 });
 $('#picker').onchange = () => $('#picker').files.length && ingest([...$('#picker').files]);
 // 화면 어디에 놓아도 맡겨져요
