@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sv9Afi3d9+5GQ1wGUboidOvSDTCjtzPnZYB+s1iOmnU='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BfgUKlD6YobrAKBM3zj4MeFbJOyuWHrBxJI9W8QzhSU='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -332,7 +332,7 @@ body.dragging #veil{display:grid}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .spec-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
 .spec-tbl th,.spec-tbl td{padding:9px 10px;border-bottom:1px solid #e6eff7;text-align:left;vertical-align:top}
-.spec-kind{all:unset;cursor:pointer;color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}.spec-kind:focus-visible{outline:2px solid var(--changed);outline-offset:2px;border-radius:4px}.spec-guide{display:block;margin-top:2px;font-size:12px;color:var(--sky-ink)}
+.spec-kind{color:var(--navy)}.spec-guide{display:block;margin-top:2px;font-size:12px;color:var(--sky-ink)}
 .spec-tbl th{color:var(--navy);font-weight:700;background:#f5f9fd;white-space:nowrap}
 .spec-tbl td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
 @media (max-width:600px){
@@ -523,10 +523,10 @@ footer a{color:var(--navy);text-underline-offset:3px}
               <tr><th>종류</th><th>개수</th><th>크기 (px)</th><th>용량</th><th>형식·움직임</th></tr>
             </thead>
             <tbody>
-              <tr><td><button type="button" class="spec-kind" data-k="mini" data-spec-jump>미니</button> <a class="spec-guide" href="/mini/">시트 가이드 ›</a></td><td data-label="개수">42개</td><td data-label="크기 (px)">180×180 (시트 1080×1260)</td><td data-label="용량">100KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
-              <tr><td><button type="button" class="spec-kind" data-k="still" data-spec-jump>멈춰있는</button></td><td data-label="개수">32개</td><td data-label="크기 (px)">360×360 (360px 시트 가능)</td><td data-label="용량">150KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
-              <tr><td><button type="button" class="spec-kind" data-k="anim" data-spec-jump>움직이는</button></td><td data-label="개수">24개</td><td data-label="크기 (px)">360×360</td><td data-label="용량">650KB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
-              <tr><td><button type="button" class="spec-kind" data-k="large" data-spec-jump>큰 이모티콘</button></td><td data-label="개수">16개</td><td data-label="크기 (px)">540×540 / 540×300 / 300×540</td><td data-label="용량">1MB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
+              <tr><td><b class="spec-kind">미니</b> <a class="spec-guide" href="/mini/">시트 가이드 ›</a></td><td data-label="개수">42개</td><td data-label="크기 (px)">180×180 (시트 1080×1260)</td><td data-label="용량">100KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
+              <tr><td><b class="spec-kind">멈춰있는</b></td><td data-label="개수">32개</td><td data-label="크기 (px)">360×360 (360px 시트 가능)</td><td data-label="용량">150KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
+              <tr><td><b class="spec-kind">움직이는</b></td><td data-label="개수">24개</td><td data-label="크기 (px)">360×360</td><td data-label="용량">650KB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
+              <tr><td><b class="spec-kind">큰 이모티콘</b></td><td data-label="개수">16개</td><td data-label="크기 (px)">540×540 / 540×300 / 300×540</td><td data-label="용량">1MB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
             </tbody>
           </table>
         </div>
@@ -771,15 +771,6 @@ document.addEventListener('click', e => {
   const act = e.target.closest('[data-act]');
   if (act?.dataset.act === 'pick') { $('#picker').value = ''; $('#picker').click(); }
   if (act?.dataset.act === 'sample') { track('sample', { kind }); loadSample(); }
-});
-// 규격표의 종류 이름: 그 종류를 고른 채로 위쪽 검사 도구로 돌아가요 (종류 전환은 위 [data-k] 처리가 해요)
-document.addEventListener('click', e => {
-  const j = e.target.closest('[data-spec-jump]'); if (!j) return;
-  // 종류를 바꾸면 화면이 다시 그려져서 Safari는 부드러운 스크롤이 끊겨요. 다음 프레임에 바로 올려요
-  requestAnimationFrame(() => {
-    scrollTo(0, 0);
-    document.querySelector(`#${$('#desk').hidden ? 'kinds0' : 'kinds1'} [data-k="${j.dataset.k}"]`)?.focus({ preventScroll: true });
-  });
 });
 $('#picker').onchange = () => $('#picker').files.length && ingest([...$('#picker').files]);
 // 화면 어디에 놓아도 맡겨져요
