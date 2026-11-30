@@ -30,7 +30,8 @@
 - `index.html`은 홈과 검사 도구, `mini/index.html`은 미니 시트 검수·분할 가이드예요.
 - `404.html`은 Cloudflare Pages에서 일치하는 경로가 없을 때 보여 주는 404 페이지예요. 가이드와 404는 `assets/guide.css`를 같이 쓰고 스크립트 없이 열려요.
 - `assets/motion/v1/`에는 직접 제작한 공개 WebP 예시만 있어요. 새 버전을 쓰면 앱의 경로와 CSP 허용 경로를 함께 바꿔요.
-- `_redirects`(Cloudflare Pages)와 `_config.yml`(GitHub Pages 미러)은 사이트에 쓰지 않는 저장소 파일(문서, `tests/`, `docs/`, 설정 파일)이 공개 주소에서 열리지 않게 해요. 루트에 새 내부 파일을 추가하면 두 파일에 함께 추가해요.
+- `.well-known/security.txt`는 보안 문의 연락처예요. `Expires`(2027-11-30)가 지나기 전에 날짜를 새로 바꿔요.
+- `_redirects`는 사이트에 쓰지 않는 저장소 파일(문서, `tests/`, `docs/`, 설정 파일)이 공개 주소에서 열리지 않게 해요. 루트에 새 내부 파일을 추가하면 여기에도 추가해요.
 
 ## 개발 메모
 - **보안:** CSP의 `connect-src`는 익명 통계용 `https://gateway.umami.is`와 `https://emoticonphoto.com/assets/motion/v1/`만 허용해요. 예시 요청은 동일 출처에서만 실행하고 쿠키·리퍼러를 보내지 않아요. 로컬에서 움직이는 예시를 테스트할 때는 정식 호스트를 로컬 테스트 서버로 매핑하거나 테스트 응답의 예시 허용 경로를 로컬 서버로 지정해요. 올린 파일과 검사 결과는 기기 안에서만 처리해요.
