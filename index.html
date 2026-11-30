@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7NsXgo/ITmTIaTqK+f9Ip8mOY3vgIiTHWOmICsh0Qto='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qtEo+X1fFyGe5+oc0nUznTSSMF90qR5d2GUyAFMusXQ='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -1750,21 +1750,22 @@ const DEMO_BUILD = (() => {
   const scene = (body, foot, cap) => `<div class="ph"><div class="ph-top"><b>수아</b></div><div class="ph-body">${body}</div>${foot}</div><p class="dm-cap">${cap}</p>`;
   return {
     mini: () => scene(
-      you('오늘 뭐해?') + me(`야식 먹을래 ${face(4, 24)}`) + you('콜 ' + face(20, 24)) +
-      me(`사랑해 ${face(7, 24)}${face(1, 24)}${face(4, 24)}`) +
-      `<div class="ph-row me">${face(20, 40)}${face(7, 40)}${face(1, 40)}</div>`,
+      you('나 카페 도착') + me('혹시 창가 자리 됨?') +
+      you(`이미 두 자리 잡음 ${face(6, 24)}`) +
+      me(`아 이게 되네ㅋㅋ ${face(0, 24)}`) +
+      `<div class="ph-row me">${face(4, 40)}</div>`,
       input, '글자 사이에 붙으면 이만큼 작게 보여요'),
     still: () => {
       const sp = sampleSpecs('still');
       const cv0 = Object.assign(document.createElement('canvas'), { width: sp[0].w, height: sp[0].h });
       renderSample(cv0, sp[0]);
-      return scene(you('오늘 뭐해?') + `<div class="ph-row me">${pic(sp[0], 150, cv0)}</div>`,
+      return scene(you('잠깐 나 티켓 잡음') + `<div class="ph-row me">${pic(sp[0], 150, cv0)}</div>`,
         `<div class="ph-kb">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<span${i === 0 ? ' class="on"' : ''}>${pic(sp[i], 44, i === 0 ? cv0 : null)}</span>`).join('')}</div>`,
         '보낸 이모티콘과 키보드 목록에서 보이는 모습');
     },
-    anim: () => scene(you('같이 가자!') + `<div class="ph-row me"><span class="dm-tag">움직이는 예시</span>${pic(sampleSpecs('anim')[0], 160)}</div>` + you('ㅋㅋ 귀여워'),
+    anim: () => scene(you('나 이제 진짜 간다') + `<div class="ph-row me"><span class="dm-tag">움직이는 예시</span>${pic(sampleSpecs('anim')[0], 160)}</div>` + you('내일 봐ㅋㅋ'),
       input, '움직이는 WebP 3개 이상이 필요해요'),
-    large: () => scene(you('사진 보내줘!') + `<div class="ph-row me">${pic(sampleSpecs('large')[0], 230)}</div>`,
+    large: () => scene(you('나 도착 어디야') + `<div class="ph-row me">${pic(sampleSpecs('large')[0], 230)}</div>`,
       input, '큰 이모티콘은 화면을 크게 차지해요'),
   };
 })();
