@@ -1,0 +1,17 @@
+# 사이트에 쓰지 않는 저장소 파일은 공개 주소에서 열리지 않게 해요.
+# 없는 경로(/__not_found)로 보내서 404.html이 404 상태로 나가요.
+/AGENTS.md /__not_found 301
+/PRODUCT.md /__not_found 301
+/DESIGN.md /__not_found 301
+/README.md /__not_found 301
+/LICENSE /__not_found 301
+/package.json /__not_found 301
+/.gitignore /__not_found 301
+/tests /__not_found 301
+/tests/* /__not_found 301
+/docs /__not_found 301
+/docs/* /__not_found 301
+/.github/* /__not_found 301
+/.impeccable/* /__not_found 301
+/.claude/* /__not_found 301
+/qa/* /__not_found 301
