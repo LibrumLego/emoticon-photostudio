@@ -15,8 +15,8 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
 
-# 예시 WebP는 경로에 버전(v1)이 있어서 바뀌면 새 경로를 써요. 오래 캐시해도 돼요
-/assets/motion/v1/*
+# 예시 WebP는 경로에 버전(v2)이 있어서 바뀌면 새 경로를 써요. 오래 캐시해도 돼요
+/assets/motion/v2/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Cloudflare 기본 주소와 미리보기 배포는 검색에 나오지 않게 해요 (본 주소는 emoticonphoto.com)
