@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RjOxQ8qfKh/sA1Hed2LBYpSxw+mIDX3mUxB9tyfgoIo='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zubX1T0b3/5LkEeogffaoB/cb/Th23tNq9m6vQA3vPM='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -1671,7 +1671,7 @@ function hamster(x, o) {
   if (!o.miniPose) hamFx(x, m === 'heart' ? 'hearts' : m === 'drop' ? 'sweat' : (o.alt ? E.fx2 : E.fx), o);
   x.restore();
 }
-// 스티커처럼 흰 테두리를 둘러요
+// 얇은 흰 테두리를 둘러요. 안내서는 글자에만 흰 테두리를 권해서, 일부 칸(sp.bare)은 그림에는 테두리를 두지 않고 글자에만 둬요
 function stickerOut(cv, src, r) {
   const W = cv.width, H = cv.height, w = Object.assign(document.createElement('canvas'), { width: W, height: H }), wx = w.getContext('2d');
   wx.drawImage(src, 0, 0); wx.globalCompositeOperation = 'source-in'; wx.fillStyle = '#fff'; wx.fillRect(0, 0, W, H);
@@ -1710,9 +1710,21 @@ function renderSample(cv, sp, t) {
   x.save(); x.translate((area[0] + area[2]) / 2, (area[1] + area[3]) / 2); x.scale(S, S); x.translate(-(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2);
   hamster(x, { ...sp, t, m: sp.motion });
   x.restore();
+  const r = 5 * u; // 180px 칸 2.5px, 360px 칸 5px (칸 크기에 비례)
+  if (sp.bare) {
+    x0.drawImage(tmp, 0, 0);
+    if (text) {
+      const tt = Object.assign(document.createElement('canvas'), { width: W, height: H }), tx2 = tt.getContext('2d');
+      tx2.translate(tx, ty); tx2.rotate(-.07); tx2.translate(-tx, -ty); hGlyph(tx2, text, tx, ty, ts, '#6b4a3a');
+      stickerOut(cv, tt, r);
+    }
+    return;
+  }
   if (text) { x.save(); x.translate(tx, ty); x.rotate(-.07); x.translate(-tx, -ty); hGlyph(x, text, tx, ty, ts, '#6b4a3a'); x.restore(); }
-  stickerOut(cv, tmp, 12 * u);
+  stickerOut(cv, tmp, r);
 }
+// 그림에는 테두리를 두지 않는 칸(글자가 있으면 글자에만 흰 테두리). 실제 작업물처럼 흩어서 일부만 둬요
+const markBare = (specs, idx) => { idx.forEach(i => { specs[i].bare = true; }); return specs; };
 const faceCanvas = n => { const c = Object.assign(document.createElement('canvas'), { width: 180, height: 180 }); renderSample(c, miniSpecs()[n % 42]); return c; };
 // 종류별 예시 칸 목록. 모든 칸이 규격에 맞는 예시예요
 function miniSpecs() {
@@ -1727,7 +1739,7 @@ function miniSpecs() {
   });
   specs[27].tilt = -22;
   specs[28].tilt = 22;
-  return specs;
+  return markBare(specs, [2, 6, 11, 15, 19, 23, 29, 33, 38, 41]);
 }
 function sampleSpecs(key) {
   const out = [], N = EXPR_NAMES;
@@ -1739,6 +1751,7 @@ function sampleSpecs(key) {
       if (i % 3 === 1) sp.text = EXPR_TEXT[e];
       out.push(sp);
     }
+    markBare(out, [1, 5, 9, 14, 18, 22, 27, 30]);
   } else if (key === 'anim') {
     const mot = { 0: 'wave', 2: 'nod', 5: 'heart', 8: 'jump', 11: 'shake', 14: 'drop', 17: 'wave', 20: 'heart', 22: 'jump' };
     const me = { 0: 'hello', 2: 'joy', 5: 'love', 8: 'excited', 11: 'angry', 14: 'awkward', 17: 'wink', 20: 'pray', 22: 'laugh' };
@@ -1749,6 +1762,7 @@ function sampleSpecs(key) {
       if (i % 3 === 1) sp.text = EXPR_TEXT[e];
       out.push(sp);
     }
+    markBare(out, [3, 5, 12, 14, 19, 22]);
   } else {
     const forms = ['sq', 'wide', 'tall', 'sq', 'sq', 'wide', 'tall', 'sq', 'sq', 'wide', 'tall', 'sq', 'sq', 'wide', 'tall', 'sq'];
     const mot = { 0: 'wave', 1: 'nod', 2: 'jump', 3: 'heart', 15: 'jump' }, me = { 0: 'hello', 1: 'joy', 2: 'excited', 3: 'love', 15: 'laugh' };
@@ -1760,6 +1774,7 @@ function sampleSpecs(key) {
       if (form !== 'sq' || (!mot[i] && i % 2 === 0)) sp.text = EXPR_TEXT[sp.e];
       out.push(sp);
     });
+    markBare(out, [2, 5, 10, 15]);
   }
   return out;
 }
@@ -1769,7 +1784,7 @@ const sampleNumber = i => String(i + 1).padStart(2, '0');
 function motionSample(key, i) {
   const n = sampleNumber(i), id = key + '-' + n;
   if (!motionFiles.has(id)) {
-    const request = fetch(`/assets/motion/v1/${id}.webp`, {
+    const request = fetch(`/assets/motion/v2/${id}.webp`, {
       mode: 'same-origin', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
     }).then(async response => {
       if (!response.ok) throw new Error('예시를 받지 못했어요.');

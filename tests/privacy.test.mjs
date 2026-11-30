@@ -6,7 +6,7 @@ import { script, html, readme, loadTracker, loadCore } from './harness.mjs';
 
 test('네트워크 요청은 통계 주소와 공개 예시 WebP 두 곳뿐이에요', () => {
   const calls = [...script.matchAll(/\bfetch\(([^,)]+)/g)].map(m => m[1].trim());
-  assert.deepEqual(calls.sort(), ['UMAMI.endpoint', '`/assets/motion/v1/${id}.webp`'].sort());
+  assert.deepEqual(calls.sort(), ['UMAMI.endpoint', '`/assets/motion/v2/${id}.webp`'].sort());
   for (const api of ['XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'importScripts']) {
     assert.equal(script.includes(api), false, `${api}를 쓰지 않아요`);
   }
@@ -94,7 +94,7 @@ test('CSP는 외부 연결을 통계와 공개 예시 경로로만 열어요', (
   const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   const dir = Object.fromEntries(csp.split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
   assert.deepEqual(dir['default-src'], ["'none'"]);
-  assert.deepEqual(dir['connect-src'].sort(), ['https://emoticonphoto.com/assets/motion/v1/', 'https://gateway.umami.is'].sort());
+  assert.deepEqual(dir['connect-src'].sort(), ['https://emoticonphoto.com/assets/motion/v2/', 'https://gateway.umami.is'].sort());
   assert.deepEqual(dir['object-src'], ["'none'"]);
   assert.equal(dir['script-src'].length, 1, '인라인 스크립트 해시 하나만 허용해요');
 });
