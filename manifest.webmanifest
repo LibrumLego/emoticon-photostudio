@@ -1,0 +1,16 @@
+{
+  "name": "이모티콘 사진관",
+  "short_name": "사진관",
+  "description": "카카오톡 이모티콘 PNG를 제안하기 전에 점검하는 무료 웹 도구예요. 파일은 서버로 보내지 않고 브라우저 안에서만 처리해요.",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#d9ebf8",
+  "theme_color": "#1f3a5c",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

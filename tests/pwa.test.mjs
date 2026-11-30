@@ -1,0 +1,150 @@
+// 설치·오프라인(PWA) 약속을 코드로 지키는지 확인해요: 서비스 워커의 요청 범위, 캐시 목록, VERSION, 매니페스트, CSP
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
+import { root, html } from './harness.mjs';
+import { precacheList, expectedVersion, readSw } from './pwa-version.mjs';
+
+const origin = 'https://emoticonphoto.com';
+const PAGES = ['index.html', 'mini/index.html', 'terms/index.html', 'privacy/index.html', '404.html'];
+
+// 가짜 self·caches·fetch로 sw.js를 실행해요
+function loadSw({ network }) {
+  const listeners = {};
+  const store = new Map();
+  const keyOf = r => (typeof r === 'string' ? r : r.url);
+  const cache = {
+    match: async req => store.get(keyOf(req))?.clone(),
+    put: async (req, res) => { store.set(keyOf(req), res); },
+  };
+  const caches = { open: async () => cache, keys: async () => [], delete: async () => true };
+  const self = { location: { origin }, addEventListener: (t, f) => { listeners[t] = f; }, skipWaiting: async () => {}, clients: { claim: async () => {} } };
+  const ctx = vm.createContext({ self, caches, fetch: async req => network(req), Request, Response, URL, Promise, Error, TypeError });
+  vm.runInContext(readSw(), ctx, { filename: 'sw.js' });
+  const run = (url, { method = 'GET', mode = 'cors' } = {}) => {
+    let responded;
+    listeners.fetch({ request: { url, method, mode, headers: new Headers() }, respondWith: p => { responded = Promise.resolve(p); } });
+    return responded;
+  };
+  return { run, store };
+}
+// sw.js는 ok이고 type === 'basic'일 때만 캐시하므로, 그렇게 보이는 가짜 응답을 써요
+const basic = (body, status = 200) => ({
+  ok: status >= 200 && status < 300, status, type: 'basic', redirected: false,
+  clone() { return this; }, text: async () => body,
+});
+
+test('다른 출처 GET, GET이 아닌 요청, blob·data 요청은 건드리지 않아요', () => {
+  const sw = loadSw({ network: async () => basic('x') });
+  for (const url of ['https://gateway.umami.is/api/send', 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/x.woff2', 'blob:https://emoticonphoto.com/1234', 'data:image/png;base64,AAAA']) {
+    assert.equal(sw.run(url), undefined, `${url} 통과`);
+  }
+  assert.equal(sw.run('https://gateway.umami.is/api/send', { method: 'POST' }), undefined);
+  assert.equal(sw.run(origin + '/api', { method: 'POST' }), undefined);
+  assert.equal(sw.run(origin + '/', { method: 'POST', mode: 'navigate' }), undefined);
+  assert.notEqual(sw.run(origin + '/assets/guide.css'), undefined, '같은 출처 GET은 처리해요');
+});
+
+test('같은 출처 탐색은 네트워크 우선이고, 실패하면 캐시와 404로 대신해요', async () => {
+  let online = true;
+  const sw = loadSw({ network: async req => { if (!online) throw new TypeError('offline'); return basic('network:' + new URL(req.url).pathname); } });
+  assert.equal(await (await sw.run(origin + '/?demo', { mode: 'navigate' })).text(), 'network:/', '온라인이면 네트워크 응답');
+  assert.ok(sw.store.has(origin + '/'), '쿼리 없는 / 키로 캐시');
+  assert.equal([...sw.store.keys()].some(k => k.includes('?')), false, '캐시 키에 쿼리가 없어요');
+  online = false;
+  assert.equal(await (await sw.run(origin + '/?notrack', { mode: 'navigate' })).text(), 'network:/', '오프라인이면 캐시한 /');
+  sw.store.set(origin + '/404.html', basic('404-cache'));
+  assert.equal(await (await sw.run(origin + '/nope', { mode: 'navigate' })).text(), '404-cache', '없는 경로는 캐시된 404');
+});
+
+test('온라인이면 캐시가 아니라 항상 새 네트워크 응답을 써요', async () => {
+  let n = 0;
+  const sw = loadSw({ network: async () => basic('v' + ++n) });
+  assert.equal(await (await sw.run(origin + '/', { mode: 'navigate' })).text(), 'v1');
+  assert.equal(await (await sw.run(origin + '/', { mode: 'navigate' })).text(), 'v2');
+});
+
+test('ok가 아닌 응답은 캐시하지 않아요', async () => {
+  const sw = loadSw({ network: async () => basic('x', 404) });
+  await sw.run(origin + '/nope', { mode: 'navigate' });
+  assert.equal(sw.store.size, 0);
+});
+
+test('precache 목록은 같은 출처 공개 파일뿐이에요', () => {
+  const expected = ['/', '/mini/', '/terms/', '/privacy/', '/404.html', '/assets/guide.css', '/favicon.svg', '/apple-touch-icon.png',
+    '/manifest.webmanifest', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png', '/assets/icons/icon-maskable-512.png'];
+  assert.deepEqual(precacheList(), expected);
+  for (const p of precacheList()) assert.ok(p.startsWith('/') && !p.startsWith('//') && !p.includes('://'), p);
+  assert.equal(precacheList().some(p => p.includes('og.png') || p.includes('motion')), false, 'og.png와 예시 WebP는 미리 담지 않아요');
+});
+
+test('VERSION이 캐시 목록 파일 내용과 맞아요 (어긋나면 node tests/pwa-version.mjs --write)', () => {
+  const v = readSw().match(/const VERSION = '([^']+)'/)[1];
+  assert.equal(v, expectedVersion(), 'precache 파일을 바꿨다면 VERSION을 올려요');
+  assert.match(readSw(), /const CACHE = `[^`]*\$\{VERSION\}`/);
+});
+
+function pngSize(path) {
+  const b = readFileSync(path);
+  assert.equal(b.subarray(1, 4).toString(), 'PNG');
+  return [b.readUInt32BE(16), b.readUInt32BE(20)];
+}
+
+test('매니페스트 필수 항목과 아이콘 파일이 맞아요', () => {
+  const m = JSON.parse(readFileSync(root + 'manifest.webmanifest', 'utf8'));
+  assert.equal(m.name, '이모티콘 사진관');
+  assert.equal(m.short_name, '사진관');
+  assert.ok(m.description);
+  assert.equal(m.lang, 'ko');
+  assert.equal(m.start_url, '/');
+  assert.equal(m.scope, '/');
+  assert.equal(m.display, 'standalone');
+  assert.equal(m.background_color, '#d9ebf8');
+  assert.equal(m.theme_color, '#1f3a5c');
+  assert.deepEqual(m.icons.map(i => [i.sizes, i.purpose]), [['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable']]);
+  for (const i of m.icons) {
+    const f = root + i.src.slice(1);
+    assert.ok(existsSync(f), i.src);
+    assert.equal(i.type, 'image/png');
+    const n = Number(i.sizes.split('x')[0]);
+    assert.deepEqual(pngSize(f), [n, n], i.src);
+    assert.ok(precacheList().includes(i.src), `${i.src}는 precache에 있어요`);
+  }
+});
+
+test('모든 HTML이 매니페스트와 theme-color를 연결하고 CSP가 manifest-src를 허용해요', () => {
+  for (const p of PAGES) {
+    const t = readFileSync(root + p, 'utf8');
+    const csp = t.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+    const dir = Object.fromEntries(csp.split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
+    assert.deepEqual(dir['manifest-src'], ["'self'"], p);
+    assert.ok(t.includes('<link rel="manifest" href="/manifest.webmanifest">'), p);
+    assert.equal(t.match(/<meta name="theme-color" content="#1f3a5c">/g)?.length, 1, p);
+    if (p === 'index.html') {
+      assert.deepEqual(dir['worker-src'], ["'self'"]);
+      assert.deepEqual(dir['connect-src'], ['https://gateway.umami.is', 'https://emoticonphoto.com/assets/motion/v1/'], 'connect-src 그대로');
+    } else {
+      assert.equal(dir['worker-src'], undefined, `${p}는 워커를 등록하지 않아요`);
+    }
+  }
+});
+
+test('서비스 워커는 https 또는 로컬에서만 등록하고, 설치 버튼은 통계를 보내지 않아요', () => {
+  assert.match(html, /location\.protocol === 'https:' \|\| location\.hostname === 'localhost' \|\| location\.hostname === '127\.0\.0\.1'/);
+  assert.ok(html.includes("register('/sw.js')"));
+  assert.match(html, /id="installBtn" type="button" hidden/);
+  const i = html.indexOf('// 한 번 연 뒤에는 오프라인');
+  assert.ok(i > 0);
+  assert.equal(/track(Once)?\(/.test(html.slice(i, html.indexOf('</script>', i))), false);
+});
+
+test('_headers가 sw.js와 매니페스트를 설정하고 _redirects가 막지 않아요', () => {
+  const h = readFileSync(root + '_headers', 'utf8');
+  assert.match(h, /\/sw\.js\n\s+Cache-Control: no-cache\n\s+Content-Security-Policy: default-src 'self'/);
+  assert.match(h, /\/manifest\.webmanifest\n\s+Content-Type: application\/manifest\+json/);
+  const r = readFileSync(root + '_redirects', 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.trim().split(/\s+/)[0]);
+  for (const p of ['/sw.js', '/manifest.webmanifest', '/assets/icons/icon-192.png']) {
+    assert.equal(r.some(from => from === p || (from.endsWith('*') && p.startsWith(from.slice(0, -1)))), false, p);
+  }
+});
