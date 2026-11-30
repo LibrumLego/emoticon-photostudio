@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pT2xwXZpLQdNiNkza7PwhROx7zYD7haQP8yiKsCtqL0='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ct/LBg/+h/+pK9sS7O/aSMfIoswjjW/Een6jSiL0kXo='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v1/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -132,7 +132,12 @@ h1,h2,h3{letter-spacing:-.03em;margin:0}
 .spec-body .src{margin:8px 0 0;font-size:12px}
 .drop-hint{margin:10px 0 0;font-size:13px}
 .privacy-line{display:flex;gap:6px;align-items:center;margin:16px 0 0;font-size:13px;color:var(--sky-ink)}
-.privacy-line svg{flex:none}
+.privacy-line svg{flex:none;margin-top:2px}
+.privacy-line{align-items:flex-start;line-height:1.5}
+.privacy-line a{color:var(--navy);text-underline-offset:3px;white-space:nowrap}
+.trust-steps{margin:8px 0 0;padding-inline-start:20px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.trust-steps li+li{margin-top:6px}
+.trust-steps a{color:var(--navy);text-underline-offset:3px}
 .linkbtn{border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .demo-label{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--navy)}
 .demo-stage{flex:1;min-height:0;display:flex;gap:12px;align-items:stretch}
@@ -324,6 +329,7 @@ body.dragging #veil{display:grid}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .spec-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
 .spec-tbl th,.spec-tbl td{padding:9px 10px;border-bottom:1px solid #e6eff7;text-align:left;vertical-align:top}
+.spec-kind{all:unset;cursor:pointer;color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}.spec-kind:focus-visible{outline:2px solid var(--changed);outline-offset:2px;border-radius:4px}.spec-guide{display:block;margin-top:2px;font-size:12px;color:var(--sky-ink)}
 .spec-tbl th{color:var(--navy);font-weight:700;background:#f5f9fd;white-space:nowrap}
 .spec-tbl td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
 .spec-tbl tr:last-child td{border-bottom:0}
@@ -333,7 +339,18 @@ body.dragging #veil{display:grid}
 .faq-list p{margin:8px 0 0;font-size:13px;color:var(--ink-2);line-height:1.6}
 .desk:not([hidden]) ~ .seo-ref{display:none}
 
-footer{max-width:1320px;margin:0 auto;padding:6px 20px 36px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sky-ink)}
+footer.site-foot{max-width:1320px;margin:0 auto;padding:6px 20px 36px;display:block;font-size:13px;color:var(--sky-ink)}
+.foot-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;background:var(--paper);border:1px solid var(--sky-deep);border-radius:16px;padding:22px 26px;box-shadow:0 1px 2px rgba(29,43,58,.06),0 6px 18px rgba(29,43,58,.08)}
+.foot-about p{margin:0 0 6px;color:var(--ink-2);line-height:1.6}
+.foot-about .foot-name{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.foot-about .foot-note{font-size:13px;color:var(--sky-ink)}
+.foot-links{display:flex;flex-direction:column;gap:2px;border-left:1px dashed var(--sky-deep);padding-left:24px}
+.foot-links a,.foot-links .linkbtn{display:flex;align-items:center;min-height:32px;font-size:14px;text-align:left}
+.foot-copy{margin:12px 4px 0;font-size:12px;color:var(--sky-ink)}
+@media (max-width:760px){
+  .foot-card{grid-template-columns:1fr;padding:18px 18px}
+  .foot-links{border-left:0;padding-left:0;border-top:1px dashed var(--sky-deep);padding-top:12px}
+}
 footer a{color:var(--navy);text-underline-offset:3px}
 
 @media (max-width:1180px){
@@ -431,7 +448,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
           <button class="btn btn-line" data-act="sample"><svg class="i"><use href="#i-play"/></svg>예시로 검사해 보기</button>
         </div>
         <p class="muted drop-hint">또는 화면에 파일을 끌어다 놓아도 돼요</p>
-        <p class="privacy-line"><svg class="i"><use href="#i-lock"/></svg>이 브라우저에서만 처리해요 · 카카오와 무관한 개인 도구</p>
+        <p class="privacy-line"><svg class="i"><use href="#i-lock"/></svg><span>파일은 저장·전송하지 않아요 · 인터넷을 끊어도 검사돼요 · 카카오와 무관한 개인 도구 · <a href="#faq-trust" id="trustLink">확인하는 법</a></span></p>
         <p class="err" id="err" hidden></p>
       </div>
       <div class="demo-col">
@@ -499,10 +516,10 @@ footer a{color:var(--navy);text-underline-offset:3px}
               <tr><th>종류</th><th>개수</th><th>크기 (px)</th><th>용량</th><th>형식·움직임</th></tr>
             </thead>
             <tbody>
-              <tr><td><a href="/mini/">미니</a></td><td>42개</td><td>180×180 (시트 1080×1260)</td><td>100KB</td><td>PNG (투명 배경, 시트 분할 ZIP)</td></tr>
-              <tr><td>멈춰있는</td><td>32개</td><td>360×360 (360px 시트 가능)</td><td>150KB</td><td>PNG (투명 배경, 시트 분할 ZIP)</td></tr>
-              <tr><td>움직이는</td><td>24개</td><td>360×360</td><td>650KB</td><td>PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
-              <tr><td>큰 이모티콘</td><td>16개</td><td>540×540 / 540×300 / 300×540</td><td>1MB</td><td>PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
+              <tr><td><button type="button" class="spec-kind" data-k="mini" data-spec-jump>미니</button> <a class="spec-guide" href="/mini/">시트 가이드 ›</a></td><td>42개</td><td>180×180 (시트 1080×1260)</td><td>100KB</td><td>PNG (투명 배경, 시트 분할 ZIP)</td></tr>
+              <tr><td><button type="button" class="spec-kind" data-k="still" data-spec-jump>멈춰있는</button></td><td>32개</td><td>360×360 (360px 시트 가능)</td><td>150KB</td><td>PNG (투명 배경, 시트 분할 ZIP)</td></tr>
+              <tr><td><button type="button" class="spec-kind" data-k="anim" data-spec-jump>움직이는</button></td><td>24개</td><td>360×360</td><td>650KB</td><td>PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
+              <tr><td><button type="button" class="spec-kind" data-k="large" data-spec-jump>큰 이모티콘</button></td><td>16개</td><td>540×540 / 540×300 / 300×540</td><td>1MB</td><td>PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
             </tbody>
           </table>
         </div>
@@ -521,23 +538,32 @@ footer a{color:var(--navy);text-underline-offset:3px}
           </details>
           <details>
             <summary>시트 한 장을 낱장 PNG로 자를 수 있나요?</summary>
-            <p>네. 미니(1080×1260px, 6열 7행)나 360px 칸으로 이어 붙인 멈춰있는 시트 한 장을 올리면 자동으로 칸별 검수 후 접수증 아래 「시트 낱장 PNG 받기 (ZIP)」 버튼으로 내려받을 수 있어요. 미니는 01.png부터 42.png까지, 멈춰있는 시트는 인식된 칸 수만큼 순서대로 나와요.</p>
+            <p>네. 시트 한 장을 올리면 자동으로 칸별 검수를 해요. 미니(1080×1260px, 6열 7행)나 360px 칸으로 이어 붙인 멈춰있는 시트가 대상이에요. 검수가 끝나면 접수증 아래 「시트 낱장 PNG 받기 (ZIP)」 버튼으로 내려받을 수 있어요. 미니는 01.png부터 42.png까지, 멈춰있는 시트는 인식된 칸 수만큼 순서대로 나와요.</p>
           </details>
           <details>
             <summary>올린 이미지나 배경 사진이 서버에 저장되나요?</summary>
-            <p>아니요. 파일 검수, 시트 분할, ZIP 생성, 대화방 배경 미리보기는 모두 이 브라우저 메모리 안에서만 처리돼요. 외부 서버로 전송되거나 저장되지 않고 탭을 닫으면 바로 사라집니다.</p>
+            <p>아니요. 파일 검수, 시트 분할, ZIP 만들기, 대화방 배경 미리보기는 모두 이 브라우저 메모리 안에서만 처리해요. 서버로 보내거나 저장하지 않아요. 탭을 닫으면 바로 사라져요.</p>
+          </details>
+          <details id="faq-trust">
+            <summary>파일을 저장하지 않는다는 걸 어떻게 믿나요?</summary>
+            <p>말만 믿지 않아도 되게, 직접 확인하는 방법이 세 가지 있어요.</p>
+            <ol class="trust-steps">
+              <li><b>인터넷을 끊어 보세요.</b> 페이지를 연 뒤 와이파이를 끄거나 비행기 모드로 바꿔도 검사가 그대로 돼요. 서버로 보내지 않으니까요. 새로고침하면 페이지를 다시 받아야 해서 열리지 않을 수 있어요. 움직이는·큰 이모티콘 예시는 공개 예시 파일을 받아야 해서 인터넷이 필요해요.</li>
+              <li><b>소스 코드를 읽어 보세요.</b> 코드가 공개돼 있어요. <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">GitHub에서 보기</a></li>
+              <li><b>네트워크 탭을 열어 보세요.</b> 개발자도구(F12)의 네트워크 탭에서 파일을 올려도 업로드 요청이 없는 걸 볼 수 있어요. 익명 방문 통계 요청만 보이고, 거기에는 파일 이름·이미지·검사 결과가 들어 있지 않아요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침</a>에 있어요.</li>
+            </ol>
           </details>
           <details>
             <summary>움직이는 WebP 3개를 올렸는데 통과가 안 돼요</summary>
-            <p>확장자가 .webp여도 실제로 2프레임 이상 움직이지 않는 정지 WebP(1프레임)는 움직이는 WebP로 인정되지 않아요. 2~24프레임으로 실제로 움직이는 WebP가 3개 이상 필요해요.</p>
+            <p>확장자가 .webp여도 정지 WebP(1프레임)는 움직이는 WebP로 인정되지 않아요. 2~24프레임으로 실제로 움직이는 WebP가 3개 이상 필요해요.</p>
           </details>
           <details>
             <summary>다크모드와 실제 크기는 어떻게 확인하나요?</summary>
-            <p>파일을 맡긴 뒤 위쪽 「실제 크기·비슷한 짝」 탭에서 20px·40px·키보드 크기를 한 번에 보고, 「테마 갤러리」에서 다크모드·12가지 대화방 색·내 배경 사진 위에서 잘 보이는지 확인할 수 있어요.</p>
+            <p>파일을 맡긴 뒤 위쪽 「실제 크기·비슷한 짝」 탭을 열어 보세요. 20px·40px·키보드 크기를 한 번에 볼 수 있어요. 「테마 갤러리」에서는 다크모드·12가지 대화방 색·내 배경 사진 위에서 잘 보이는지 확인할 수 있어요.</p>
           </details>
           <details>
             <summary>카카오 이모티콘 스튜디오 공식 도구인가요?</summary>
-            <p>아니요. 카카오와 관련 없는 개인 제작 무료 검수 도구예요. 공개된 안내서를 기준으로 제안 전 사전 점검을 돕고 있으며, 최종 규격과 심사 기준은 공식 안내서를 함께 확인해 주세요.</p>
+            <p>아니요. 카카오와 관련 없는 개인 제작 무료 검수 도구예요. 공개된 안내서를 기준으로 제안 전 사전 점검을 돕고 있어요. 최종 규격과 심사 기준은 공식 안내서를 함께 확인해 주세요.</p>
           </details>
         </div>
       </div>
@@ -575,12 +601,24 @@ footer a{color:var(--navy);text-underline-offset:3px}
   </section>
 </main>
 
-<footer>
-  <span>이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요</span>
-  <span>테마 색과 표시 크기는 실제 카톡을 비슷하게 맞춘 값이에요</span>
-  <button class="linkbtn" id="copyUrlBtn" type="button"><span>주소 복사</span></button>
-  <!--email_off--><a id="contactLink" href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의 (hello@emoticonphoto.com)</a><!--/email_off-->
-  <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
+<footer class="site-foot">
+  <div class="foot-card">
+    <div class="foot-about">
+      <p class="foot-name">이모티콘 사진관</p>
+      <p>카카오톡 이모티콘 PNG를 제안하기 전에 점검하는 무료 웹 도구예요.</p>
+      <p class="foot-note">카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
+      <p class="foot-note">테마 색과 표시 크기는 실제 카톡을 비슷하게 맞춘 값이에요</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보 처리방침</a>
+      <a href="/mini/">미니 가이드</a>
+      <!--email_off--><a id="contactLink" href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의</a><!--/email_off-->
+      <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
+      <button class="linkbtn" id="copyUrlBtn" type="button"><span>주소 복사</span></button>
+    </nav>
+  </div>
+  <p class="foot-copy">© 2026 이모티콘 사진관</p>
 </footer>
 
 <script>
@@ -725,6 +763,12 @@ document.addEventListener('click', e => {
   if (act?.dataset.act === 'pick') { $('#picker').value = ''; $('#picker').click(); }
   if (act?.dataset.act === 'sample') { track('sample', { kind }); loadSample(); }
 });
+// 규격표의 종류 이름: 그 종류를 고른 채로 위쪽 검사 도구로 돌아가요 (종류 전환은 위 [data-k] 처리가 해요)
+document.addEventListener('click', e => {
+  const j = e.target.closest('[data-spec-jump]'); if (!j) return;
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  document.querySelector(`#${$('#desk').hidden ? 'kinds0' : 'kinds1'} [data-k="${j.dataset.k}"]`)?.focus({ preventScroll: true });
+});
 $('#picker').onchange = () => $('#picker').files.length && ingest([...$('#picker').files]);
 // 화면 어디에 놓아도 맡겨져요
 let dragDepth = 0;
@@ -792,6 +836,9 @@ $('#howto').addEventListener('toggle', e => { if (e.target.open) trackOnce('guid
 $('#guide').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:spec', 'guide', { part: 'spec' }); });
 $('#submitCheck').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:checklist', 'guide', { part: 'checklist' }); });
 $('#contactLink').onclick = () => trackOnce('contact', 'contact');
+function openTrust(scroll) { const d = $('#faq-trust'); d.open = true; if (scroll) d.scrollIntoView({ block: 'center' }); }
+$('#trustLink').addEventListener('click', e => { e.preventDefault(); openTrust(true); });
+if (location.hash === '#faq-trust') openTrust(false);
 
 function showIntake() {
   ++requestId; loading = false; itemsVer++;

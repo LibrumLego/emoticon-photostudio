@@ -28,6 +28,7 @@
 
 ## 파일 구조
 - `index.html`은 홈과 검사 도구, `mini/index.html`은 미니 시트 검수·분할 가이드예요.
+- `terms/index.html`은 이용약관, `privacy/index.html`은 개인정보 처리방침이에요(시행일 2026-12-01). 통계 항목을 바꾸면 이 둘과 아래 "익명 통계"를 함께 고쳐요.
 - `404.html`은 Cloudflare Pages에서 일치하는 경로가 없을 때 보여 주는 404 페이지예요. 가이드와 404는 `assets/guide.css`를 같이 쓰고 스크립트 없이 열려요.
 - `assets/motion/v1/`에는 직접 제작한 공개 WebP 예시만 있어요. 새 버전을 쓰면 앱의 경로와 CSP 허용 경로를 함께 바꿔요.
 - `.well-known/security.txt`는 보안 문의 연락처예요. `Expires`(2027-11-30)가 지나기 전에 날짜를 새로 바꿔요.
