@@ -200,6 +200,7 @@ h1,h2,h3{letter-spacing:-.03em;margin:0}
 .errbar{background:var(--retake-bg);border-radius:var(--radius);padding:12px 16px;margin:0 0 14px;color:var(--retake);font-weight:600;white-space:pre-line}
 .notes{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px;max-width:36em}
 .notes li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.how-where{margin:6px 0 10px;font-size:13px;color:var(--ink-2)}.how-mark{flex:none;margin-top:2px;font-size:11px;line-height:1.5;font-weight:700;border-radius:5px;padding:0 6px;background:var(--retake);color:#fff;white-space:nowrap}.how-mark.chg{background:var(--changed)}.how-mark.note{background:var(--note-bg);color:var(--note)}
 .notes li svg{margin-top:3px;color:var(--sky-ink)}
 .guide{margin-top:12px;border-radius:10px;background:var(--sky);padding:8px 12px;font-size:13px;color:var(--ink-2)}
 .guide summary{cursor:pointer;font-weight:700;color:var(--navy)}
@@ -352,17 +353,11 @@ body.dragging #veil{display:grid}
 .desk:not([hidden]) ~ .seo-ref{display:none}
 
 footer.site-foot{max-width:1320px;margin:0 auto;padding:6px 20px 36px;display:block;font-size:13px;color:var(--sky-ink)}
-.foot-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;background:var(--paper);border:1px solid var(--sky-deep);border-radius:16px;padding:22px 26px;box-shadow:0 1px 2px rgba(29,43,58,.06),0 6px 18px rgba(29,43,58,.08)}
-.foot-about p{margin:0 0 6px;color:var(--ink-2);line-height:1.6}
-.foot-about .foot-name{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
-.foot-about .foot-note{font-size:13px;color:var(--sky-ink)}
-.foot-links{display:flex;flex-direction:column;gap:2px;border-left:1px dashed var(--sky-deep);padding-left:24px}
-.foot-links a,.foot-links .linkbtn{display:flex;align-items:center;min-height:32px;font-size:14px;text-align:left}
-.foot-copy{margin:12px 4px 0;font-size:12px;color:var(--sky-ink)}
-@media (max-width:760px){
-  .foot-card{grid-template-columns:1fr;padding:18px 18px}
-  .foot-links{border-left:0;padding-left:0;border-top:1px dashed var(--sky-deep);padding-top:12px}
-}
+.foot-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px 4px 0;border-top:1px dashed #b9d6ee}
+.foot-about p{margin:0;line-height:1.6;word-break:keep-all}
+.foot-about .foot-note{font-size:12px;color:#3f6687}
+.foot-links{order:-1;display:flex;flex-wrap:wrap;gap:0 16px}
+.foot-links a,.foot-links .linkbtn{display:inline-flex;align-items:center;min-height:32px;font-size:13px;text-align:left}
 footer a{color:var(--navy);text-underline-offset:3px}
 
 @media (max-width:1180px){
@@ -541,12 +536,13 @@ footer a{color:var(--navy);text-underline-offset:3px}
         <div class="faq-list">
           <details id="howto">
             <summary>사용법·표시 보는 법</summary>
+            <p class="how-where">검사 결과에서 <b>각 칸 그림 아래</b>에 이런 표시가 붙어요.</p>
             <ul class="notes how-notes">
-              <li><svg class="i"><use href="#i-ok"/></svg><span><b>빨강 표시(손볼 칸):</b> 규격 위반이에요(크기·용량·형식·빈칸·투명 배경 아님·프레임). 제안 전에 고쳐 주세요.</span></li>
-              <li><svg class="i"><use href="#i-info"/></svg><span><b>하늘색 표시(참고):</b> 다크모드·여백 보기 점검이에요. 규격 위반은 아니라서 괜찮으면 그대로 써도 돼요.</span></li>
-              <li><svg class="i"><use href="#i-ok"/></svg><span><b>파랑 「바뀜」:</b> 수정한 파일을 다시 맡기면 이전보다 달라진 칸만 표시해 줘요.</span></li>
-              <li><svg class="i"><use href="#i-ok"/></svg><span><b>위쪽 탭 3개:</b> 검수 뒤 「실제 크기·비슷한 짝」과 「테마 갤러리」에서 실제 채팅 모습을 비교해 보세요.</span></li>
+              <li><span class="how-mark">용량</span><span><b>손볼 칸(빨강):</b> 규격 위반이에요. 크기·용량·형식·빈칸·투명 배경·프레임 중 걸린 항목이 붙어요. 제안 전에 고쳐 주세요.</span></li>
+              <li><span class="how-mark note">다크</span><span><b>참고(하늘색):</b> 다크모드·여백 보기 점검이에요. 규격 위반이 아니라서 괜찮으면 그대로 써도 돼요.</span></li>
+              <li><span class="how-mark chg">바뀜</span><span><b>바뀐 칸(파랑):</b> 고친 파일을 다시 맡기면 이전과 달라진 칸에 붙어요.</span></li>
             </ul>
+            <p class="how-where">검사 뒤 위쪽 「실제 크기·비슷한 짝」·「테마 갤러리」 탭에서 실제 채팅 모습을 비교해 보세요.</p>
           </details>
           <details>
             <summary>시트 한 장을 낱장 PNG로 자를 수 있나요?</summary>
@@ -620,10 +616,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
 <footer class="site-foot">
   <div class="foot-card">
     <div class="foot-about">
-      <p class="foot-name">이모티콘 사진관</p>
-      <p>카카오톡 이모티콘 PNG를 제안하기 전에 점검하는 무료 웹 도구예요.</p>
-      <p class="foot-note">카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
-      <p class="foot-note">테마 색과 표시 크기는 실제 카톡을 비슷하게 맞춘 값이에요</p>
+      <p class="foot-note">© 2026 이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
     </div>
     <nav class="foot-links" aria-label="사이트 정보">
       <a href="/terms/">이용약관</a>
@@ -635,7 +628,6 @@ footer a{color:var(--navy);text-underline-offset:3px}
       <button class="linkbtn" id="installBtn" type="button" hidden><span>앱으로 설치</span></button>
     </nav>
   </div>
-  <p class="foot-copy">© 2026 이모티콘 사진관</p>
 </footer>
 
 <script>
