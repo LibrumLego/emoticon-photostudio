@@ -29,15 +29,21 @@ h1 {
 h2 { margin: 26px 0 8px; font-size: 20px; }
 p { margin: 8px 0; }
 a { color: #234d75; text-underline-offset: 3px; }
-.brand { font-weight: 750; }
+/* 로고와 버튼 모양 링크는 밑줄 없이: 밑줄은 본문 속 링크에만 써요 */
+.brand { font-weight: 750; text-decoration: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
 .actions a {
+  display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
+  text-decoration: none;
   padding: 8px 14px;
   border: 1px solid #bdd4ea;
   border-radius: 10px;
   font-weight: 700;
 }
-.actions .primary { color: #fff; background: #244c73; border-color: #244c73; }
+.actions .primary, .actions .primary:visited { color: #fff; background: #244c73; border-color: #244c73; }
+.actions a:hover { border-color: #244c73; }
+.actions .primary:hover { background: #1f3a5c; }
+.actions a:focus-visible, .brand:focus-visible { outline: 2px solid #2f6fd6; outline-offset: 2px; border-radius: 6px; }
 ol, ul { margin: 8px 0; padding-inline-start: 26px; }
 li + li { margin-top: 8px; }
 .page-note { margin-top: 28px; border-top: 1px dashed #bfd6e8; padding-top: 12px; font-size: 14px; }
