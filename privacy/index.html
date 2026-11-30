@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <title>개인정보 처리방침 | 이모티콘 사진관</title>
 <meta name="description" content="이모티콘 사진관은 이미지와 파일 이름을 수집하지 않고 브라우저 안에서만 처리해요. 익명 통계와 글꼴 요청을 안내해요.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://emoticonphoto.com/privacy/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1f3a5c">
 <link rel="stylesheet" href="/assets/guide.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이모티콘 사진관">
@@ -31,7 +33,7 @@
   <ul>
     <li>업로드한 이미지, 파일 이름, 이미지에서 얻은 픽셀 정보, 검사 결과, 대화방 배경 사진은 수집하지 않아요.</li>
     <li>이 정보는 브라우저 메모리에서만 처리하고, 서버로 보내거나 저장하지 않아요. 탭을 닫으면 사라져요.</li>
-    <li>쿠키와 브라우저 저장소(localStorage 등)를 쓰지 않아요.</li>
+    <li>쿠키와 localStorage는 쓰지 않아요. 오프라인에서도 열리도록 사이트 자체의 공개 파일(HTML·CSS·아이콘·예시 그림)만 브라우저 캐시(Cache Storage)에 보관해요. 올린 파일, 파일 이름, 검사 결과, 배경 사진은 캐시하지 않아요. 브라우저 설정의 사이트 데이터 삭제로 지울 수 있어요.</li>
   </ul>
   <h2>2. 익명 사용 통계 (Umami Cloud)</h2>
   <p>방문 수와 기능 사용 횟수를 익명으로 세기 위해 Umami Cloud(gateway.umami.is)로 아래 항목만 보내요. 외부 추적 스크립트는 쓰지 않고, 쿠키도 보내지 않아요.</p>

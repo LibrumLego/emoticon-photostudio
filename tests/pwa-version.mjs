@@ -1,0 +1,36 @@
+// sw.js의 VERSION을 캐시 목록 파일 내용으로 계산해요.
+//   node tests/pwa-version.mjs          계산 값 출력
+//   node tests/pwa-version.mjs --write  sw.js의 VERSION을 계산 값으로 고침
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+export const swPath = root + 'sw.js';
+export const readSw = () => readFileSync(swPath, 'utf8');
+
+export function precacheList(sw = readSw()) {
+  const body = sw.match(/const PRECACHE = \[([\s\S]*?)\];/)[1];
+  return [...body.matchAll(/'([^']+)'/g)].map(m => m[1]);
+}
+export function fileOf(path) {
+  const rel = path.endsWith('/') ? path + 'index.html' : path;
+  return root + rel.slice(1);
+}
+export function expectedVersion(sw = readSw()) {
+  const h = createHash('sha256');
+  for (const path of precacheList(sw)) {
+    let buf = readFileSync(fileOf(path));
+    if (/\.(html|css|svg|webmanifest)$/.test(fileOf(path))) buf = Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'));
+    h.update(path + '\0').update(buf).update('\0');
+  }
+  return h.digest('hex').slice(0, 8);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const v = expectedVersion();
+  if (process.argv.includes('--write')) {
+    writeFileSync(swPath, readSw().replace(/const VERSION = '[^']*';/, `const VERSION = '${v}';`));
+  }
+  console.log(v);
+}
