@@ -4,9 +4,9 @@
   "description": "카카오톡 이모티콘 제안 전 규격 검사 (브라우저 안에서만 처리)",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }
