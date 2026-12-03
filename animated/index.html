@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<title>움직이는·큰 이모티콘 WebP 프레임·용량 점검 | 이모티콘 사진관</title>
+<meta name="description" content="움직이는 이모티콘 WebP 3개 이상·24프레임 이하·650KB, 큰 이모티콘 1MB 규격을 제안 전에 확인하는 방법이에요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://emoticonphoto.com/animated/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1f3a5c">
+<link rel="stylesheet" href="/assets/guide.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이모티콘 사진관">
+<meta property="og:title" content="움직이는·큰 이모티콘 WebP 프레임·용량 점검 | 이모티콘 사진관">
+<meta property="og:description" content="움직이는 이모티콘 WebP 3개 이상·24프레임 이하·650KB, 큰 이모티콘 1MB 규격을 제안 전에 확인하는 방법이에요.">
+<meta property="og:url" content="https://emoticonphoto.com/animated/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://emoticonphoto.com/og.png?v=hamster-1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이모티콘 사진관의 햄스터 예시와 규격 검수 안내">
+</head>
+<body>
+<main class="card doc">
+  <a class="brand" href="/">이모티콘 사진관</a>
+  <p class="meta">카카오톡 이모티콘 제안 전 점검 · 비공식 개인 도구</p>
+  <h1>움직이는·큰 이모티콘 WebP 점검</h1>
+  <p>움직이는 이모티콘과 큰 이모티콘은 WebP 파일의 겉모습(확장자)이 아니라 안에 든 프레임을 봐야 해요. 확장자만 .webp인 정지 파일은 움직이는 WebP 3개에 들어가지 않거든요. 제안 전에 개수와 프레임 수를 한 번에 세어 보는 방법을 정리했어요.</p>
+  <nav class="actions" aria-label="검수 도구">
+    <a class="primary" href="/">내 WebP 검사하기</a>
+    <a href="/?demo=anim">움직이는 예시 보기</a>
+  </nav>
+  <p class="small">큰 이모티콘 예시는 <a href="/?demo=large">여기</a>에서 볼 수 있어요. 예시는 직접 그린 그림이에요.</p>
+
+  <section aria-labelledby="spec">
+    <h2 id="spec">한눈에 보는 규격</h2>
+    <table class="info">
+      <thead><tr><th scope="col">항목</th><th scope="col">움직이는</th><th scope="col">큰 이모티콘</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">개수</th><td>24개</td><td>16개</td></tr>
+        <tr><th scope="row">크기</th><td>360×360px</td><td>540×540px, 540×300px, 300×540px 중 하나</td></tr>
+        <tr><th scope="row">용량</th><td>650KB 이하</td><td>1MB 이하</td></tr>
+        <tr><th scope="row">형식</th><td>WebP 또는 PNG</td><td>WebP 또는 PNG</td></tr>
+        <tr><th scope="row">움직이는 WebP</th><td>3개 이상, 나머지는 PNG 가능</td><td>3개 이상, 나머지는 PNG 가능</td></tr>
+        <tr><th scope="row">프레임</th><td>24프레임 이하 *</td><td>24프레임 이하</td></tr>
+      </tbody>
+    </table>
+    <p class="small">* 움직이는 이모티콘의 24프레임 기준은 움직이는 이모티콘 페이지에서 직접 읽지 못했어요. 큰 이모티콘 페이지의 값을 같이 적용한 것이라서, 제안 전에 안내서에서 한 번 더 확인해 주세요.</p>
+    <p class="small">출처: 카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준). 규격은 바뀔 수 있어요.</p>
+    <figure class="fig">
+      <img src="/assets/motion/v2/anim-01.webp" width="360" height="360" alt="이모티콘 사진관이 직접 만든 360×360px 움직이는 WebP 예시. 8장면이 반복돼요.">
+      <figcaption class="small">사진관이 직접 만든 움직이는 예시(360×360px, 8프레임)예요.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="mistakes">
+    <h2 id="mistakes">자주 하는 실수</h2>
+    <ul>
+      <li><strong>정지 WebP를 움직이는 WebP로 센 경우.</strong> 확장자가 .webp여도 프레임이 1개뿐이면 정지 이미지예요. 움직이는 WebP는 프레임이 2개 이상이어야 하고, 3개 이상 필요해요.</li>
+      <li><strong>25프레임 이상.</strong> 프레임이 24개를 넘으면 해당 칸에 ‘프레임’ 표시가 붙어요. 실제 프레임 수를 접수증에서 확인해 주세요.</li>
+      <li><strong>용량 초과.</strong> 움직이는 이모티콘은 한 장에 650KB, 큰 이모티콘은 1MB까지예요. 프레임이 많을수록 커지기 쉬워요.</li>
+      <li><strong>배경을 칠한 경우.</strong> 배경은 투명해야 해요. 칠하면 네모난 판처럼 보여서 ‘배경’ 표시가 붙어요.</li>
+      <li><strong>크기가 어긋난 경우.</strong> 움직이는 이모티콘은 360×360px, 큰 이모티콘은 세 가지 크기 중 하나여야 해요.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="howto">
+    <h2 id="howto">이 도구로 확인하는 법</h2>
+    <ol>
+      <li><strong>종류 고르기.</strong> 홈에서 ‘움직이는’ 또는 ‘큰 이모티콘’을 골라요. 종류가 다르면 개수와 크기 기준이 달라져요.</li>
+      <li><strong>파일 맡기기.</strong> ‘파일 맡기기’ 버튼을 누르거나 파일을 화면에 끌어다 놓아요. PNG와 WebP를 섞어서 올려도 돼요.</li>
+      <li><strong>접수증 보기.</strong> 접수증의 ‘움직이는 WebP’ 줄에서 움직이는 WebP가 몇 개인지, 3개 이상이면 통과로 나와요. 각 칸에는 ‘움직임 · 8프레임’처럼 프레임 수가 보이고, 정지 파일은 ‘정지’로 나와요.</li>
+      <li><strong>빨강 칸 고치기.</strong> 빨강으로 표시된 칸은 원본 작업 도구에서 고쳐 다시 맡겨 주세요.</li>
+    </ol>
+    <p>여백과 다크모드는 가능하면 마지막 장면 기준으로 봐요. 브라우저가 마지막 장면을 꺼내지 못하면 첫 장면으로 보고, 어느 쪽 기준인지 칸마다 적어 줘요. 이 둘은 규격이 아니라 참고 정보라서 빨강으로 세지 않아요.</p>
+    <p><strong>검사하지 못하는 것.</strong> 재생 시간과 움직임이 자연스러운지는 확인하지 못해요. 제안하기 전에 직접 재생해서 봐 주세요.</p>
+    <figure class="fig">
+      <img src="/assets/motion/v2/large-02.webp" width="540" height="300" alt="이모티콘 사진관이 직접 만든 540×300px 가로형 큰 이모티콘 WebP 예시. 8장면이 반복돼요.">
+      <figcaption class="small">사진관이 직접 만든 가로형 큰 이모티콘 예시(540×300px, 8프레임)예요.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">자주 묻는 질문</h2>
+    <h3>정지 WebP를 섞어도 되나요?</h3>
+    <p>네. 움직이는 WebP가 3개 이상이면 나머지는 정지 WebP나 PNG여도 돼요. 다만 정지 WebP는 움직이는 WebP 개수에 들어가지 않아요.</p>
+    <h3>프레임 수는 어떻게 세나요?</h3>
+    <p>WebP 파일 안의 프레임 정보를 하나씩 세요. 움직임 표시가 있고 프레임이 2개 이상일 때만 움직이는 WebP로 보고, 그 프레임 수가 24개를 넘으면 해당 칸에 표시해요. 프레임이 1개면 정지로 나와요.</p>
+    <h3>WebP 3개를 올렸는데 통과가 안 돼요.</h3>
+    <p>접수증에서 3개 모두 ‘움직임’으로 나오는지 보세요. ‘정지’로 나오는 파일이 있으면 움직이는 WebP로 세지 않고, 그만큼 더 필요하다고 알려 줘요. 개수가 모자라거나 많아도 통과가 안 돼요.</p>
+    <h3>올린 파일은 어디로 가나요?</h3>
+    <p>브라우저 메모리에서만 처리해요. 이미지와 파일 이름은 저장하거나 서버로 보내지 않아요.</p>
+  </section>
+
+  <div class="page-note">
+    <p>카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준)를 바탕으로 했어요. 카카오와 관련 없는 개인 도구이며 공식 검수가 아니에요.</p>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="foot-card">
+    <div class="foot-about">
+      <p class="foot-note">© 2026 이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보 처리방침</a>
+      <a href="/mini/">미니 가이드</a>
+      <!--email_off--><a href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의</a><!--/email_off-->
+      <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

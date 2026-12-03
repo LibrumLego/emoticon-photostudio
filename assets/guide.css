@@ -46,6 +46,10 @@ a { color: #234d75; text-underline-offset: 3px; }
 .actions a:focus-visible, .brand:focus-visible { outline: 2px solid #2f6fd6; outline-offset: 2px; border-radius: 6px; }
 ol, ul { margin: 8px 0; padding-inline-start: 26px; }
 li + li { margin-top: 8px; }
+.fig { margin: 16px 0; }
+.fig img { display: block; max-width: 100%; height: auto; border: 1px solid #e6eff7; border-radius: 12px; background: #f5f9fd; }
+.fig figcaption { margin-top: 6px; }
+h3 { margin: 18px 0 4px; font-size: 16px; color: #193653; }
 .page-note { margin-top: 28px; border-top: 1px dashed #bfd6e8; padding-top: 12px; font-size: 14px; }
 .meta { margin: 4px 0 16px; font-size: 14px; color: #44576a; }
 .small { font-size: 13px; color: #44576a; }

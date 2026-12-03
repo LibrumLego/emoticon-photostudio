@@ -72,7 +72,7 @@ test('ok가 아닌 응답은 캐시하지 않아요', async () => {
 });
 
 test('precache 목록은 같은 출처 공개 파일뿐이에요', () => {
-  const expected = ['/', '/mini/', '/terms/', '/privacy/', '/404.html', '/assets/guide.css', '/favicon.svg', '/apple-touch-icon.png',
+  const expected = ['/', '/mini/', '/animated/', '/terms/', '/privacy/', '/404.html', '/assets/guide.css', '/favicon.svg', '/apple-touch-icon.png',
     '/manifest.webmanifest', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png', '/assets/icons/icon-maskable-512.png'];
   assert.deepEqual(precacheList(), expected);
   for (const p of precacheList()) assert.ok(p.startsWith('/') && !p.startsWith('//') && !p.includes('://'), p);

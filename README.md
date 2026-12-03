@@ -27,7 +27,7 @@
 카카오와 무관한 개인 도구예요. 카카오 이모티콘 스튜디오의 공식 검수가 아니에요. 카카오톡은 (주)카카오의 상표예요.
 
 ## 파일 구조
-- `index.html`은 홈과 검사 도구, `mini/index.html`은 미니 시트 검수·분할 가이드예요.
+- `index.html`은 홈과 검사 도구, `mini/index.html`은 미니 시트 검수·분할 가이드예요. `animated/index.html`은 움직이는·큰 이모티콘 WebP 점검 가이드예요(규격 수치는 `KINDS`와 같아야 하고 `tests/animated.test.mjs`가 확인해요).
 - `terms/index.html`은 이용약관, `privacy/index.html`은 개인정보 처리방침이에요(시행일 2026-12-01). 통계 항목을 바꾸면 이 둘과 아래 "익명 통계"를 함께 고쳐요.
 - `404.html`은 Cloudflare Pages에서 일치하는 경로가 없을 때 보여 주는 404 페이지예요. 가이드와 404는 `assets/guide.css`를 같이 쓰고 스크립트 없이 열려요.
 - `assets/motion/v2/`에는 직접 제작한 공개 WebP 예시만 있어요. 새 버전을 쓰면 앱의 경로와 CSP 허용 경로를 함께 바꿔요.
@@ -36,7 +36,7 @@
 - `7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt`는 IndexNow(네이버·Bing 등에 새 주소를 바로 알리는 방식) 소유 확인 키예요. 지우지 마세요. 페이지를 추가·크게 바꾸면 배포 뒤 아래처럼 알려요(구글은 IndexNow를 쓰지 않아 서치콘솔 sitemap으로 알려요).
   ```bash
   for ep in https://searchadvisor.naver.com/indexnow https://api.indexnow.org/indexnow; do curl -s -o /dev/null -w "%{http_code} $ep
-" -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/"]}'; done
+" -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/","https://emoticonphoto.com/animated/"]}'; done
   ```
 - `_redirects`는 사이트에 쓰지 않는 저장소 파일(문서, `tests/`, `docs/`, 설정 파일)이 공개 주소에서 열리지 않게 해요. 루트에 새 내부 파일을 추가하면 여기에도 추가해요.
 
