@@ -33,6 +33,11 @@
 - `assets/motion/v2/`에는 직접 제작한 공개 WebP 예시만 있어요. 새 버전을 쓰면 앱의 경로와 CSP 허용 경로를 함께 바꿔요.
 - `.well-known/security.txt`는 보안 문의 연락처예요. `Expires`(2027-11-30)가 지나기 전에 날짜를 새로 바꿔요.
 - `sw.js`, `manifest.webmanifest`, `assets/icons/`는 설치·오프라인 지원(PWA)이에요. 아이콘은 `favicon.svg`를 렌더링해서 만든 PNG예요.
+- `7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt`는 IndexNow(네이버·Bing 등에 새 주소를 바로 알리는 방식) 소유 확인 키예요. 지우지 마세요. 페이지를 추가·크게 바꾸면 배포 뒤 아래처럼 알려요(구글은 IndexNow를 쓰지 않아 서치콘솔 sitemap으로 알려요).
+  ```bash
+  for ep in https://searchadvisor.naver.com/indexnow https://api.indexnow.org/indexnow; do curl -s -o /dev/null -w "%{http_code} $ep
+" -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/"]}'; done
+  ```
 - `_redirects`는 사이트에 쓰지 않는 저장소 파일(문서, `tests/`, `docs/`, 설정 파일)이 공개 주소에서 열리지 않게 해요. 루트에 새 내부 파일을 추가하면 여기에도 추가해요.
 
 ## 개발 메모
