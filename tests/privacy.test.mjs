@@ -48,6 +48,13 @@ for (const [label, env] of [
   ['Do Not Track', { dnt: '1' }],
   ['Global Privacy Control', { gpc: true }],
   ['?notrack', { search: '?notrack' }],
+  ['자동화 브라우저(navigator.webdriver)', { webdriver: true }],
+  ['헤드리스 Chrome', { ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36' }],
+  ['Googlebot', { ua: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' }],
+  ['네이버 Yeti', { ua: 'Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd)' }],
+  ['Daum 검색 봇', { ua: 'Mozilla/5.0 (compatible; Daum/4.1; +http://cs.daum.net/faq/15/4118.html?faqId=28966) Daumoa' }],
+  ['카카오톡 링크 미리보기', { ua: 'facebookexternalhit/1.1; kakaotalk-scrap/1.0' }],
+  ['Lighthouse', { ua: 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 Chrome-Lighthouse' }],
 ]) {
   test(`${label}에서는 요청을 0건 보내요`, () => {
     const t = loadTracker(env);
@@ -55,6 +62,23 @@ for (const [label, env] of [
     t.track('upload', { kind: 'mini', files: '1', sheet: false, switched: false });
     t.trackOnce('share', 'share');
     assert.equal(t.sent.length, 0);
+  });
+}
+
+// 봇 거르기가 실제 사람의 브라우저까지 막으면 안 돼요 (특히 국내 앱 안 브라우저)
+for (const [label, ua] of [
+  ['아이폰 사파리', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'],
+  ['안드로이드 크롬', 'Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'],
+  ['카카오톡 앱 안 브라우저', 'Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 KAKAOTALK 10.8.0'],
+  ['네이버 앱', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 NAVER(inapp; search; 2000; 12.10.0)'],
+  ['다음 앱', 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DaumApps/8.1.0'],
+  ['스레드·인스타 앱 안 브라우저', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Barcelona 360.0.0 Instagram 360.0.0'],
+  ['PC 엣지', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0'],
+]) {
+  test(`${label}는 사람으로 세요`, () => {
+    const t = loadTracker({ ua });
+    t.track();
+    assert.equal(t.sent.length, 1);
   });
 }
 

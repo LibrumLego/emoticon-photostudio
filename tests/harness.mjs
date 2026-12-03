@@ -61,18 +61,18 @@ export function loadCore() {
 }
 
 // 통계 코드만 담은 샌드박스. location·navigator·fetch를 가짜로 넣고 보낸 요청을 모아요
-export function loadTracker({ hostname = 'emoticonphoto.com', search = '', pathname = '/', dnt = null, gpc = false } = {}) {
+export function loadTracker({ hostname = 'emoticonphoto.com', search = '', pathname = '/', dnt = null, gpc = false, ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', webdriver = false } = {}) {
   const sent = [];
   const ctx = vm.createContext({
     location: { hostname, search, pathname },
-    navigator: { doNotTrack: dnt, globalPrivacyControl: gpc, language: 'ko-KR' },
+    navigator: { doNotTrack: dnt, globalPrivacyControl: gpc, language: 'ko-KR', userAgent: ua, webdriver },
     document: { title: '이모티콘 사진관' },
     window: { screen: { width: 1280, height: 800 } },
     URLSearchParams,
     JSON,
     fetch: (url, init) => { sent.push({ url, init, body: JSON.parse(init.body) }); return Promise.resolve(); },
   });
-  const code = [declSource('UMAMI'), declSource('onceSeen'), fnSource('trackOn'), fnSource('track'), fnSource('trackOnce'),
+  const code = [declSource('UMAMI'), declSource('BOT_UA'), declSource('onceSeen'), fnSource('trackOn'), fnSource('track'), fnSource('trackOnce'),
     'globalThis.t = { trackOn, track, trackOnce };'].join('\n');
   vm.runInContext(code, ctx, { filename: 'index.html#track' });
   return { ...ctx.t, sent };
