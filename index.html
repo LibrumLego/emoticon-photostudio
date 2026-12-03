@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zubX1T0b3/5LkEeogffaoB/cb/Th23tNq9m6vQA3vPM='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jaUwZcKUDMRpiyHW+LTvZ4UyRNtd/XEOW4BFcg4DdBY='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -696,11 +696,14 @@ const kbVal = (kb, over) => over && kbAtLimit(kb) ? limitText() + ' 초과' : kb
    파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요. 외부 스크립트 없이 여기서 직접 보내요. */
 const UMAMI = { website: 'c2701a57-300d-43ba-8bb2-024a4d6f359f', endpoint: 'https://gateway.umami.is/api/send', hosts: ['emoticonphoto.com'] };
 const onceSeen = new Set();
+const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|scrap|preview|facebookexternalhit|yeti|daumoa/i;
 function trackOn() {
   try {
     if (!UMAMI.hosts.includes(location.hostname)) return false;      // 로컬이나 파일로 연 경우는 보내지 않아요
     if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return false;
     if (new URLSearchParams(location.search).has('notrack')) return false; // 운영자 자기 방문 제외용
+    if (navigator.webdriver) return false;                                // 자동화 브라우저(QA 도구·스크래퍼)는 세지 않아요
+    if (BOT_UA.test(navigator.userAgent || '')) return false;             // 검색·미리보기 봇과 헤드리스 브라우저
     return true;
   } catch { return false; }
 }
