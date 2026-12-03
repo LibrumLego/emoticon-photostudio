@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jaUwZcKUDMRpiyHW+LTvZ4UyRNtd/XEOW4BFcg4DdBY='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z4RVXfenaGpqSOk6aKZnFtf/62aOLn8olWrb5qKyUdc='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -531,8 +531,8 @@ footer a{color:var(--navy);text-underline-offset:3px}
             <tbody>
               <tr><td><b class="spec-kind">미니</b> <a class="spec-guide" href="/mini/">시트 가이드 ›</a></td><td data-label="개수">42개</td><td data-label="크기 (px)">180×180 (시트 1080×1260)</td><td data-label="용량">100KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
               <tr><td><b class="spec-kind">멈춰있는</b></td><td data-label="개수">32개</td><td data-label="크기 (px)">360×360 (360px 시트 가능)</td><td data-label="용량">150KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
-              <tr><td><b class="spec-kind">움직이는</b></td><td data-label="개수">24개</td><td data-label="크기 (px)">360×360</td><td data-label="용량">650KB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
-              <tr><td><b class="spec-kind">큰 이모티콘</b></td><td data-label="개수">16개</td><td data-label="크기 (px)">540×540 / 540×300 / 300×540</td><td data-label="용량">1MB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
+              <tr><td><b class="spec-kind">움직이는</b> <a class="spec-guide" href="/animated/">WebP 가이드 ›</a></td><td data-label="개수">24개</td><td data-label="크기 (px)">360×360</td><td data-label="용량">650KB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
+              <tr><td><b class="spec-kind">큰 이모티콘</b> <a class="spec-guide" href="/animated/">WebP 가이드 ›</a></td><td data-label="개수">16개</td><td data-label="크기 (px)">540×540 / 540×300 / 300×540</td><td data-label="용량">1MB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
             </tbody>
           </table>
         </div>
@@ -573,7 +573,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
           </details>
           <details>
             <summary>움직이는 WebP 3개를 올렸는데 통과가 안 돼요</summary>
-            <p>확장자가 .webp여도 정지 WebP(1프레임)는 움직이는 WebP로 인정되지 않아요. 2~24프레임으로 실제로 움직이는 WebP가 3개 이상 필요해요.</p>
+            <p>확장자가 .webp여도 정지 WebP(1프레임)는 움직이는 WebP로 인정되지 않아요. 2~24프레임으로 실제로 움직이는 WebP가 3개 이상 필요해요. 자세한 확인 방법은 <a href="/animated/">움직이는·큰 이모티콘 WebP 가이드</a>에 있어요.</p>
           </details>
           <details>
             <summary>다크모드와 실제 크기는 어떻게 확인하나요?</summary>
@@ -2118,6 +2118,9 @@ function line({ who, text, emos }, sk) {
 }
 
 const isDemoInit = new URLSearchParams(location.search).has('demo');
+// ?demo=still·anim·large 로 열면 그 종류의 예시를 보여 줘요 (값이 없거나 모르는 값이면 미니). 통계에는 값 없이 ?demo만 가요
+const demoKind = new URLSearchParams(location.search).get('demo');
+if (isDemoInit && Object.hasOwn(KINDS, demoKind)) kind = demoKind;
 drawKinds(false);
 drawSkinPanels(); applySkin();
 // ?demo 로 열면 예시 시트를 바로 보여 줘요 (공유·소개용 링크)
