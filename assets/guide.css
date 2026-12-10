@@ -65,3 +65,14 @@ table.info th { color: #193653; background: #f5f9fd; white-space: nowrap; }
 .foot-about .foot-note{font-size:12px;color:#3f6687}
 .foot-links{order:-1;display:flex;flex-wrap:wrap;gap:0 16px}
 .foot-links a,.foot-links .linkbtn{display:inline-flex;align-items:center;min-height:32px;font-size:13px;text-align:left}
+/* 열이 많은 표: 좁은 화면에서는 행마다 카드처럼 쌓아요 */
+@media (max-width: 600px) {
+  table.info.wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.info.wide, table.info.wide tbody, table.info.wide tr, table.info.wide th, table.info.wide td { display: block; }
+  table.info.wide tr { padding: 8px 0; border-bottom: 1px solid #e6eff7; }
+  table.info.wide tr:last-child { border-bottom: 0; }
+  table.info.wide th[scope="row"] { border-bottom: 0; background: none; font-size: 16px; padding-bottom: 2px; }
+  table.info.wide td { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; border-bottom: 0; padding: 3px 10px; }
+  table.info.wide td::before { content: attr(data-label); color: #3f6687; font-weight: 700; }
+}
+table.info.wide td[data-label="개수"] { white-space: nowrap; }

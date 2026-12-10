@@ -1,13 +1,14 @@
 // 오프라인에서도 사이트를 열기 위한 서비스 워커예요.
 // 사이트 자체의 공개 파일만 캐시해요. 올린 파일·파일 이름·검사 결과·배경 사진은 이 파일을 거치지 않아요.
 // 캐시 목록 파일을 바꾸면 VERSION을 올려요: node tests/pwa-version.mjs --write
-const VERSION = '0050f62e';
+const VERSION = '64303d37';
 const CACHE = `photostudio-${VERSION}`;
 const RUNTIME_PREFIX = '/assets/motion/v2/';
 const PRECACHE = [
   '/',
   '/mini/',
   '/animated/',
+  '/guide/',
   '/terms/',
   '/privacy/',
   '/404.html',
