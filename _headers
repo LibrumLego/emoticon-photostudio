@@ -19,6 +19,10 @@
 /assets/motion/v2/*
   Cache-Control: public, max-age=31536000, immutable
 
+# RSS 피드 (네이버 서치어드바이저 제출용)
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
 # Cloudflare 기본 주소와 미리보기 배포는 검색에 나오지 않게 해요 (본 주소는 emoticonphoto.com)
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

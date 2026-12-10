@@ -28,7 +28,7 @@ test('title·description 길이, canonical, 스크립트 없음', () => {
   const desc = page.match(/name="description" content="([^"]+)"/)[1];
   assert.ok(desc.length <= 120, `description ${desc.length}자`);
   assert.ok(page.includes('<link rel="canonical" href="https://emoticonphoto.com/animated/">'));
-  assert.ok(!/<script/i.test(page));
+  assert.deepEqual([...page.matchAll(/<script([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"'), [], '실행 스크립트 없음(JSON-LD만)');
   assert.ok(!/<title>[^<]*카카오/.test(page), '제목에 카카오를 넣지 않아요');
   assert.ok(page.includes("manifest-src 'self'"));
   assert.deepEqual([...page.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map(m => m[1])

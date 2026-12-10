@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<title>카카오톡 이모티콘 규격 정리: 사이즈·해상도·용량·프레임 수 (비공식)</title>
+<meta name="description" content="카카오톡 이모티콘 종류별 사이즈(px)·개수·용량과 움직이는 이모티콘 프레임 수를 표 하나로 정리했어요. 제안 전 체크리스트와 FAQ도 있어요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://emoticonphoto.com/guide/">
+<link rel="alternate" type="application/rss+xml" title="이모티콘 사진관 가이드" href="https://emoticonphoto.com/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1f3a5c">
+<link rel="stylesheet" href="/assets/guide.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="이모티콘 사진관">
+<meta property="og:title" content="카카오톡 이모티콘 규격 정리: 사이즈·해상도·용량·프레임 수 (비공식)">
+<meta property="og:description" content="종류별 사이즈(px)·개수·용량·프레임 수를 표 하나로 정리한 비공식 가이드예요.">
+<meta property="og:url" content="https://emoticonphoto.com/guide/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://emoticonphoto.com/og.png?v=hamster-1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이모티콘 사진관의 햄스터 예시와 규격 검수 안내">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "카카오톡 이모티콘 규격 정리: 사이즈·해상도·용량·프레임 수 (비공식)",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "mainEntityOfPage": "https://emoticonphoto.com/guide/",
+      "image": "https://emoticonphoto.com/og.png?v=hamster-1",
+      "author": { "@type": "Organization", "name": "이모티콘 사진관", "url": "https://emoticonphoto.com/" },
+      "publisher": { "@type": "Organization", "name": "이모티콘 사진관", "url": "https://emoticonphoto.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://emoticonphoto.com/" },
+        { "@type": "ListItem", "position": 2, "name": "가이드", "item": "https://emoticonphoto.com/guide/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main class="card doc">
+  <a class="brand" href="/">이모티콘 사진관</a>
+  <p class="meta">카카오톡 이모티콘 제안 전 점검 · 비공식 개인 도구</p>
+  <h1>카카오톡 이모티콘 규격 정리: 사이즈·해상도·용량·프레임 수</h1>
+  <p>카카오톡 이모티콘은 종류마다 사이즈(px)·개수·용량이 달라요. 미니·멈춰있는·움직이는·큰 이모티콘 네 종류의 규격을 한 곳에 모았어요. 이 글은 카카오와 관련 없는 개인 도구의 비공식 정리예요. 제안 전에 공식 안내서를 꼭 한 번 더 확인해 주세요.</p>
+  <nav class="actions" aria-label="검수 도구">
+    <a class="primary" href="/">내 파일 검사하기</a>
+    <a href="/?demo">예시 보기</a>
+  </nav>
+  <p class="small">바로 가기: <a href="#spec">규격표</a> · <a href="#mini">미니</a> · <a href="#still">멈춰있는</a> · <a href="#anim">움직이는</a> · <a href="#large">큰 이모티콘</a> · <a href="#transparent">투명 배경</a> · <a href="#dark">다크모드</a> · <a href="#checklist">체크리스트</a> · <a href="#faq">FAQ</a></p>
+
+  <section aria-labelledby="spec">
+    <h2 id="spec">한눈에 보는 규격표</h2>
+    <p>해상도는 이미지 크기(가로×세로 px)로 정해져 있어요. 아래 크기에 정확히 맞춰 주세요.</p>
+    <table class="info wide">
+      <thead><tr><th scope="col">종류</th><th scope="col">개수</th><th scope="col">크기(해상도, px)</th><th scope="col">용량(1개당)</th><th scope="col">형식</th><th scope="col">움직임·프레임</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">미니</th><td data-label="개수">42개</td><td data-label="크기(px)">180×180</td><td data-label="용량">100KB 이하</td><td data-label="형식">PNG</td><td data-label="움직임·프레임">없음</td></tr>
+        <tr><th scope="row">멈춰있는</th><td data-label="개수">32개</td><td data-label="크기(px)">360×360</td><td data-label="용량">150KB 이하</td><td data-label="형식">PNG</td><td data-label="움직임·프레임">없음</td></tr>
+        <tr><th scope="row">움직이는</th><td data-label="개수">24개</td><td data-label="크기(px)">360×360</td><td data-label="용량">650KB 이하</td><td data-label="형식">WebP 3개 이상 + PNG</td><td data-label="움직임·프레임">24프레임 이하 *</td></tr>
+        <tr><th scope="row">큰 이모티콘</th><td data-label="개수">16개</td><td data-label="크기(px)">540×540, 540×300, 300×540 중 하나</td><td data-label="용량">1MB 이하</td><td data-label="형식">WebP 3개 이상 + PNG</td><td data-label="움직임·프레임">24프레임 이하</td></tr>
+      </tbody>
+    </table>
+    <p class="small">* 움직이는 이모티콘의 24프레임 기준은 움직이는 이모티콘 페이지에서 직접 읽지 못했어요. 큰 이모티콘 페이지의 값을 같이 적용한 것이라서, 제안 전에 안내서에서 한 번 더 확인해 주세요.</p>
+    <p class="small">출처: 카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준), 바뀔 수 있어요.</p>
+  </section>
+
+  <section aria-labelledby="kinds">
+    <h2 id="kinds">종류별 사이즈·개수·주의점</h2>
+
+    <h3 id="mini">미니 이모티콘</h3>
+    <ul>
+      <li><strong>사이즈·개수.</strong> 180×180px PNG 42개예요.</li>
+      <li><strong>용량.</strong> 한 장에 100KB 이하예요.</li>
+      <li><strong>시트.</strong> 1080×1260px 캔버스에 180px 칸을 6열 7행으로 배치한 시트 한 장으로 올릴 수 있어요. 이 도구는 시트를 칸별로 검수하고 낱장 PNG(ZIP)로 잘라 줘요.</li>
+      <li><strong>주의점.</strong> 글자 크기(약 20px)로 줄어도 표정이 보여야 해서, 비슷한 표정 짝이 헷갈리지 않는지가 중요해요.</li>
+    </ul>
+    <p class="small"><a href="/mini/">미니 이모티콘 시트 검수·분할 가이드 ›</a> · <a href="/?demo">미니 예시 열기 ›</a></p>
+
+    <h3 id="still">멈춰있는 이모티콘</h3>
+    <ul>
+      <li><strong>사이즈·개수.</strong> 360×360px PNG 32개예요.</li>
+      <li><strong>용량.</strong> 한 장에 150KB 이하예요.</li>
+      <li><strong>시트.</strong> 360px 칸으로 이어 붙인 시트 한 장도 읽을 수 있어요.</li>
+      <li><strong>주의점.</strong> 키보드 목록에서는 아주 작게 보여요. 글자에는 흰색 아웃라인을 넣으면 다크모드에서도 잘 보여요.</li>
+    </ul>
+    <p class="small"><a href="/?demo=still">멈춰있는 예시 열기 ›</a></p>
+
+    <h3 id="anim">움직이는 이모티콘</h3>
+    <ul>
+      <li><strong>사이즈·개수.</strong> 360×360px 24개예요.</li>
+      <li><strong>용량.</strong> 한 장에 650KB 이하예요.</li>
+      <li><strong>형식·프레임 수.</strong> 움직이는 WebP가 3개 이상 필요하고, 나머지는 PNG로 내도 돼요. 프레임 수는 24프레임 이하로 맞췄어요(위 표의 * 참고).</li>
+      <li><strong>주의점.</strong> 확장자가 .webp여도 프레임이 1개뿐이면 정지 이미지라서 움직이는 WebP 개수에 들어가지 않아요.</li>
+    </ul>
+    <p class="small"><a href="/animated/">움직이는 이모티콘 프레임 수·사이즈·용량 가이드 ›</a> · <a href="/?demo=anim">움직이는 예시 열기 ›</a></p>
+
+    <h3 id="large">큰 이모티콘</h3>
+    <ul>
+      <li><strong>사이즈·개수.</strong> 정사각형 540×540px, 가로형 540×300px, 세로형 300×540px 중 하나로 16개예요.</li>
+      <li><strong>용량.</strong> 한 장에 1MB 이하예요.</li>
+      <li><strong>형식·프레임 수.</strong> 움직이는 WebP가 3개 이상 필요하고, 나머지는 PNG로 내도 돼요. 24프레임 이하예요.</li>
+      <li><strong>주의점.</strong> 세 가지 크기 중 어느 것과도 다르면 크기 오류예요. 재생이 끝나는 마지막 장면이 이모티콘샵과 키보드 미리보기에 쓰여요.</li>
+    </ul>
+    <p class="small"><a href="/animated/">큰 이모티콘 WebP 점검 가이드 ›</a> · <a href="/?demo=large">큰 이모티콘 예시 열기 ›</a></p>
+  </section>
+
+  <section aria-labelledby="transparent">
+    <h2 id="transparent">투명 배경 확인</h2>
+    <p>이모티콘 배경은 투명해야 해요. 배경을 칠하면 채팅 말풍선 위에서 네모난 판처럼 보여요. 작업 도구에서 배경 레이어를 끄고 PNG나 WebP로 내보내 주세요.</p>
+    <p>이 도구는 그림 뒤에 투명을 뜻하는 바둑판 무늬를 깔아서, 칠한 배경이 무늬를 가리는 것을 바로 보여 줘요. 가장자리까지 닿는 흰 판, 둥근 네모 판, 꽉 찬 원 판도 찾아서 ‘배경’ 표시를 붙여요. 투명 배경이 아니면 규격 위반이라서 빨강으로 세요.</p>
+  </section>
+
+  <section aria-labelledby="dark">
+    <h2 id="dark">다크모드에서 묻히는 이유와 글자 흰 테두리</h2>
+    <p>다크모드에서는 대화방 배경이 어두워져요. 검은색이나 어두운 색 선·글자만으로 그린 그림은 어두운 배경에 묻혀서 윤곽이 보이지 않을 수 있어요. 안내서는 글자에 흰 테두리를 넣으라고 해요. 글자에 흰색 아웃라인을 넣으면 다크모드에서도 잘 보여요.</p>
+    <p>이 도구는 어두운 픽셀이 가장자리에서 안쪽으로 이어지는 칸을 ‘다크’ 표시로 알려 줘요. 안내서의 규격이 아니라 참고 정보라서 빨강으로 세지 않아요. 테마 갤러리에서 다크 테마와 여러 대화방 색 위에 같은 그림을 띄워 볼 수 있어요.</p>
+  </section>
+
+  <section aria-labelledby="checklist">
+    <h2 id="checklist">제안 전 체크리스트</h2>
+    <ul>
+      <li>개수가 종류에 맞나요? 미니 42개, 멈춰있는 32개, 움직이는 24개, 큰 이모티콘 16개예요.</li>
+      <li>크기(px)가 규격과 정확히 같나요? 미니 180×180, 멈춰있는·움직이는 360×360, 큰 이모티콘은 세 가지 크기 중 하나예요.</li>
+      <li>한 장의 용량이 기준 이하인가요? 미니 100KB, 멈춰있는 150KB, 움직이는 650KB, 큰 이모티콘 1MB예요.</li>
+      <li>배경이 투명한가요? 흰 판이나 둥근 판이 깔려 있지 않은지 봐 주세요.</li>
+      <li>글자·테두리가 다크모드에서도 잘 보이나요?</li>
+      <li>움직이는·큰 이모티콘은 실제로 움직이는 WebP가 3개 이상이고 24프레임 이하인가요?</li>
+      <li>빈칸 없이 개수를 모두 채웠나요?</li>
+      <li>대표·메인·탭 이미지 등 제안 화면에서 추가로 요구하는 시안까지 준비했나요?</li>
+      <li>타인 저작권·상표·민감 표현이 없는지 공식 제안 안내서와 한 번 더 대조해 주세요.</li>
+    </ul>
+    <p class="small">앞의 여섯 항목은 <a href="/">이모티콘 사진관</a>에 파일을 올리면 한 번에 확인돼요. 파일은 서버로 보내지 않고 브라우저 안에서만 처리해요.</p>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">자주 묻는 질문</h2>
+    <h3>카카오톡 이모티콘 사이즈는 몇 px인가요?</h3>
+    <p>종류마다 달라요. 미니는 180×180px, 멈춰있는과 움직이는 이모티콘은 360×360px, 큰 이모티콘은 540×540px·540×300px·300×540px 중 하나예요.</p>
+    <h3>해상도는 몇 px인가요?</h3>
+    <p>이모티콘 규격의 해상도는 이미지 크기(가로×세로 px)로 정해져 있어요. 위 규격표의 크기가 그 값이에요.</p>
+    <h3>용량 제한은 얼마인가요?</h3>
+    <p>한 장 기준으로 미니 100KB, 멈춰있는 150KB, 움직이는 650KB, 큰 이모티콘 1MB 이하예요.</p>
+    <h3>움직이는 이모티콘 프레임 수는 몇 개까지인가요?</h3>
+    <p>24프레임 이하예요. 큰 이모티콘 페이지에서 확인한 값이고, 움직이는 이모티콘에는 같은 값을 적용했어요. 움직이는 이모티콘 페이지에서는 직접 읽지 못했으니 안내서에서 한 번 더 확인해 주세요.</p>
+    <h3>몇 개를 만들어야 하나요?</h3>
+    <p>미니 42개, 멈춰있는 32개, 움직이는 24개, 큰 이모티콘 16개예요. 움직이는·큰 이모티콘은 제안할 때 움직이는 WebP가 3개 이상 필요하고, 나머지는 PNG로 내도 돼요.</p>
+    <h3>투명 배경은 어떻게 확인하나요?</h3>
+    <p>그림 뒤에 바둑판 무늬가 보이면 그 부분이 투명이에요. 흰색이나 다른 색으로 칠한 배경은 무늬를 가려서 바로 보여요. 이모티콘 사진관에 올리면 흰 판과 둥근 판도 찾아 줘요.</p>
+    <h3>다크모드에서 그림이 묻히면 어떻게 하나요?</h3>
+    <p>안내서는 글자에 흰 테두리를 넣으라고 해요. 글자에 흰색 아웃라인을 넣고, 테마 갤러리의 다크 테마에서 다시 확인해 보세요.</p>
+  </section>
+
+  <div class="page-note">
+    <p>카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준), 바뀔 수 있어요. 이 글은 카카오와 관련 없는 개인 도구의 비공식 정리이며 공식 검수가 아니에요. 최종 규격과 심사 기준은 공식 안내서를 확인해 주세요.</p>
+    <p>규격 수치는 확인일 2026-11-15, 글 작성 2026-12-11이에요.</p>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="foot-card">
+    <div class="foot-about">
+      <p class="foot-note">© 2026 이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보 처리방침</a>
+      <a href="/mini/">미니 가이드</a>
+      <a href="/guide/">규격 정리</a>
+      <!--email_off--><a href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의</a><!--/email_off-->
+      <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
