@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z4RVXfenaGpqSOk6aKZnFtf/62aOLn8olWrb5qKyUdc='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oZ4uzQMvgXe0q+vvytcAMBQWJS5itYcTFrr6nn72iuo='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -118,9 +118,7 @@ h1,h2,h3{letter-spacing:-.03em;margin:0}
 .chip.note{background:var(--note-bg);color:var(--note)}
 
 /* 접수(빈 화면) */
-.intake{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:44px;align-items:start}
 .eyebrow{margin:0 0 8px;font-size:13px;line-height:1.4;font-weight:600;color:var(--sky-ink)}
-.intake h1{font-size:clamp(28px,3.4vw,42px);line-height:1.25;color:var(--navy);margin:0 0 18px}
 .intake-main{min-width:0}
 .spec-sum{margin:16px 0 22px;border-radius:12px;background:var(--sky);padding:10px 14px;max-width:34em}
 .spec-sum summary{cursor:pointer;display:flex;gap:6px 12px;align-items:baseline;justify-content:space-between;font-size:14px;color:var(--ink-2);list-style:none}
@@ -354,7 +352,7 @@ body.dragging #veil{display:grid}
 .faq-list details{background:#f5f9fd;border-radius:12px;padding:10px 14px;border:1px solid #e4eef7}
 .faq-list summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy)}
 .faq-list p{margin:8px 0 0;font-size:13px;color:var(--ink-2);line-height:1.6}
-.desk:not([hidden]) ~ .seo-ref{display:none}
+.desk:not([hidden]) ~ .seo-ref,.desk:not([hidden]) ~ .landing{display:none}
 
 footer.site-foot{max-width:1320px;margin:0 auto;padding:6px 20px 36px;display:block;font-size:13px;color:var(--sky-ink)}
 .foot-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px 4px 0;border-top:1px dashed #b9d6ee}
@@ -373,7 +371,6 @@ footer a{color:var(--navy);text-underline-offset:3px}
   .top-in{gap:10px}
   .tabs{order:3;width:100%;overflow-x:auto}
   .tabs button{flex:none;padding:7px 12px;font-size:13.5px}
-  .intake{grid-template-columns:1fr;padding:26px 20px}
   .desk{grid-template-columns:1fr}
   .rail{position:static;max-height:none;overflow:visible}
   .prints{--cols:3 !important;gap:8px;padding:10px}
@@ -384,7 +381,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
   .tabs button{padding:7px 10px;font-size:13px}
 }
 @media print{
-  .top,.rail .printout,.reload,.tabs,.kinds,footer,#v-themes,.skin-slot,.board-head .toggle,.filter-empty,.seo-ref{display:none !important}
+  .top,.landing,.hero-bg,.pause,.rail .printout,.reload,.tabs,.kinds,footer,#v-themes,.skin-slot,.board-head .toggle,.filter-empty,.seo-ref{display:none !important}
   body,html{background:#fff}
   .view{display:block !important}
   .desk{grid-template-columns:1fr}
@@ -400,6 +397,237 @@ footer a{color:var(--navy);text-underline-offset:3px}
   .print.dev .face{animation:none !important}
   .sheet-row,.bubble,.prints.night .print .face,.strip,.pair .tiny{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* ===== 소개형 첫 화면과 기능 소개 ===== */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.top-cta{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .25s,transform .3s var(--ease),visibility .25s,background .15s}
+.top-cta:visited{color:#fff}
+.top-cta:hover{background:#17304f}
+.top-cta.on{opacity:1;visibility:visible;transform:none}
+.top-cta svg{width:16px;height:16px}
+.hero{position:relative;overflow-x:clip;text-align:center;margin:0 -20px;padding:clamp(40px,7vh,84px) 20px clamp(72px,11vh,120px)}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.orbit{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);border:1px solid rgba(63,102,135,.26);border-radius:50%;transform:rotate(var(--rot,0deg));--a:calc(var(--w)/2);--b:calc(var(--h)/2)}
+.orbit.dash{border:1.5px dashed rgba(63,102,135,.3)}
+.o1{--w:min(1120px,150vw);--h:clamp(400px,50vw,540px);--D:30s;--rot:-6deg}
+.o2{--w:min(780px,104vw);--h:clamp(310px,38vw,420px);--D:24s;--rot:7deg}
+.o3{--w:min(1480px,200vw);--h:clamp(520px,74vw,700px);--D:38s;--rot:-3deg}
+.lane{position:absolute;top:0;bottom:0;--lw:calc(min(100vw,1320px)/2 - 310px);width:var(--lw)}
+.lane.l{left:0}.lane.r{right:0}
+.lane .o-x{--a:calc((var(--lw) - var(--s))/2)}
+@media (max-width:999px){.lane{display:none}}
+.o-x,.o-y{position:absolute;left:50%;top:50%;width:0;height:0}
+.o-x{animation:ox var(--D) cubic-bezier(.37,0,.63,1) infinite alternate;animation-delay:calc(var(--p)*-1)}
+.o-y{animation:oy var(--D) cubic-bezier(.37,0,.63,1) infinite alternate;animation-delay:calc(var(--p)*-1 - var(--D)/2)}
+@keyframes ox{from{transform:translateX(calc(var(--a)*-1))}to{transform:translateX(var(--a))}}
+@keyframes oy{from{transform:translateY(calc(var(--b)*-1))}to{transform:translateY(var(--b))}}
+.stk{position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);border-radius:calc(var(--s)*.28);background:#fff;box-shadow:0 1px 2px rgba(29,43,58,.06),0 8px 20px rgba(29,43,58,.1);transform:rotate(var(--r,0deg));display:grid;place-items:center;opacity:.92}
+.hero-in{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.hero-in::before{content:"";position:absolute;z-index:-1;inset:-8% -34% -6%;background:radial-gradient(closest-side,rgba(217,235,248,.97) 60%,rgba(217,235,248,0))}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font-size:14px;font-weight:700;color:var(--navy);text-align:left}
+.hero .eyebrow::before{content:"";flex:none;width:28px;height:2px;background:var(--navy)}
+.hero h1{font-size:clamp(30px,8.4vw,64px);line-height:1.2;font-weight:800;letter-spacing:-.04em;color:var(--navy);margin:0 0 22px}
+.hero h1 .ln{display:block}
+.hero h1,.hero .lead,.feat h2{text-wrap:balance}
+.rot{display:inline-block;box-sizing:border-box;min-width:4.8em;text-align:center;padding:0 .2em;margin-right:.06em;color:var(--changed);background:#fff;border-radius:.24em;box-shadow:var(--shadow);transform:rotate(-1.5deg)}
+.rot-w{display:inline-block;transition:transform .35s var(--ease),opacity .22s}
+.rot-w.out{opacity:0;transform:translateY(-38%)}
+.rot-w.in{opacity:0;transform:translateY(38%);transition:none}
+.hero .lead{font-size:clamp(15px,2vw,18px);line-height:1.7;color:var(--ink-2);margin:0 auto 26px;max-width:31em}
+.hero .kinds{justify-content:center}
+.hero .kinds button{background:#fff;box-shadow:0 1px 2px rgba(29,43,58,.08);padding:9px 18px;font-size:15px}
+.hero .kinds button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hero .spec-sum{margin:16px auto 26px;background:rgba(255,255,255,.72);text-align:left}
+.hero .spec-sum summary{justify-content:center}
+.hero .acts{justify-content:center}
+.hero .btn{padding:14px 24px;font-size:16px}
+.hero .btn-line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--sky-deep)}
+.hero .btn-line:hover{background:#f6fafd}
+.hero .privacy-line{justify-content:center;text-align:left}
+.hero .err{text-align:center}
+.pause{position:absolute;right:max(14px,calc(50% - 650px));bottom:20px;z-index:2;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--sky-deep);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:var(--shadow)}
+.pause:hover{background:#f6fafd}
+.pause .i-r,.pause[aria-pressed="true"] .i-p{display:none}
+.pause[aria-pressed="true"] .i-r{display:block}
+.pause svg{width:20px;height:20px}
+
+/* 소개 섹션 */
+.band{position:relative;padding:clamp(56px,9vw,104px) 0}
+.band.w{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+.band.s{background:var(--sky);box-shadow:0 0 0 100vmax var(--sky);clip-path:inset(0 -100vmax)}
+.feat-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.feat.rev .feat-in{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.feat.rev .feat-demo{order:-1}
+.feat-copy{min-width:0}
+.feat-ic{width:48px;height:48px;border-radius:14px;background:var(--sky);color:var(--navy);display:grid;place-items:center;margin-bottom:22px}
+.s .feat-ic{background:#fff}
+.feat-ic svg{width:26px;height:26px}
+.feat h2{font-size:clamp(26px,3.8vw,40px);line-height:1.25;font-weight:800;color:var(--navy);margin:0 0 16px}
+.feat-copy>p{font-size:16px;line-height:1.75;color:var(--ink-2);margin:0 0 26px;max-width:30em}
+.pts{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:16px;max-width:30em}
+.pts li{border-left:3px solid rgba(31,58,92,.22);padding:2px 0 2px 16px;font-size:14px;line-height:1.65;color:var(--ink-2)}
+.pts b{display:block;font-size:15px;color:var(--ink)}
+.feat .btn-line{box-shadow:inset 0 0 0 1.5px var(--sky-deep);text-decoration:none}
+.s .feat .btn-line,.feat.s .btn-line{background:#fff}
+.feat .btn-line svg:last-child{width:16px;height:16px}
+.feat-demo{min-width:0;position:relative}
+.band.w .feat-demo.stage{background:var(--sky);border-radius:24px;padding:clamp(16px,3.2vw,32px)}
+.band.w .feat-demo.stage::after{content:"";position:absolute;inset:8px;border:1.5px dashed var(--sky-deep);border-radius:18px;pointer-events:none}
+.dm-note{margin:12px 2px 0;font-size:12px;line-height:1.5;color:var(--sky-ink)}
+.dm{position:relative;background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.dm-top{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:700;color:var(--navy)}
+.dm-top .chip{margin-left:auto}
+.dface{display:block}
+.dface img{width:100%;height:100%}
+.cur{position:absolute;width:18px;height:22px;z-index:3;pointer-events:none;opacity:0;transition:left .9s var(--ease),top .9s var(--ease),opacity .3s}
+html:not(.jsio) .dm .cur{display:none}
+
+/* 1: 칸 표시 */
+.bar1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.bstack{display:grid}
+.bstack>*{grid-area:1/1;transition:opacity .35s}
+.bstack .d{opacity:0}
+.dm1.s4 .bstack .w{opacity:0}.dm1.s4 .bstack .d{opacity:1}
+.line1{margin:0 0 12px;font-size:13px;color:var(--ink-2);opacity:.35;transition:opacity .4s}
+.dm1.s4 .line1{opacity:1}
+.dgrid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;background:var(--sky);padding:10px;border-radius:12px}
+.dc{position:relative;background:#fff;border-radius:5px;padding:3px 3px 16px;box-shadow:0 1px 2px rgba(29,43,58,.12);transition:opacity .4s var(--ease),transform .5s var(--ease),box-shadow .3s;transition-delay:calc(var(--i)*30ms)}
+.dc .dface{aspect-ratio:1;border-radius:3px;background:conic-gradient(var(--sky) 25%,var(--paper) 0 50%,var(--sky) 0 75%,var(--paper) 0) 0 0/8px 8px}
+.dc .no{position:absolute;top:5px;left:6px;font-size:9px;font-weight:700;line-height:1.4;color:var(--ink-2);background:rgba(255,255,255,.85);border-radius:4px;padding:0 3px;font-variant-numeric:tabular-nums}
+.dc .ps,.dc .mk{position:absolute;left:3px;right:3px;bottom:2px;font-size:9.5px;line-height:14px;text-align:center;white-space:nowrap}
+.dc .ps{color:#9aa9b8;font-weight:600;transition:opacity .3s}
+.dc .mk{font-weight:700;border-radius:4px;opacity:0;transform:scale(.8);transition:opacity .3s,transform .4s var(--ease)}
+.dc .mk.r{background:var(--retake);color:#fff}
+.dc .mk.n{background:var(--note-bg);color:var(--note)}
+.dm1.s2 .dc.r,.dm1.s3 .dc.r,.dm1.s4 .dc.r{box-shadow:0 0 0 2px var(--retake)}
+.dm1.s2 .dc.r .mk,.dm1.s3 .dc.n .mk,.dm1.s4 .dc .mk{opacity:1;transform:none}
+.dm1.s2 .dc.r .ps,.dm1.s3 .dc.n .ps{opacity:0}
+.dm1.s3 .dc.n{box-shadow:0 0 0 2px var(--sky-deep)}
+.dm1.s4 .dc.r .ps,.dm1.s4 .dc.n .ps{opacity:0}
+.jsio .dm1 .dc{opacity:0;transform:translateY(8px) scale(.94)}
+.jsio .dm1.s1 .dc{opacity:1;transform:none}
+.dm1 .cur{left:92%;top:96%}
+.dm1.s1 .cur{opacity:1;left:78%;top:78%}
+.dm1.s2 .cur{left:26%;top:50%}
+.dm1.s3 .cur{left:42%;top:86%}
+.dm1.s4 .cur{opacity:0;left:42%;top:86%}
+
+/* 2: 시트 분할 */
+.d2{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px;align-items:center}
+.sheet2{position:relative;aspect-ratio:6/7;background:conic-gradient(var(--sky) 25%,var(--paper) 0 50%,var(--sky) 0 75%,var(--paper) 0) 0 0/12px 12px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--sky-deep)}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(7,1fr)}
+.tl{border-radius:4px;transition:transform .6s var(--ease),background-color .4s,box-shadow .4s}
+.dm2.s2 .tl{transform:scale(.84);background:#fff;box-shadow:0 1px 2px rgba(29,43,58,.16)}
+.cut2{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(90deg,rgba(31,58,92,.4) 1px,transparent 1px) 0 0/calc(100%/6) 100%,linear-gradient(0deg,rgba(31,58,92,.4) 1px,transparent 1px) 0 0/100% calc(100%/7)}
+.dm2.s1 .cut2{opacity:1}.dm2.s2 .cut2{opacity:0}
+.sz2{position:absolute;left:-1px;top:-1px;transform:translateY(-100%);font-size:11px;font-weight:700;color:var(--sky-ink);white-space:nowrap}
+.d2r{position:relative;min-width:0;display:grid;gap:12px;align-content:center}
+.files{margin:0;padding:10px 12px;list-style:none;background:#f5f9fd;border:1px solid #e4eef7;border-radius:12px;display:grid;gap:4px;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.files li{display:flex;align-items:center;gap:6px;opacity:.25;transform:translateX(10px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.files li:nth-child(2){transition-delay:.08s}.files li:nth-child(3){transition-delay:.16s}.files li:nth-child(4){transition-delay:.24s}.files li:nth-child(5){transition-delay:.32s}
+.dm2.s3 .files li,.dm2.s4 .files li{opacity:1;transform:none}
+.files svg{width:14px;height:14px;color:var(--sky-ink)}
+.zbtn{pointer-events:none;justify-content:center;text-align:center;line-height:1.3;transition:background .2s,transform .2s;font-size:13px;padding:9px 10px}
+.dm2.s3 .zbtn{background:#17304f;transform:scale(.97)}
+.ok2{justify-self:start;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
+.dm2.s4 .ok2{opacity:1;transform:none}
+.dm2 .cur{left:84%;top:96%}
+.dm2.s2 .cur{opacity:1}
+.dm2.s3 .cur{opacity:1;left:60%;top:70%}
+.dm2.s4 .cur{opacity:0;left:60%;top:70%}
+
+/* 3: 실제 크기 (기존 채팅 예시 재사용) */
+.dm3.demo-col{max-width:640px;margin:0 auto;width:100%}
+.demo-label{display:flex;align-items:center;gap:8px}
+.demo-label .chip{background:#fff}
+.demo-sizes{margin-top:12px;background:#fff;border-radius:12px;padding:10px 12px;display:grid;gap:8px;box-shadow:0 1px 2px rgba(29,43,58,.06),0 6px 16px rgba(29,43,58,.08)}
+.szrow{display:flex;align-items:center;gap:6px;min-height:24px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.szrow .szl{flex:none;width:34px;color:var(--navy)}
+.szcols{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink-2)}
+.szcols>span{display:grid;gap:4px;justify-items:center;text-align:center}
+.pairx{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);border-top:1.5px dashed var(--line);padding-top:8px}
+.pairx b{color:var(--navy)}
+.jsio .dm3 .ph-body>.ph-row{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .5s var(--ease)}
+.jsio .dm3.s1 .ph-body>.ph-row:nth-child(1),.jsio .dm3.s2 .ph-body>.ph-row:nth-child(-n+2),.jsio .dm3.s3 .ph-body>.ph-row:nth-child(-n+3),.jsio .dm3.s4 .ph-body>.ph-row:nth-child(-n+4),.jsio .dm3.s5 .ph-body>.ph-row{opacity:1;transform:none}
+.jsio .dm3 .demo-sizes{opacity:.3;transform:translateY(6px);transition:opacity .5s,transform .6s var(--ease)}
+.jsio .dm3.s5 .demo-sizes{opacity:1;transform:none}
+@media (min-width:761px){.dm3 .demo{height:auto}.dm3 .demo-stage{height:404px;flex:none}}
+
+/* 4: 다크·테마 */
+.rm4{border-radius:12px;padding:12px;display:grid;gap:9px;background:#bacee0;transition:background-color .7s}
+.rb{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#1d2b3a;transition:color .7s}
+.rb .rn{opacity:.85}
+.msg4{display:flex;align-items:flex-end;gap:8px}
+.msg4.me{justify-content:flex-end}
+.msg4 .av{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;overflow:hidden;align-self:flex-start}
+.bub4{padding:8px 12px;border-radius:4px 16px 16px 16px;font-size:14px;line-height:1.4;background:#fff;color:#1d2b3a;transition:background-color .7s,color .7s}
+.msg4.me .bub4{border-radius:16px 4px 16px 16px;background:#2f4f7a;color:#fff}
+.emo4{position:relative}
+.dk{position:absolute;right:-6px;top:-8px;font-size:10px;line-height:15px;font-weight:700;background:var(--note-bg);color:var(--note);border-radius:5px;padding:0 5px;opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s var(--ease)}
+.dm4.s2:not(.s3) .dk{opacity:1;transform:none}
+.dm4.s1:not(.s3) .rm4{background:#111418}
+.dm4.s1:not(.s3) .rb{color:#f2f2f2}
+.dm4.s1:not(.s3) .msg4 .bub4{background:#2c2f36;color:#f2f2f2}
+.dm4.s1:not(.s3) .msg4.me .bub4{background:#4d7cff;color:#fff}
+.dm4.s3 .rm4{background:#e6defa}
+.dm4.s3 .msg4.me .bub4{background:#7358c7}
+.dm4.s4 .rm4{background:#fde4ec}
+.dm4.s4 .msg4.me .bub4{background:#d9567f}
+.rt{position:relative;display:inline-grid}.rt>*{grid-area:1/1;text-align:right;transition:opacity .5s}.rt .b{opacity:0}
+.dm4.s1:not(.s3) .rt .a{opacity:0}.dm4.s1:not(.s3) .rt .b{opacity:1}
+.sw12{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;opacity:.3;transition:opacity .5s}
+.sw12 i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(29,43,58,.18);transition:box-shadow .3s}
+.dm4.s3 .sw12,.dm4.s4 .sw12{opacity:1}
+.dm4.s3:not(.s4) .sw12 i:nth-child(7),.dm4.s4 .sw12 i:nth-child(4){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
+
+/* 5: 기기 안에서만 */
+.d5s{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px 5px 10px;font-size:13px;font-weight:700;background:#eef3f8;color:var(--ink-2);transition:background-color .4s,color .4s}
+.pill svg{width:16px;height:16px}
+.pill .sx{position:relative;display:inline-grid}.pill .sx>*{grid-area:1/1;transition:opacity .35s}.pill .sx .y{opacity:0}
+.dm5.s1 .pill.air{background:var(--navy);color:#fff}
+.dm5.s1 .pill.air .sx .n{opacity:0}.dm5.s1 .pill.air .sx .y{opacity:1}
+.dm5.s1 .pill.net{background:var(--sky);color:var(--navy)}
+.dm5.s1 .pill.net .sx .n{opacity:0}.dm5.s1 .pill.net .sx .y{opacity:1}
+.drop5{position:relative;border:1.5px dashed var(--sky-deep);border-radius:12px;background:#f5f9fd;padding:16px;display:grid;gap:12px;justify-items:center;min-height:130px;align-content:center}
+.f5{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--navy);box-shadow:var(--shadow);opacity:0;transform:translateY(-26px);transition:opacity .4s,transform .7s var(--ease)}
+.f5 svg{width:16px;height:16px;color:var(--sky-ink)}
+.dm5.s2 .f5,.dm5.s3 .f5,.dm5.s4 .f5{opacity:1;transform:none}
+.pb{width:70%;height:8px;border-radius:99px;background:var(--sky);overflow:hidden;opacity:0;transition:opacity .3s}
+.pb i{display:block;height:100%;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.dm5.s3 .pb,.dm5.s4 .pb{opacity:1}.dm5.s3 .pb i,.dm5.s4 .pb i{transform:scaleX(1)}
+.res5{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;min-height:26px}
+.res5 .chip{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease)}
+.res5 .chip+.chip{transition-delay:.15s}
+.dm5.s4 .res5 .chip{opacity:1;transform:none}
+.cnt5{margin:10px 0 0;font-size:12px;color:var(--ink-2);display:flex;gap:14px;flex-wrap:wrap}
+.cnt5 b{color:var(--navy);font-variant-numeric:tabular-nums}
+
+@media (max-width:760px){
+  .hero{padding-bottom:84px}
+  .hero-in::before{inset:-6% -5% -4%}
+  .hero{padding-top:14px}
+  .hero .eyebrow{margin-bottom:14px}
+  .hero h1{margin-bottom:14px}
+  .hero .lead{margin-bottom:18px}
+  .hero .spec-sum{margin:12px auto 18px}
+  .stk{opacity:.6}
+  .dm3 .demo-stage #demo{height:400px}
+  .hero .kinds{gap:6px}
+  .hero .kinds button{padding:8px 13px;font-size:14px}
+  .pause{right:14px;bottom:16px}
+  .top.cta-on .free{display:none}
+  .top-cta:not(.on){display:none}
+  .feat-in,.feat.rev .feat-in{grid-template-columns:minmax(0,1fr);gap:36px}
+  .feat.rev .feat-demo{order:0}
+  .dm{padding:12px}
+  .d2{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.rot-w,.top-cta{transition:none}}
+.mv,.mv *{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){.hero-bg,.hero-bg *{animation-play-state:paused}}
+html.motion-ok .hero-bg,html.motion-ok .hero-bg *{animation-play-state:running}
+html.calm .hero-bg,html.calm .hero-bg *{animation-play-state:paused !important}
+.hero.off .hero-bg,.hero.off .hero-bg *{animation-play-state:paused !important}
 </style>
 </head>
 <body>
@@ -413,6 +641,15 @@ footer a{color:var(--navy);text-underline-offset:3px}
   <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-resume" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 3c1 0 1.6 1 1.6 2.4V9l7.4 4.6v2L13.6 13v4.4l2 1.6v1.4L12 19.4 8.4 20.4V19l2-1.6V13L3 15.6v-2L10.4 9V5.4C10.4 4 11 3 12 3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-cur" viewBox="0 0 18 22"><path d="M2 1.5v15l4-3.6 2.8 6.4 2.8-1.2-2.8-6.2 5.4-.3z" fill="#1d2b3a" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="top">
@@ -435,6 +672,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
       <button role="tab" data-view="themes" aria-selected="false" tabindex="-1">테마 갤러리</button>
     </nav>
     <span class="free"><b>무료 공개 중</b></span>
+    <a class="top-cta" id="goCheck" href="#intake">검사하러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 
@@ -446,10 +684,26 @@ footer a{color:var(--navy);text-underline-offset:3px}
   <section class="view on" id="v-check">
     <!-- 접수: 아무것도 안 올렸을 때 -->
     <p class="errbar" id="errDesk" role="alert" hidden></p>
-    <div class="card intake" id="intake">
-      <div class="intake-main">
+    <section class="intake hero" id="intake" aria-labelledby="heroT">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orbit o3"></div>
+    <div class="orbit o1"></div>
+    <div class="orbit o2 dash"></div>
+    <div class="lane l">
+      <div class="o-x" style="--s:80px;--D:26s;--p:0s;--b:210px"><div class="o-y"><span class="stk" style="--s:80px;--r:6deg"><span class="dface" data-f="9" data-px="62" style="width:62px;height:62px"></span></span></div></div>
+      <div class="o-x" style="--s:68px;--D:32s;--p:22s;--b:190px"><div class="o-y"><span class="stk" style="--s:68px;--r:-8deg"><span class="dface" data-f="0" data-px="53" style="width:53px;height:53px"></span></span></div></div>
+      <div class="o-x" style="--s:72px;--D:29s;--p:45s;--b:220px"><div class="o-y"><span class="stk" style="--s:72px;--r:5deg"><span class="dface" data-f="12" data-px="56" style="width:56px;height:56px"></span></span></div></div>
+    </div>
+    <div class="lane r">
+      <div class="o-x" style="--s:76px;--D:28s;--p:8s;--b:200px"><div class="o-y"><span class="stk" style="--s:76px;--r:-7deg"><span class="dface" data-f="2" data-px="59" style="width:59px;height:59px"></span></span></div></div>
+      <div class="o-x" style="--s:66px;--D:34s;--p:30s;--b:220px"><div class="o-y"><span class="stk" style="--s:66px;--r:8deg"><span class="dface" data-f="6" data-px="51" style="width:51px;height:51px"></span></span></div></div>
+      <div class="o-x" style="--s:70px;--D:30s;--p:50s;--b:180px"><div class="o-y"><span class="stk" style="--s:70px;--r:-5deg"><span class="dface" data-f="19" data-px="55" style="width:55px;height:55px"></span></span></div></div>
+    </div>
+  </div>
+      <div class="hero-in intake-main">
         <p class="eyebrow">카카오톡 이모티콘 제안 전 점검 · 비공식 개인 도구</p>
-        <h1>이모티콘 제안 전 규격 검사</h1>
+        <h1 id="heroT"><span class="ln">이모티콘 제안 전,</span> <span class="ln"><span class="rot" aria-hidden="true"><span class="rot-w" id="rotWord">규격</span></span><span class="sr-only">규격</span> 검사</span></h1>
+        <p class="lead">시트 한 장을 올리면 고칠 칸이 바로 보여요. 크기⁠·⁠용량⁠·⁠투명 배경⁠·⁠다크모드를 브라우저 안에서 확인해요.</p>
         <div class="kinds" id="kinds0" role="group" aria-label="이모티콘 종류"></div>
         <details class="spec-sum" id="specSum">
           <summary><span class="sum-text" id="sumText">PNG · 시트 1080×1260 또는 180×180px · 42개 · 100KB 이하</span><span class="sum-more">규격 보기</span></summary>
@@ -463,19 +717,8 @@ footer a{color:var(--navy);text-underline-offset:3px}
         <p class="privacy-line"><svg class="i"><use href="#i-lock"/></svg><span>파일은 저장·전송하지 않아요 · 인터넷을 끊어도 검사돼요 · <a href="#faq-trust" id="trustLink">확인하는 법</a></span></p>
         <p class="err" id="err" hidden></p>
       </div>
-      <div class="demo-col">
-        <div class="demo" aria-hidden="true">
-          <p class="demo-label">검사·채팅 예시</p>
-          <div class="demo-stage">
-            <div id="demo"></div>
-            <div class="demo-sheet" id="demoSheet"></div>
-          </div>
-        </div>
-        <p class="muted hint" id="motionPreviewError" hidden>
-          <span role="status"></span> <button type="button" class="btn btn-line btn-s" id="motionRetry">다시 불러오기</button>
-        </p>
-      </div>
-    </div>
+      <button class="pause" id="motionBtn" type="button" aria-pressed="false" aria-label="화면 움직임 멈추기" title="움직임 멈추기"><svg class="i i-p" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i i-r" aria-hidden="true"><use href="#i-resume"/></svg></button>
+    </section>
 
     <!-- 결과 -->
     <div class="desk" id="desk" hidden>
@@ -517,6 +760,155 @@ footer a{color:var(--navy);text-underline-offset:3px}
       </section>
 
       <aside class="card inspector" id="inspector" aria-live="polite"></aside>
+    </div>
+
+
+    <div class="landing" id="landing">
+
+      <section class="band feat w" id="f-fix" aria-labelledby="f1-t">
+        <div class="feat-in">
+          <div class="feat-copy">
+            <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-focus"/></svg></span>
+            <h2 id="f1-t">고칠 칸이<br>바로 보여요</h2>
+            <p>파일을 올리면 칸마다 규격에 맞는지 바로 표시해요. 크기⁠·⁠용량⁠·⁠투명 배경⁠·⁠움직이는 WebP 프레임까지 칸 아래에 이름이 붙어서, 어디를 고칠지 찾아다닐 필요가 없어요.</p>
+            <ul class="pts">
+              <li><b>빨간 표시는 손볼 칸</b>크기⁠·⁠용량⁠·⁠형식⁠·⁠빈칸⁠·⁠투명 배경⁠·⁠프레임이 걸린 칸만 세요.</li>
+              <li><b>하늘색 표시는 참고</b>다크모드⁠·⁠여백은 안내서의 규격이 아니라서 손볼 칸으로 세지 않아요.</li>
+            </ul>
+            <button class="btn btn-line" type="button" data-act="sample"><svg class="i"><use href="#i-play"/></svg>예시로 검사해 보기</button>
+          </div>
+          <div class="feat-demo stage">
+            <div class="dm dm1" data-n="4" data-gap="1000" aria-hidden="true">
+              <p class="dm-top">미니 · 앞 18칸 <span class="chip note">예시</span></p>
+              <div class="bar1"><span class="bstack"><span class="chip note w">확인 중</span><span class="chip retake d">손볼 칸 1</span></span><span class="chip note">참고 1</span></div>
+              <p class="line1">빨간 표시 1칸만 고치면 돼요. 하늘색 다크는 참고예요.</p>
+              <div class="dgrid"><div class="dc" style="--i:0"><span class="no">01</span><span class="dface" data-f="0" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:1"><span class="no">02</span><span class="dface" data-f="2" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:2"><span class="no">03</span><span class="dface" data-f="4" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:3"><span class="no">04</span><span class="dface" data-f="6" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:4"><span class="no">05</span><span class="dface" data-f="9" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:5"><span class="no">06</span><span class="dface" data-f="12" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:6"><span class="no">07</span><span class="dface" data-f="16" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc r" style="--i:7"><span class="no">08</span><span class="dface" data-f="19" data-px="56"></span><i class="ps" aria-hidden="true">통과</i><i class="mk r">용량</i></div><div class="dc" style="--i:8"><span class="no">09</span><span class="dface" data-f="1" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:9"><span class="no">10</span><span class="dface" data-f="3" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:10"><span class="no">11</span><span class="dface" data-f="5" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:11"><span class="no">12</span><span class="dface" data-f="7" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:12"><span class="no">13</span><span class="dface" data-f="8" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:13"><span class="no">14</span><span class="dface" data-f="10" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc n" style="--i:14"><span class="no">15</span><span class="dface" data-f="11" data-px="56"></span><i class="ps" aria-hidden="true">통과</i><i class="mk n">다크</i></div><div class="dc" style="--i:15"><span class="no">16</span><span class="dface" data-f="13" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:16"><span class="no">17</span><span class="dface" data-f="14" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><div class="dc" style="--i:17"><span class="no">18</span><span class="dface" data-f="15" data-px="56"></span><i class="ps" aria-hidden="true">통과</i></div><svg class="cur"><use href="#i-cur"/></svg></div>
+            </div>
+            <p class="dm-note">예시 그림이에요. 실제 검사 결과가 아니에요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band feat s rev" id="f-sheet" aria-labelledby="f2-t">
+        <div class="feat-in">
+          <div class="feat-copy">
+            <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>
+            <h2 id="f2-t">시트 한 장이<br>42칸 ZIP이 돼요</h2>
+            <p>미니 시트(1080×1260px, 6열 7행)를 한 장 올리면 칸마다 검사해요. 검수한 칸은 순서대로 이름이 붙은 낱장 PNG로 묶어서 받을 수 있어요.</p>
+            <ul class="pts">
+              <li><b>01.png부터 42.png까지</b>순서대로 이름 붙인 낱장이 ZIP 파일 하나로 나와요.</li>
+              <li><b>멈춰있는 시트도 돼요</b>360px 칸으로 이어 붙인 시트는 인식한 칸 수만큼 나눠요.</li>
+            </ul>
+            <a class="btn btn-line" href="/mini/">미니 시트 가이드 보기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="feat-demo">
+            <div class="dm dm2" data-n="4" data-gap="1100" aria-hidden="true">
+              <p class="dm-top">시트 한 장 → 낱장 PNG <span class="chip note">예시</span></p>
+              <div class="d2">
+                <div class="sheet2"><span class="sz2">1080×1260px · 6열 7행</span><div class="tiles"><span class="tl"><span class="dface" data-f="0" data-px="34"></span></span><span class="tl"><span class="dface" data-f="1" data-px="34"></span></span><span class="tl"><span class="dface" data-f="2" data-px="34"></span></span><span class="tl"><span class="dface" data-f="3" data-px="34"></span></span><span class="tl"><span class="dface" data-f="4" data-px="34"></span></span><span class="tl"><span class="dface" data-f="5" data-px="34"></span></span><span class="tl"><span class="dface" data-f="6" data-px="34"></span></span><span class="tl"><span class="dface" data-f="7" data-px="34"></span></span><span class="tl"><span class="dface" data-f="8" data-px="34"></span></span><span class="tl"><span class="dface" data-f="9" data-px="34"></span></span><span class="tl"><span class="dface" data-f="10" data-px="34"></span></span><span class="tl"><span class="dface" data-f="11" data-px="34"></span></span><span class="tl"><span class="dface" data-f="12" data-px="34"></span></span><span class="tl"><span class="dface" data-f="13" data-px="34"></span></span><span class="tl"><span class="dface" data-f="14" data-px="34"></span></span><span class="tl"><span class="dface" data-f="15" data-px="34"></span></span><span class="tl"><span class="dface" data-f="16" data-px="34"></span></span><span class="tl"><span class="dface" data-f="17" data-px="34"></span></span><span class="tl"><span class="dface" data-f="18" data-px="34"></span></span><span class="tl"><span class="dface" data-f="19" data-px="34"></span></span><span class="tl"><span class="dface" data-f="20" data-px="34"></span></span><span class="tl"><span class="dface" data-f="21" data-px="34"></span></span><span class="tl"><span class="dface" data-f="22" data-px="34"></span></span><span class="tl"><span class="dface" data-f="23" data-px="34"></span></span><span class="tl"><span class="dface" data-f="24" data-px="34"></span></span><span class="tl"><span class="dface" data-f="25" data-px="34"></span></span><span class="tl"><span class="dface" data-f="26" data-px="34"></span></span><span class="tl"><span class="dface" data-f="27" data-px="34"></span></span><span class="tl"><span class="dface" data-f="28" data-px="34"></span></span><span class="tl"><span class="dface" data-f="29" data-px="34"></span></span><span class="tl"><span class="dface" data-f="30" data-px="34"></span></span><span class="tl"><span class="dface" data-f="31" data-px="34"></span></span><span class="tl"><span class="dface" data-f="32" data-px="34"></span></span><span class="tl"><span class="dface" data-f="33" data-px="34"></span></span><span class="tl"><span class="dface" data-f="34" data-px="34"></span></span><span class="tl"><span class="dface" data-f="35" data-px="34"></span></span><span class="tl"><span class="dface" data-f="36" data-px="34"></span></span><span class="tl"><span class="dface" data-f="37" data-px="34"></span></span><span class="tl"><span class="dface" data-f="38" data-px="34"></span></span><span class="tl"><span class="dface" data-f="39" data-px="34"></span></span><span class="tl"><span class="dface" data-f="40" data-px="34"></span></span><span class="tl"><span class="dface" data-f="41" data-px="34"></span></span></div><i class="cut2"></i></div>
+                <div class="d2r">
+                  <ul class="files"><li><svg class="i"><use href="#i-ok"/></svg>01.png</li><li><svg class="i"><use href="#i-ok"/></svg>02.png</li><li><svg class="i"><use href="#i-ok"/></svg>03.png</li><li>…</li><li><svg class="i"><use href="#i-ok"/></svg>42.png</li></ul>
+                  <span class="btn btn-main btn-s zbtn"><svg class="i"><use href="#i-down"/></svg>시트 낱장 PNG 받기 (ZIP)</span>
+                  <span class="chip pass ok2">42칸으로 나눴어요</span>
+                  <svg class="cur"><use href="#i-cur"/></svg>
+                </div>
+              </div>
+            </div>
+            <p class="dm-note">예시 그림이에요. 실제 검사 결과가 아니에요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band feat w" id="f-size" aria-labelledby="f3-t">
+        <div class="feat-in">
+          <div class="feat-copy">
+            <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-eye"/></svg></span>
+            <h2 id="f3-t">실제 채팅 크기로<br>확인해요</h2>
+            <p>미니는 글자 사이에 들어가서 20~40px로 줄어들어요. 종류별 실제 크기로 대화창과 키보드 목록에서 어떻게 보이는지 한 번에 비교해요.</p>
+            <ul class="pts">
+              <li><b>20px⁠·⁠40px 한 줄 보기</b>멈춰있는⁠·⁠움직이는⁠·⁠큰 이모티콘은 채팅창⁠·⁠키보드 목록 크기로 보여요(약 값은 참고예요).</li>
+              <li><b>비슷한 짝 TOP 8</b>작게 줄였을 때 헷갈리는 그림 쌍을 참고로 알려 줘요.</li>
+            </ul>
+            <button class="btn btn-line" type="button" data-go="look">실제 크기 보기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="feat-demo">
+            <div class="dm3 demo-col" data-n="5" data-gap="1000">
+              <div class="demo" aria-hidden="true">
+                <p class="demo-label">검사⁠·⁠채팅 예시 <span class="chip note">예시</span></p>
+                <div class="demo-stage">
+                  <div id="demo"></div>
+                  <div class="demo-sheet" id="demoSheet"></div>
+                </div>
+                <div class="demo-sizes" id="demoSizes"></div>
+              </div>
+              <p class="muted hint" id="motionPreviewError" hidden>
+                <span role="status"></span> <button type="button" class="btn btn-line btn-s" id="motionRetry">다시 불러오기</button>
+              </p>
+            </div>
+            <p class="dm-note">종류 칩을 바꾸면 이 예시도 같이 바뀌어요. 예시 그림이에요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band feat s rev" id="f-theme" aria-labelledby="f4-t">
+        <div class="feat-in">
+          <div class="feat-copy">
+            <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-moon"/></svg></span>
+            <h2 id="f4-t">다크모드에서도<br>잘 보이는지 봐요</h2>
+            <p>어두운 대화방에서 묻히는 그림을 찾아 표시하고, 같은 대화를 테마 12종에 동시에 띄워서 비교해요. 내 대화방에는 직접 고른 배경 사진도 쓸 수 있어요.</p>
+            <ul class="pts">
+              <li><b>하늘색 「다크」 표시</b>어두운 배경에서 윤곽이 묻힐 수 있는 칸에 참고로 붙어요.</li>
+              <li><b>테마 갤러리</b>카카오톡을 참고한 근사 색 12종이에요. 공식 색이 아니에요.</li>
+            </ul>
+            <button class="btn btn-line" type="button" data-go="themes">테마 갤러리 열기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="feat-demo">
+            <div class="dm dm4" data-n="4" data-gap="1500" aria-hidden="true">
+              <p class="dm-top">같은 대화, 다른 대화방 <span class="chip note">예시</span></p>
+              <div class="rm4">
+                <div class="rb"><span class="rn">우리집 단톡</span><span class="rt"><span class="a">밝은 방</span><span class="b">어두운 방</span></span></div>
+                <div class="msg4"><span class="av"><span class="dface" data-f="16" data-px="30" style="width:30px;height:30px"></span></span><span class="bub4">오늘 저녁 뭐 먹을까?</span></div>
+                <div class="msg4 me"><span class="bub4">치킨 콜?</span></div>
+                <div class="msg4 me"><span class="emo4"><span class="dface" data-f="4" data-px="72" style="width:72px;height:72px"></span><i class="dk">다크</i></span></div>
+              </div>
+              <div class="sw12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <p class="dm-note">예시 그림이에요. 색은 카카오톡을 참고한 근사값이에요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band feat w rev" id="f-local" aria-labelledby="f5-t">
+        <div class="feat-in">
+          <div class="feat-copy">
+            <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-lock"/></svg></span>
+            <h2 id="f5-t">파일은 기기 밖으로<br>나가지 않아요</h2>
+            <p>검사⁠·⁠시트 분할⁠·⁠ZIP 만들기⁠·⁠배경 사진 미리보기는 모두 이 브라우저 안에서만 처리해요. 인터넷을 끊은 상태에서도 검사가 끝나요.</p>
+            <ul class="pts">
+              <li><b>한 번 열면 앱처럼 설치⁠·⁠오프라인 검사</b>설치해도 올린 파일은 저장되지 않아요. 움직이는⁠·⁠큰 이모티콘 예시는 처음 볼 때 인터넷이 필요해요.</li>
+              <li><b>소스 공개</b>코드를 읽고, 네트워크 탭에서 업로드 요청이 없는 것도 직접 볼 수 있어요.</li>
+            </ul>
+            <a class="btn btn-line" href="#faq-trust" id="trustLink2">확인하는 법 보기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="feat-demo stage">
+            <div class="dm dm5" data-n="4" data-gap="1100" aria-hidden="true">
+              <p class="dm-top">내 기기 안에서만 <span class="chip note">예시</span></p>
+              <div class="d5s">
+                <span class="pill air"><svg class="i"><use href="#i-plane"/></svg><span class="sx"><span class="n">비행기 모드 꺼짐</span><span class="y">비행기 모드 켜짐</span></span></span>
+                <span class="pill net"><span class="sx"><span class="n">인터넷 연결됨</span><span class="y">인터넷 끊김</span></span></span>
+              </div>
+              <div class="drop5">
+                <span class="f5"><svg class="i"><use href="#i-up"/></svg>시트 1장 올림</span>
+                <span class="pb"><i></i></span>
+              </div>
+              <div class="res5"><span class="chip pass">검사 완료</span><span class="chip retake">손볼 칸 1</span></div>
+              <p class="cnt5"><span>서버로 보낸 파일 <b>0개</b></span><span>업로드 요청 <b>0건</b></span></p>
+            </div>
+            <p class="dm-note">예시 화면이에요. 실제 검사 결과가 아니에요.</p>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <section class="seo-ref" aria-label="이모티콘 규격표와 자주 묻는 질문">
@@ -1873,6 +2265,15 @@ const DEMO_BUILD = (() => {
 
   const scene = (body, foot, cap) => `<div class="chat-card"><p class="chat-head">채팅에서 이렇게 보여요</p><div class="ph-body">${body}</div>${foot}<p class="dm-cap">${cap}</p></div>`;
   return {
+    face,
+    // 소개 섹션의 실제 크기 줄: 종류별 크기로 줄인 그림과 비슷한 짝 예시
+    sizes: key => {
+      const sp = key === 'mini' ? null : sampleSpecs(key);
+      const th = (i, px) => sp ? pic(sp[i], px) : face(i, px);
+      const pair = `<div class="pairx"><span class="chip note">비슷한 짝 · 참고</span>${th(3, 40)}<b>≈</b>${th(9, 40)}<span>작게 줄이면 헷갈릴 수 있어요</span></div>`;
+      if (!sp) return `<div class="szrow"><span class="szl">20px</span>${[1, 3, 5, 8, 11, 14, 17, 19].map(i => face(i, 20)).join('')}</div><div class="szrow"><span class="szl">40px</span>${[2, 4, 6, 9, 12].map(i => face(i, 40)).join('')}</div>` + pair;
+      return `<div class="szcols">${VIEW[key].map(([px, label]) => `<span>${th(0, px)}${label.replace('<br>', ' ')}</span>`).join('')}</div>` + pair;
+    },
     sheet: () => {
       const cell = (n, num, chip) => `<div class="sheet-cell"><span class="pic">${face(n, 36)}</span><span>${num}${chip ? `<span class="chip ${chip[0]}">${chip[1]}</span>` : ''}</span></div>`;
       return `<h4>출력지 예시<span class="chip note">예시</span></h4>${cell(2, '03')}${cell(6, '07', ['retake', '용량 초과'])}${cell(9, '12', ['note', '다크 참고'])}<p class="sheet-note">예시 그림이에요. 실제 검사 결과가 아니에요</p>`;
@@ -1906,6 +2307,7 @@ function drawDemo() {
   if (!demoCache[key]) demoCache[key] = DEMO_BUILD[key]();
   demo.innerHTML = demoCache[key];
   $('#demoSheet').innerHTML = demoCache.sheet || (demoCache.sheet = DEMO_BUILD.sheet());
+  $('#demoSizes').innerHTML = demoCache['sz' + key] || (demoCache['sz' + key] = DEMO_BUILD.sizes(key));
   if (motionPreviewUrl) URL.revokeObjectURL(motionPreviewUrl);
   motionPreviewUrl = null;
   if (K().motion) loadMotionPreview(key, demo.querySelector('.ph-row.me img'));
@@ -2127,6 +2529,74 @@ drawSkinPanels(); applySkin();
 track();
 if (isDemoInit) loadSample();
 else requestAnimationFrame(() => { if (!$('#intake').hidden && !$('#demo').hasChildNodes()) drawDemo(); });
+
+/* ===== 소개 화면: 움직임 (장식이에요. 파일·검사와 관계없고, 아무것도 저장하거나 보내지 않아요) ===== */
+const motion = (() => {
+  const root = document.documentElement, mq = matchMedia('(prefers-reduced-motion: reduce)');
+  let calm = mq.matches, rotIdx = 0, rotT = 0, heroSeen = true;
+  root.classList.add('jsio'); root.classList.toggle('calm', calm);
+  const btn = $('#motionBtn'), hero = $('#intake'), word = $('#rotWord'), names = ['규격', '크기', '용량', '투명 배경', '프레임', '다크모드'];
+  btn.setAttribute('aria-pressed', calm);
+  // 얼굴 그림은 화면 가까이 왔을 때 한 번만 그려요
+  const fill = el => el.querySelectorAll('[data-f]:not([data-done])').forEach(e => { e.dataset.done = 1; e.innerHTML = DEMO_BUILD.face(+e.dataset.f, +e.dataset.px || 48); });
+  // 제목의 바뀌는 단어
+  const showWord = name => {
+    if (word.textContent === name) return;
+    if (calm) { word.textContent = name; return; }
+    word.classList.add('out');
+    setTimeout(() => { word.textContent = name; word.classList.replace('out', 'in'); void word.offsetWidth; word.classList.remove('in'); }, 240);
+  };
+  const rotSched = () => {
+    clearTimeout(rotT);
+    if (calm || !heroSeen || document.hidden) return;
+    rotT = setTimeout(() => { rotIdx = (rotIdx + 1) % names.length; showWord(names[rotIdx]); rotSched(); }, 2600);
+  };
+  // 기능 소개 데모: 단계(s1, s2, …)를 하나씩 켰다가 잠깐 보여 준 뒤 처음부터 다시 해요. 화면에 보일 때만 움직여요
+  const demos = [...document.querySelectorAll('.landing [data-n]')].map(el => ({ el, n: +el.dataset.n, gap: +el.dataset.gap || 1000, hold: 3800, i: 0, t: 0, vis: false }));
+  const setStep = (d, i) => { d.i = i; for (let k = 1; k <= d.n; k++) d.el.classList.toggle('s' + k, k <= i); };
+  const sched = d => {
+    clearTimeout(d.t);
+    if (calm || !d.vis || document.hidden) return;
+    const last = d.i >= d.n;
+    d.t = setTimeout(() => { setStep(d, last ? 0 : d.i + 1); sched(d); }, last ? d.hold : d.i ? d.gap : 800);
+  };
+  const setCalm = v => {
+    calm = v; root.classList.toggle('calm', v); btn.setAttribute('aria-pressed', v);
+    if (v) { clearTimeout(rotT); demos.forEach(d => clearTimeout(d.t)); }
+    else { root.classList.add('motion-ok'); demos.forEach(d => { if (d.i >= d.n) setStep(d, 0); sched(d); }); rotSched(); }
+  };
+  btn.onclick = () => setCalm(!calm);
+  mq.addEventListener?.('change', e => setCalm(e.matches));
+  document.addEventListener('visibilitychange', () => { demos.forEach(sched); rotSched(); });
+  if (calm) demos.forEach(d => setStep(d, d.n)); // 움직임 줄이기: 완성된 모습으로 멈춰 있어요
+  // 눈에 보일 때만 움직여요
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const d = demos.find(x => x.el.closest('.band') === e.target);
+    if (d) { d.vis = e.isIntersecting; sched(d); }
+  }), { threshold: .3 });
+  document.querySelectorAll('.band').forEach(b => io.observe(b));
+  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fill(e.target); fio.unobserve(e.target); } }), { rootMargin: '400px 0px' });
+  document.querySelectorAll('.band').forEach(b => fio.observe(b));
+  fill(hero);
+  document.querySelectorAll('.sw12 i').forEach((e, i) => { e.style.background = PRESETS[i].bg; });
+  // 첫 화면이 안 보이면 궤도와 단어 바뀜을 멈추고, 위쪽 바에 「검사하러 가기」를 보여 줘요
+  const cta = $('#goCheck');
+  new IntersectionObserver(es => es.forEach(e => {
+    heroSeen = e.isIntersecting; hero.classList.toggle('off', !heroSeen); rotSched();
+    const show = !heroSeen && !hero.hidden && $('#v-check').classList.contains('on');
+    cta.classList.toggle('on', show); cta.closest('.top').classList.toggle('cta-on', show);
+  }), { threshold: 0 }).observe(hero);
+  cta.onclick = e => {
+    e.preventDefault();
+    $('#intake [data-act="pick"]')?.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    if (!calm) setTimeout(() => { if (scrollY > 4) scrollTo(0, 0); }, 1100); // 부드러운 이동이 멈추는 브라우저 대비
+  };
+  rotSched();
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+  $('#trustLink2').addEventListener('click', e => { e.preventDefault(); openTrust(true); });
+  return { demos, setStep };
+})();
 
 // 한 번 연 뒤에는 오프라인에서도 열리도록 서비스 워커를 등록해요 (사이트 자체 공개 파일만 캐시해요)
 let installEv = null;
