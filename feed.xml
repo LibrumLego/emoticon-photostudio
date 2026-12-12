@@ -5,7 +5,7 @@
     <link>https://emoticonphoto.com/</link>
     <description>카카오톡 이모티콘 제안 전 점검 가이드(비공식 개인 도구). 종류별 사이즈·개수·용량·프레임 수를 정리해요.</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 12 Dec 2026 15:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 23:00:00 +0900</lastBuildDate>
     <atom:link href="https://emoticonphoto.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>카카오톡 이모티콘 규격 정리: 사이즈·해상도·용량·프레임 수 (비공식)</title>
@@ -27,6 +27,13 @@
       <guid isPermaLink="true">https://emoticonphoto.com/animated/</guid>
       <pubDate>Sat, 12 Dec 2026 15:00:00 +0900</pubDate>
       <description>움직이는 이모티콘은 360×360px·650KB·24프레임 이하, 큰 이모티콘은 1MB 이하예요. WebP 개수와 프레임 수를 제안 전에 점검해요.</description>
+    </item>
+    <item>
+      <title>이모티콘 글씨 잘림·여백·다크모드 확인법: 작게 봐도 읽히는지 점검</title>
+      <link>https://emoticonphoto.com/margin/</link>
+      <guid isPermaLink="true">https://emoticonphoto.com/margin/</guid>
+      <pubDate>Sat, 12 Dec 2026 23:00:00 +0900</pubDate>
+      <description>그림이 끝에 닿는지, 작게 봐도 글씨가 읽히는지, 다크모드에서 묻히는지 점검하는 방법을 정리했어요.</description>
     </item>
   </channel>
 </rss>

@@ -27,8 +27,8 @@
 카카오와 무관한 개인 도구예요. 카카오 이모티콘 스튜디오의 공식 검수가 아니에요. 카카오톡은 (주)카카오의 상표예요.
 
 ## 파일 구조
-- `index.html`은 홈과 검사 도구, `guide/index.html`은 네 종류 규격을 한 번에 정리한 글(`tests/guide.test.mjs`가 `KINDS`와 같은지 확인해요), `mini/index.html`은 미니 시트 검수·분할 가이드예요. `animated/index.html`은 움직이는·큰 이모티콘 WebP 점검 가이드예요(규격 수치는 `KINDS`와 같아야 하고 `tests/animated.test.mjs`가 확인해요).
-- `feed.xml`은 가이드 세 페이지(`/guide/`·`/mini/`·`/animated/`)의 RSS 2.0 피드예요(네이버 서치어드바이저 RSS 제출용). 가이드를 추가·고치면 항목과 `pubDate`를 같이 고치고, `sitemap.xml`의 lastmod도 맞춰요.
+- `index.html`은 홈과 검사 도구, `guide/index.html`은 네 종류 규격을 한 번에 정리한 글(`tests/guide.test.mjs`가 `KINDS`와 같은지 확인해요), `mini/index.html`은 미니 시트 검수·분할 가이드예요. `margin/index.html`은 글씨 잘림·여백·다크모드 확인법 가이드예요(`tests/guide.test.mjs`가 확인해요). `animated/index.html`은 움직이는·큰 이모티콘 WebP 점검 가이드예요(규격 수치는 `KINDS`와 같아야 하고 `tests/animated.test.mjs`가 확인해요).
+- `feed.xml`은 가이드 네 페이지(`/guide/`·`/mini/`·`/animated/`·`/margin/`)의 RSS 2.0 피드예요(네이버 서치어드바이저 RSS 제출용). 가이드를 추가·고치면 항목과 `pubDate`를 같이 고치고, `sitemap.xml`의 lastmod도 맞춰요.
 - `terms/index.html`은 이용약관, `privacy/index.html`은 개인정보 처리방침이에요(시행일 2026-12-01). 통계 항목을 바꾸면 이 둘과 아래 "익명 통계"를 함께 고쳐요.
 - `404.html`은 Cloudflare Pages에서 일치하는 경로가 없을 때 보여 주는 404 페이지예요. 가이드와 404는 `assets/guide.css`를 같이 쓰고 스크립트 없이 열려요.
 - `assets/motion/v3/`에는 사진관 친구들 8프레임 WebP 예시가 있어요(움직이는 9개, 큰 5개). 정지 그림과 동작의 원화는 `index.html`의 `drawFriend`와 `renderSample`에서 만들어요. 새 버전을 쓰면 앱의 경로와 CSP 허용 경로를 함께 바꿔요.
@@ -37,7 +37,7 @@
 - `7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt`는 IndexNow(네이버·Bing 등에 새 주소를 바로 알리는 방식) 소유 확인 키예요. 지우지 마세요. 페이지를 추가·크게 바꾸면 배포 뒤 아래처럼 알려요(구글은 IndexNow를 쓰지 않아 서치콘솔 sitemap으로 알려요).
   ```bash
   for ep in https://searchadvisor.naver.com/indexnow https://api.indexnow.org/indexnow; do curl -s -o /dev/null -w "%{http_code} $ep
-" -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/","https://emoticonphoto.com/animated/","https://emoticonphoto.com/guide/"]}'; done
+" -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/","https://emoticonphoto.com/animated/","https://emoticonphoto.com/guide/","https://emoticonphoto.com/margin/"]}'; done
   ```
 - `_redirects`는 사이트에 쓰지 않는 저장소 파일(문서, `tests/`, `docs/`, 설정 파일)이 공개 주소에서 열리지 않게 해요. 루트에 새 내부 파일을 추가하면 여기에도 추가해요.
 
@@ -52,7 +52,7 @@
   ```
   HTML은 줄바꿈을 LF로 바꿔서 읽으니, 해시도 CRLF를 LF로 바꾼 글자로 계산해야 해요(`replace(/\r\n/g,'\n')`).
 - **오프라인·설치(PWA):** `sw.js`가 사이트 자체의 공개 파일(홈·가이드·약관·방침·404·CSS·아이콘)만 브라우저 Cache Storage에 담아요. 올린 파일·파일 이름·검사 결과·배경 사진은 캐시하지 않고, 다른 출처(통계·글꼴)와 GET이 아닌 요청은 건드리지 않아요. 페이지 탐색은 네트워크 우선이라 온라인이면 항상 최신 규격으로 검사하고, 끊겼을 때만 캐시를 써요. 움직이는 예시 WebP(`assets/motion/v3/`)는 처음 볼 때 받아 두는 런타임 캐시예요.
-  - **VERSION 올리기:** `index.html`, `mini/`·`animated/`·`guide/`·`terms/`·`privacy/`의 HTML, `404.html`, `assets/guide.css`, 아이콘, `manifest.webmanifest`, `favicon.svg`, `apple-touch-icon.png`, 또는 `sw.js`의 `PRECACHE` 목록을 바꾸면 VERSION을 올려요. 계산은 `node tests/pwa-version.mjs`(값 출력), `node tests/pwa-version.mjs --write`(sw.js에 반영)이고, 어긋나면 `npm test`가 실패해요.
+  - **VERSION 올리기:** `index.html`, `mini/`·`animated/`·`guide/`·`margin/`·`terms/`·`privacy/`의 HTML, `404.html`, `assets/guide.css`, 아이콘, `manifest.webmanifest`, `favicon.svg`, `apple-touch-icon.png`, 또는 `sw.js`의 `PRECACHE` 목록을 바꾸면 VERSION을 올려요. 계산은 `node tests/pwa-version.mjs`(값 출력), `node tests/pwa-version.mjs --write`(sw.js에 반영)이고, 어긋나면 `npm test`가 실패해요.
   - **서비스 워커 끄기(킬 스위치):** 문제가 생기면 `sw.js`를 아래 내용으로 바꿔 배포해요. 브라우저가 새 `sw.js`를 받으면 캐시를 모두 지우고 등록을 해제해요(`sw.js`는 `no-cache`라 바로 반영돼요). 그 뒤 `index.html`의 등록 코드도 지워요.
     ```js
     self.addEventListener('install', () => self.skipWaiting());
@@ -69,12 +69,12 @@
 
 ## 익명 통계 (Umami Cloud)
 방문 수와 기능 사용 횟수만 익명으로 세요. 파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요.
-- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo`, 홍보 링크는 허용된 `?from=` 값만 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리), `print`, `zip`(시트 낱장 ZIP 내려받기, 종류), `share`(주소 복사), `guide`(사용법·종류별 안내·체크리스트 펼치기), `contact`(문의 링크 클릭), `filter`(검정 배경 또는 표시가 있는 칸만 켜기), `skin`(대화방 색 견본·밝기·직접 고르기·배경 사진 적용), `scene`(대화 상황 전환), `go`(안내 페이지에서 검사 화면으로 가는 링크 클릭, `page`는 `guide`·`mini`·`animated`, 안내 페이지당 첫 1회) — `tab`·`zip`·`share`·`guide`·`contact`·`filter`·`skin`·`scene`은 페이지를 열 때마다 항목당 첫 1회만 보내요.
+- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo`, 홍보 링크는 허용된 `?from=` 값만 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리), `print`, `zip`(시트 낱장 ZIP 내려받기, 종류), `share`(주소 복사), `guide`(사용법·종류별 안내·체크리스트 펼치기), `contact`(문의 링크 클릭), `filter`(검정 배경 또는 표시가 있는 칸만 켜기), `skin`(대화방 색 견본·밝기·직접 고르기·배경 사진 적용), `scene`(대화 상황 전환), `go`(안내 페이지에서 검사 화면으로 가는 링크 클릭, `page`는 `guide`·`mini`·`animated`·`margin`, 안내 페이지당 첫 1회) — `tab`·`zip`·`share`·`guide`·`contact`·`filter`·`skin`·`scene`은 페이지를 열 때마다 항목당 첫 1회만 보내요.
 - **안 보내는 경우:** 로컬이나 파일로 연 경우, 브라우저의 Do Not Track 또는 Global Privacy Control이 켜진 경우, 주소에 `?notrack`이 있는 경우, 자동화 브라우저(`navigator.webdriver`)이거나 User-Agent가 검색·미리보기 봇·헤드리스 브라우저인 경우(`BOT_UA`). 카카오톡·네이버·다음·스레드 앱 안 브라우저는 사람으로 세요(테스트로 확인)
 - **운영자 자기 방문 제외:** 주소 끝에 `?notrack`을 붙이면 그 주소로 연 페이지에서는 보내지 않아요.
 - 보내는 주소는 `https://gateway.umami.is/api/send` 하나예요. 외부 추적 스크립트는 넣지 않아요.
 - 요청에는 이 사이트의 Umami 사이트 ID(`website`, `x-umami-website-id` 헤더)와 호스트 헤더가 함께 가고, 쿠키는 보내지 않아요(`credentials: 'omit'`). 이벤트 값은 모두 고정 영어 코드(`mini`·`still`·`anim`·`large`, `look`·`themes`, `howto`·`spec`·`checklist`, `night`·`only_bad`, `preset`·`tone`·`color`·`photo`, `couple`·`group`·`work`)로 보내요.
-- **안내 페이지 통계:** `/guide/`·`/mini/`·`/animated/`는 `assets/track.js`가 같은 규칙(호스트 제한·DNT·GPC·`?notrack`·webdriver·`BOT_UA`)으로 방문 1회와 `go` 1회만 보내요. 이 세 페이지의 CSP는 `script-src 'self'`, `connect-src https://gateway.umami.is`예요. `terms`·`privacy`·404는 세지 않아요.
+- **안내 페이지 통계:** `/guide/`·`/mini/`·`/animated/`·`/margin/`은 `assets/track.js`가 같은 규칙(호스트 제한·DNT·GPC·`?notrack`·webdriver·`BOT_UA`)으로 방문 1회와 `go` 1회만 보내요. 이 네 페이지의 CSP는 `script-src 'self'`, `connect-src https://gateway.umami.is`예요. `terms`·`privacy`·404는 세지 않아요.
 - **유입 사이트(referrer):** 다른 출처에서 왔을 때만 `document.referrer`의 출처(`https://example.com/`)만 `referrer`로 보내요. 경로와 검색어는 버려요. 같은 출처면 보내지 않아요.
 - **홍보 링크 출처 표시(`?from=`):** 정해진 값 `threads`·`blog`·`cafe`·`insta`·`x`·`kakao`·`band`·`qr`만 `url`에 `?from=값`으로 남겨요(대소문자는 소문자로 바꿔요). 다른 값과 다른 쿼리는 버리고 원래 쿼리 문자열은 보내지 않아요. 값을 늘릴 때는 `index.html`의 `FROM_OK`, `assets/track.js`, 이 목록, 테스트를 함께 고쳐요. 예시 링크:
   - `https://emoticonphoto.com/?from=threads`

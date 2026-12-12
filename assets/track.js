@@ -4,7 +4,7 @@
   const UMAMI = { website: 'c2701a57-300d-43ba-8bb2-024a4d6f359f', endpoint: 'https://gateway.umami.is/api/send', hosts: ['emoticonphoto.com'] };
   const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|scrap|preview|facebookexternalhit|yeti|daumoa/i;
   const FROM_OK = ['threads', 'blog', 'cafe', 'insta', 'x', 'kakao', 'band', 'qr'];
-  const PAGES = ['guide', 'mini', 'animated'];
+  const PAGES = ['guide', 'mini', 'animated', 'margin'];
   function trackOn() {
     try {
       if (!UMAMI.hosts.includes(location.hostname)) return false;
