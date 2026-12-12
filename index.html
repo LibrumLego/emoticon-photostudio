@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DY8/TtGbqucfGl+aw/2RFPWl9b6ZUAuXxEVfaWsHJq8='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SRovr1EtWnV+xlml2EASFpVwJSz1Rtl13FR8jvxTjlI='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -909,6 +909,81 @@ html:not(.jsio) .dm .cur{display:none}
   .detail-drawer[open]{display:block;position:static;max-height:none;max-width:none;width:100%;border:0;overflow:visible}
   .detail-nav,.gallery-nav{display:none!important}
 }
+/* 피드백 편지 */
+.top-tools,.letter-trigger,.letter-call,.letter-intro,.letter-actions,.letter-recipient{display:flex;align-items:center}
+.top-tools{gap:18px;white-space:nowrap}
+.letter-trigger{background:#e4f4eb;color:#086346;border:0;border-radius:12px;gap:6px;padding:0 13px;min-height:44px;font-weight:750;cursor:pointer}
+.letter-trigger:hover{background:#d1ecde}
+.letter-call{gap:15px;padding:18px 24px;margin:0 auto 26px;border:1.5px solid #294439;border-radius:18px;background:#fff1c9;box-shadow:3px 3px 0 #294439;color:var(--ink)}
+.letter-art{width:68px;flex:none;height:68px}
+.letter-call strong{font-size:19px;letter-spacing:-.04em}
+.letter-call p{margin:1px 0 0;color:var(--ink-2);font-size:15px;word-break:keep-all}
+.letter-call button{margin-left:auto;min-height:46px;white-space:nowrap}
+html:has(#letter[open]){overflow:hidden}
+#letter{width:min(456px,calc(100% - 28px));max-width:none;max-height:92vh;max-height:92dvh;padding:22px 24px 16px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:23px;box-shadow:var(--shadow);overscroll-behavior:contain;word-break:keep-all}
+#letter::backdrop{background:#142d28a6}
+.letter-intro{gap:12px;padding-bottom:15px;border-bottom:1px dashed #a4bcaf}
+.letter-intro h2{margin:0;font-size:23px;letter-spacing:-.045em;line-height:1.35}
+.letter-intro p{font-size:14px;margin:3px 0 0;color:var(--ink-2)}
+.letter-close{display:grid;place-items:center;align-self:flex-start;margin:-10px -10px 0 auto;background:none;border:none;border-radius:12px;cursor:pointer;width:44px;height:44px;flex:none}
+.letter-close:hover{background:#eff5ee}
+.letter-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;border:0;margin:18px 0;padding:0;min-width:0}
+.letter-kinds label{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1px solid #d3dbd4;border-radius:11px;font-size:14px;cursor:pointer;font-weight:650;position:relative}
+.letter-kinds label:has(:checked){background:#e3f5eb;color:#086347;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.letter-kinds input{margin:0;accent-color:var(--accent);width:15px;height:15px}
+.letter-caption{display:flex;justify-content:space-between;font-weight:700}
+.letter-caption span{font-weight:500;color:#54675f;font-size:13px}
+#letterBody{display:block;width:100%;min-height:110px;padding:13px 14px;margin:6px 0 8px;resize:vertical;border:1.5px solid #a4bcaf;border-radius:12px;color:var(--ink);font:16px/1.55 system-ui,sans-serif;word-break:normal}
+#letterBody:focus{outline:2px solid var(--accent);outline-offset:1px}
+#letterBody::placeholder{color:#66786e}
+.letter-hint{color:var(--ink-2);margin:0 0 14px;font-size:14px}
+.letter-actions{gap:8px}
+.letter-actions .btn{justify-content:center;min-height:48px;padding:10px;flex:1}
+.letter-actions .btn-main{flex:1.7}
+.letter-recipient{justify-content:center;flex-wrap:wrap;gap:7px;margin-top:6px;font-size:14px;color:var(--ink-2)}
+.letter-recipient span{user-select:all;-webkit-user-select:all}
+.letter-recipient button{min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--accent);cursor:pointer}
+#letterStatus:not(:empty){padding:9px 11px;border-radius:10px;font-size:14px;color:#1b4d39;background:#e4f4eb}
+@media(max-width:980px){
+  .top-tools{gap:10px}
+  .letter-trigger{font-size:14px;padding:0 10px}
+}
+@media(max-width:600px){
+  .letter-call{display:grid;grid-template-columns:56px 1fr;padding:17px;gap:12px}
+  .letter-call .letter-art{width:56px;height:56px}
+  .letter-call strong{font-size:17px}
+  .letter-call p{font-size:14px}
+  .letter-call button{grid-column:1/-1;width:100%;justify-content:center}
+  #letter{padding:16px 16px 10px}
+  .letter-intro{gap:8px}
+  .letter-intro .letter-art{width:53px;height:53px}
+  .letter-intro h2{font-size:21px}
+  .letter-intro p{font-size:13px}
+  .letter-kinds{gap:5px;margin:14px 0}
+  .letter-kinds label{font-size:13px}
+  .letter-actions .btn{font-size:14px}
+}
+@media(max-width:440px){
+  .top-tools .guide-link .i,.top-tools .top-cta .i{display:none}
+  .top-tools{gap:8px}
+  .letter-trigger{padding:0 8px;gap:4px}
+}
+@media(max-width:385px){
+  .top-tools{gap:7px}
+  .top-tools .i{display:none}
+  .top-tools .guide-link,.top-tools .top-cta,.letter-trigger{font-size:13px}
+  .letter-trigger{padding:0 8px}
+  .letter-kinds label{gap:3px;font-size:12px}
+  .letter-intro .letter-art{width:42px;height:42px}
+  .letter-intro h2{font-size:19px}
+  .letter-recipient{gap:2px;font-size:13px}
+}
+@media(max-width:355px){
+  .top-in .brand{font-size:16px;gap:5px}
+  .top-in .brand svg{width:24px;height:24px}
+  .top-tools .top-cta{font-size:12px}
+}
+@media print{#letter,.letter-call{display:none!important}}
 </style>
 </head>
 <body>
@@ -923,6 +998,16 @@ html:not(.jsio) .dm .cur{display:none}
         <path d="M78 43C73 34 77 28 84 33C90 24 100 34 87 45L80 49Z" fill="#ff6888" stroke-width="2.7"/>
       </g>
     </symbol>
+  <symbol id="i-letter" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="letter-bunny" viewBox="0 0 100 100">
+    <use href="#face-bunny" x="5" y="-5" width="90" height="90"/>
+    <g stroke="#263b33" stroke-width="3" stroke-linejoin="round">
+      <rect x="10" y="60" width="80" height="36" fill="#ffdf8a" rx="6"/>
+      <path d="m12 93 38-25 38 25M11 62l39 23 39-23" fill="#ffc551"/>
+      <path d="M50 88C23 71 46 65 50 74C55 65 77 71 50 88Z" fill="#ff8292" stroke-width="2.4"/>
+      <ellipse cx="18" cy="63" rx="9" ry="7" fill="#fff"/><ellipse cx="82" cy="63" rx="9" ry="7" fill="#fff"/>
+    </g>
+  </symbol>
   <symbol id="face-kitten" viewBox="0 0 100 100">
       <g stroke="#3b2c28" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#ffbb61">
         <path d="M15 45Q13 3 24 12l16 12q10-3 21 0L78 12q10-5 7 33C102 76 82 90 50 90S-2 76 15 45Z"/>
@@ -1006,8 +1091,11 @@ html:not(.jsio) .dm .cur{display:none}
       <button role="tab" data-view="look" aria-selected="false" tabindex="-1">실제 크기·비슷한 짝</button>
       <button role="tab" data-view="themes" aria-selected="false" tabindex="-1">테마 갤러리</button>
     </nav>
-    <a class="guide-link" href="/guide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>규격 가이드</a>
-    <a class="top-cta" id="goCheck" href="#intake">검사하러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="top-tools">
+      <a class="guide-link" href="/guide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>규격 가이드</a>
+      <a class="top-cta" id="goCheck" href="#intake">검사하러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button type="button" data-letter class="letter-trigger" aria-haspopup="dialog" aria-controls="letter"><svg class="i" aria-hidden="true"><use href="#i-letter"/></svg>피드백</button>
+    </div>
   </div>
 </header>
 
@@ -1423,6 +1511,11 @@ html:not(.jsio) .dm .cur{display:none}
 </main>
 
 <footer class="site-foot">
+  <div class="letter-call">
+    <svg class="letter-art" aria-hidden="true"><use href="#letter-bunny"/></svg>
+    <div><strong>사진관, 써 보니 어땠나요?</strong><p>불편한 점이나 필요한 기능을 알려 주세요.</p></div>
+    <button type="button" class="btn btn-main" data-letter aria-haspopup="dialog" aria-controls="letter">피드백 남기기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
   <div class="foot-card">
     <div class="foot-about">
       <p class="foot-note">© 2026 이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
@@ -1439,6 +1532,31 @@ html:not(.jsio) .dm .cur{display:none}
     </nav>
   </div>
 </footer>
+
+<dialog id="letter" aria-labelledby="letterTitle">
+  <div class="letter-intro">
+    <svg class="letter-art" aria-hidden="true"><use href="#letter-bunny"/></svg>
+    <div><h2 id="letterTitle">사진관에 한마디</h2><p>어떤 점이 좋았거나 아쉬웠나요?</p></div>
+    <button class="letter-close" type="button" aria-label="피드백 닫기" autofocus><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <fieldset class="letter-kinds" aria-label="의견 종류">
+    <label><input type="radio" name="topic" value="개선 제안" checked>개선 제안</label>
+    <label><input type="radio" name="topic" value="오류 제보">오류 제보</label>
+    <label><input type="radio" name="topic" value="좋았어요">좋았어요</label>
+  </fieldset>
+  <label class="letter-caption" for="letterBody">전하고 싶은 말 <span id="letterLength">0 / 180</span></label>
+  <textarea id="letterBody" maxlength="180" rows="4" autocomplete="off" spellcheck="false" aria-describedby="letterHint" placeholder="이런 기능이 있으면 좋겠어요."></textarea>
+  <p class="letter-hint" id="letterHint">메일 앱에서 직접 보내야 전달돼요. 올린 파일과 검사 결과는 첨부되지 않아요.</p>
+  <div class="letter-actions">
+    <button type="button" class="btn btn-line" id="copyLetter">내용 복사</button>
+    <button type="button" class="btn btn-main" id="openLetter"><svg class="i" aria-hidden="true"><use href="#i-letter"/></svg>메일 앱 열기</button>
+  </div>
+  <div class="letter-recipient">
+    <!--email_off--><span id="letterAddress">hello@emoticonphoto.com</span><!--/email_off-->
+    <button type="button" id="copyAddress">주소 복사</button>
+  </div>
+  <div id="letterStatus" role="status"></div>
+</dialog>
 
 <script>
 /* ===== 규격 (카카오 이모티콘 스튜디오가 공개한 안내서 기준) ===== */
@@ -1697,6 +1815,71 @@ $('#howto').addEventListener('toggle', e => { if (e.target.open) trackOnce('guid
 $('#guide').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:spec', 'guide', { part: 'spec' }); });
 $('#submitCheck').addEventListener('toggle', e => { if (e.target.open) trackOnce('guide:checklist', 'guide', { part: 'checklist' }); });
 $('#contactLink').onclick = () => trackOnce('contact', 'contact');
+// 피드백은 사용자가 선택한 주제와 직접 쓴 글만 메일 앱으로 넘겨요.
+(() => {
+  const box = $('#letter'), body = $('#letterBody'), status = $('#letterStatus');
+  const address = $('#letterAddress').textContent;
+  const topic = () => box.querySelector('input:checked').value;
+  const prompts = {
+    '개선 제안': '이런 기능이 있으면 좋겠어요.',
+    '오류 제보': '어느 화면에서 어떤 문제가 생겼나요?',
+    '좋았어요': '어떤 기능이 가장 도움이 됐나요?'
+  };
+  document.querySelectorAll('[data-letter]').forEach(button => {
+    button.onclick = () => {
+      if (!box.showModal) { $('#contactLink').click(); return; }
+      status.textContent = '';
+      button.focus({ preventScroll:true });
+      box.showModal();
+      box.scrollTop = 0;
+    };
+  });
+  $('.letter-close').onclick = () => box.close();
+  box.querySelector('.letter-kinds').onchange = () => {
+    body.placeholder = prompts[topic()];
+    status.textContent = '';
+  };
+  body.oninput = () => {
+    $('#letterLength').textContent = body.value.length + ' / ' + body.maxLength;
+    status.textContent = '';
+  };
+  const message = () => {
+    const text = body.value.trim();
+    if (!text) {
+      status.textContent = '전하고 싶은 말을 먼저 적어 주세요.';
+      body.focus();
+    }
+    return text;
+  };
+  async function copy(text, source, success) {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = success;
+    } catch {
+      if (source === body) { body.focus(); body.select(); }
+      else {
+        const selection = window.getSelection();
+        selection.selectAllChildren(source);
+      }
+      status.textContent = '자동 복사가 차단됐어요. 선택한 부분을 직접 복사해 주세요.';
+    }
+  }
+  $('#copyAddress').onclick = () => copy(address, $('#letterAddress'), '메일 주소를 복사했어요.');
+  $('#copyLetter').onclick = () => {
+    const text = message();
+    if (text) copy(text, body, '내용을 복사했어요. 메일에 붙여 넣어 주세요.');
+  };
+  $('#openLetter').onclick = () => {
+    const text = message();
+    if (!text) return;
+    const subject = '[이모티콘 사진관] ' + topic();
+    const link = document.createElement('a');
+    link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
+    status.textContent = '메일 앱이 열리지 않으면 주소와 내용을 복사해 웹메일에서 보내 주세요.';
+    link.click();
+  };
+})();
 function openTrust(scroll) { const d = $('#faq-trust'); d.open = true; if (scroll) d.scrollIntoView({ block: 'center' }); }
 $('#trustLink').addEventListener('click', e => { e.preventDefault(); openTrust(true); });
 if (location.hash === '#faq-trust') openTrust(false);
