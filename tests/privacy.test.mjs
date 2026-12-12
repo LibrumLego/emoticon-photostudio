@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { script, html, readme, loadTracker, loadCore } from './harness.mjs';
 
-test('네트워크 요청은 통계 주소와 공개 예시 WebP 두 곳뿐이에요', () => {
+test('네트워크 요청은 통계, 공개 예시 WebP, 직접 보낸 피드백만 허용해요', () => {
   const calls = [...script.matchAll(/\bfetch\(([^,)]+)/g)].map(m => m[1].trim());
-  assert.deepEqual(calls.sort(), ['UMAMI.endpoint', '`/assets/motion/v3/${id}.webp`'].sort());
+  assert.deepEqual(calls.sort(), ["'/api/feedback'", 'UMAMI.endpoint', '`/assets/motion/v3/${id}.webp`'].sort());
   for (const api of ['XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'importScripts']) {
     assert.equal(script.includes(api), false, `${api}를 쓰지 않아요`);
   }
@@ -114,11 +114,11 @@ test('CSP의 스크립트 해시가 현재 인라인 스크립트와 맞아요 (
   assert.ok(readme.includes("replace(/\\r\\n/g,'\\n')"), 'README의 해시 절차가 그대로 있어요');
 });
 
-test('CSP는 외부 연결을 통계와 공개 예시 경로로만 열어요', () => {
+test('CSP는 통계, 공개 예시, 피드백 접수 경로만 허용해요', () => {
   const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   const dir = Object.fromEntries(csp.split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
   assert.deepEqual(dir['default-src'], ["'none'"]);
-  assert.deepEqual(dir['connect-src'].sort(), ['https://emoticonphoto.com/assets/motion/v3/', 'https://gateway.umami.is'].sort());
+  assert.deepEqual(dir['connect-src'].sort(), ['https://emoticonphoto.com/assets/motion/v3/', 'https://emoticonphoto.com/api/feedback', 'https://gateway.umami.is'].sort());
   assert.deepEqual(dir['object-src'], ["'none'"]);
   assert.equal(dir['script-src'].length, 1, '인라인 스크립트 해시 하나만 허용해요');
 });
