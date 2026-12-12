@@ -122,3 +122,30 @@ test('CSP는 외부 연결을 통계와 공개 예시 경로로만 열어요', (
   assert.deepEqual(dir['object-src'], ["'none'"]);
   assert.equal(dir['script-src'].length, 1, '인라인 스크립트 해시 하나만 허용해요');
 });
+
+test('유입 사이트는 출처(도메인)만 보내고, 같은 출처면 보내지 않아요', () => {
+  const t = loadTracker({ referrer: 'https://www.google.com/search?q=%EB%82%B4%ED%8C%8C%EC%9D%BC&x=1' });
+  t.track();
+  assert.equal(t.sent[0].body.payload.referrer, 'https://www.google.com/');
+  assert.equal(JSON.stringify(t.sent[0].body).includes('search'), false);
+  for (const referrer of ['https://emoticonphoto.com/mini/?a=1', '', 'not a url']) {
+    const s = loadTracker({ referrer });
+    s.track();
+    assert.equal('referrer' in s.sent[0].body.payload, false, `referrer "${referrer}"는 보내지 않아요`);
+  }
+});
+
+test('?from은 정해진 값만 남기고 나머지 쿼리는 버려요', () => {
+  const url = search => { const t = loadTracker({ search, pathname: '/mini/' }); t.track(); return t.sent[0].body.payload.url; };
+  assert.equal(url('?from=threads'), '/mini/?from=threads');
+  assert.equal(url('?from=BLOG&utm_source=x&q=secret'), '/mini/?from=blog');
+  assert.equal(url('?demo&from=qr'), '/mini/?demo&from=qr');
+  assert.equal(url('?from=evil'), '/mini/');
+  assert.equal(url('?from=threads2'), '/mini/');
+  assert.equal(url('?from='), '/mini/');
+  assert.equal(url('?from=a%20b&token=1'), '/mini/');
+  const t = loadTracker({ search: '?from=cafe&utm=zzz&q=secret.png' });
+  t.track();
+  const raw = JSON.stringify(t.sent[0].body);
+  assert.equal(raw.includes('zzz') || raw.includes('secret'), false, '원래 쿼리 문자열은 보내지 않아요');
+});

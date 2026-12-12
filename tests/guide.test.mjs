@@ -63,8 +63,8 @@ test('head: title·description·canonical, 서비스 이름에는 카카오를 �
   assert.ok(page.includes('카카오톡 이모티콘 제안 전 점검 · 비공식 개인 도구'));
 });
 
-test('실행 스크립트와 외부 출처가 없어요', () => {
-  assert.deepEqual([...page.matchAll(/<script\b([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"'), []);
+test('실행 스크립트는 같은 출처 track.js뿐이고 외부 출처가 없어요', () => {
+  assert.deepEqual([...page.matchAll(/<script\b([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"' && a !== 'src="/assets/track.js" defer'), []);  // 같은 출처 통계 스크립트(assets/track.js)만 허용
   assert.deepEqual([...page.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map(m => m[1])
     .filter(u => !u.startsWith('https://emoticonphoto.com/') && !u.startsWith('https://github.com/LibrumLego/')), []);
 });
