@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dZmACBMb+lk878Fpko9mFClKaJAeOeQLDxLi3SOZMA4='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PbMT6fXltzBkGNZSiIAOnA3BZlUPw84BZm4Hg45yCA8='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -81,14 +81,14 @@ img{display:block}
 svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* 위쪽 바 */
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #edf0f6}
+.top{position:sticky;top:0;z-index:10;background:#fffefa;backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #e1ddcf}
 .top-in{max-width:1240px;display:flex;align-items:center;flex-wrap:wrap;margin:auto;gap:16px;min-height:76px;padding:12px 32px;justify-content:space-between}
-.brand{display:flex;align-items:center;font-weight:800;text-decoration:none;color:#172139;letter-spacing:-.055em;font-size:21px;gap:9px}
+.brand{display:flex;align-items:center;font-weight:800;text-decoration:none;color:#20332c;letter-spacing:-.055em;font-size:21px;gap:9px}
 .brand svg{width:37px;height:37px}
 .tabs{display:flex;background:transparent;gap:clamp(6px,2.5vw,36px);padding:0}
-.tabs button{background:transparent;cursor:pointer;font-weight:600;border:0;border-radius:6px;color:#586174;font-size:15px;padding:9px 4px}
-.tabs button:hover,.tabs button[aria-selected="true"]{color:#3659de;box-shadow:none;background:transparent}
-.tabs button[aria-selected="true"]{font-weight:800}
+.tabs button{background:transparent;cursor:pointer;font-weight:600;border:0;border-radius:6px;color:#516159;font-size:15px;padding:9px 4px}
+.tabs button:hover,.tabs button[aria-selected="true"]{color:#0c7154;box-shadow:none;background:transparent}
+.tabs button[aria-selected="true"]{font-weight:800;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 .tabs button:disabled{opacity:.45;cursor:default}
 
 main{max-width:1320px;margin:0 auto;padding:22px 20px 40px}
@@ -147,8 +147,6 @@ h1,h2,h3{letter-spacing:-.03em;margin:0}
 .sheet-cell .pic{width:44px;height:44px;border-radius:8px;background:repeating-conic-gradient(#eef3f8 0 25%,#fff 0 50%) 0 0/12px 12px;display:grid;place-items:center}
 .sheet-cell>span:last-child{display:grid;gap:3px;justify-items:start}.sheet-cell .chip{font-size:11px;padding:2px 7px;line-height:1.35;white-space:nowrap}
 .sheet-note{margin:0;font-size:11px;color:var(--sky-ink)}
-.intake .acts{display:flex;gap:10px;flex-wrap:wrap}
-.intake .hint{margin-top:14px}
 .disc{margin:10px 0 0;font-size:13px}
 .demo-col{min-width:0}
 .skinp{background:var(--paper);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);margin-top:14px}
@@ -389,115 +387,110 @@ footer a{color:var(--navy);text-underline-offset:3px}
 }
 /* ===== 소개형 첫 화면과 기능 소개 ===== */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.guide-link,.top-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:650;min-width:145px;padding:10px 16px;border-radius:30px;color:white;background:#192339;text-decoration:none}
-.guide-link:hover,.top-cta:hover{background:#33456a}
-.guide-link svg,.top-cta svg{width:16px;height:16px}
+.guide-link,.top-cta{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#25433a;text-decoration:none;padding:8px 0}
+.guide-link:hover,.top-cta:hover{color:#067454;text-decoration:underline}
+.guide-link svg,.top-cta svg{width:19px;height:19px}
 .top-cta,body:has(#v-check.on .hero:not([hidden])) .cta-on .guide-link{display:none}
 body:has(#v-check.on .hero:not([hidden])) .cta-on .top-cta{display:inline-flex}
-body:has(#v-check.on .hero:not([hidden])){background:#fff;--sky:#f1f5ff;--sky-deep:#d5dff6;--sky-ink:#526487;--navy:#192339;--ink:#172139;--ink-2:#505d74;--line:#dde3ef}
-.hero{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;min-height:calc(100svh - 77px);margin:-22px -20px 0;padding:76px 20px 100px}
-.hero::before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse 62% 58% at 50% 0,#e9efff,transparent),linear-gradient(#f9fbff,#fff 64%,#f8faff);mask-image:linear-gradient(90deg,transparent,#000 max(0px,50% - 540px),#000 min(100%,50% + 540px),transparent)}
-.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-@media(min-width:1321px){
-  .hero-bg{mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+body:has(#v-check.on .hero:not([hidden])){
+  background:#fffaf0 radial-gradient(#eae2ce .85px,transparent 1px) center/17px 17px;
+  --sky:#edf8f3;--sky-deep:#c9e0d8;--sky-ink:#44665d;--navy:#203b33;--ink:#20332c;--ink-2:#4a5c54;--line:#dfdfd6;
 }
-.orbit{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(var(--angle));width:var(--w);height:var(--h);border-radius:50%}
-.orbit::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #d5def5;mask-image:linear-gradient(90deg,#000,transparent 47%,transparent 53%,#000)}
-.orbit::after{content:"";position:absolute;border-radius:50%;width:9px;height:9px;background:#acc2ff;top:50%;left:0;transform:translate(-50%,-50%)}
-.o2::after{left:100%;background:#a3b2fd}
-.o1{--w:80%;--h:74%;--angle:-12deg}
-.o2{--w:95%;--h:69%;--angle:10deg}
-.o3{--w:116%;--h:91%;--angle:-5deg;opacity:.68}
-.portrait{position:absolute;width:clamp(64px,var(--size),124px);background:white;padding:.6%;border-radius:26%;box-shadow:0 3px 6px #213f8510,0 16px 32px #3b579719,inset 0 0 0 1px #e6ebf67a;rotate:var(--tilt);animation:float 6s ease-in-out var(--delay) infinite}
-.bunny{--size:8.4%;--tilt:-13deg;--delay:-2s;top:17%;left:17%}
-.kitten{--size:9%;--tilt:12deg;--delay:-4s;top:21%;right:14%}
-.chick{--size:6.1%;--tilt:10deg;--delay:-1s;top:48%;left:5%}
-.frog{--size:5.9%;--tilt:-10deg;--delay:-3s;top:53%;right:5%}
-.pup{--size:7.7%;--tilt:-9deg;--delay:-5s;top:72%;left:20%}
-.pink{--size:7.3%;--tilt:12deg;--delay:0s;top:74%;right:21%}
-@keyframes float{0%,100%{transform:translateY(-6px)}50%{transform:translateY(7px)}}
-.hero-in{width:min(100%,650px)}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0 0 21px;color:#3658cf;font-size:15px;font-weight:700;letter-spacing:-.02em}
-.eyebrow svg{width:19px;height:19px}
-.hero h1{font-size:clamp(46px,5.2vw,72px);font-weight:820;line-height:1.2;letter-spacing:-.045em;word-spacing:.025em;color:#151f35}
-.hero h1 strong{color:#3c60e8;font-weight:inherit}
-.hero p.lead{margin:21px auto 32px;color:#556177;font-size:18px;letter-spacing:-.02em;text-wrap:balance}
-.hero .kinds{display:inline-flex;padding:5px;gap:2px;border-radius:40px;background:#f0f3fa;border:1px solid #e6eaf3}
-.hero .kinds button{background:transparent;color:#596378;padding:8px 19px;font-size:15px;letter-spacing:-.02em}
-.hero .kinds button:hover{color:#3155cf}
-.hero .kinds button[aria-pressed=true]{background:white;color:#3457d6;box-shadow:0 1px 5px #233b7026;font-weight:750}
-.hero .kinds button[aria-pressed=true]::before{content:"";display:inline-block;width:10px;height:5px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-3px) rotate(-45deg);margin-right:7px}
-.hero .spec-sum{margin:14px auto 26px;padding:0;background:transparent;max-width:550px;text-align:left}
-.hero .spec-sum summary{justify-content:center;align-items:center;letter-spacing:-.01em}
-.hero .sum-text{text-align:center;color:#526079;font-weight:500;text-wrap:balance}
-.hero .sum-more{color:#405fc4;text-decoration:none}
+.hero{display:grid;grid-template-columns: .96fr 1.04fr;gap:clamp(36px,6vw,90px);align-items:center;max-width:1140px;margin:0 auto;padding:clamp(50px,7.5vh,88px) 12px clamp(68px,10vh,112px)}
+.studio-intro{min-width:0}
+.hero h1{font-size:clamp(46px,5vw,69px);letter-spacing:-.065em;line-height:1.22;font-weight:900;color:#22342e}
+.hero h1 span{position:relative;color:#117a5c}
+.hero h1 svg{position:absolute;width:108%;height:.28em;bottom:-.12em;left:-3%;z-index:0}
+.hero .lead{font-size:clamp(17px,1.45vw,21px);letter-spacing:-.025em;line-height:1.65;color:#465a51;margin:24px 0 20px;font-weight:500}
+.hero-bg{width:100%;display:block;max-width:490px;margin-left:-2%}
+.hero-in{padding:32px 34px 25px;background:#fffefa;border:2px solid var(--ink);border-radius:24px;box-shadow:6px 7px 0 #263f37}
+.counter-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
+.counter-title h2{font-weight:830;letter-spacing:-.045em;font-size:26px}
+.sample-link{padding:7px 0;display:inline-flex;align-items:center;gap:6px;color:#146c53;cursor:pointer;font-size:15px;font-weight:700;background:none;border:none}
+.sample-link:hover{text-decoration:underline;text-underline-offset:4px}
+.sample-link svg{width:20px;height:20px}
+.hero .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.hero .kinds button{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;border-radius:13px;background:#fff;border:1.5px solid #dcded7;padding:12px 1px 10px;letter-spacing:-.02em;font-size:15px;color:#47544e}
+.hero .kinds button:hover{border-color:#69a794}
+.hero .kinds button[aria-pressed=true]{border-color:#117658;box-shadow:inset 0 0 0 1px #117658;background:#e3f6ed;color:#0e644c;font-weight:780}
+.hero .kinds button[aria-pressed=true]::after{content:"";position:absolute;top:7px;right:7px;width:8px;height:4px;border:solid #147255;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.hero .kinds svg{width:40px;height:40px;pointer-events:none}
+.hero .spec-sum{max-width:none;margin:15px 0 21px;padding:0;background:transparent}
+.hero .spec-sum summary{align-items:center;gap:8px}
+.hero .sum-text{font-size:14px;color:#53635b;font-weight:550;letter-spacing:-.02em;text-wrap:balance}
+.hero .sum-more{color:#286a55;text-decoration:none}
 .hero .sum-more:hover{text-decoration:underline}
-.hero .sum-more::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);margin-left:6px}
+.hero .sum-more::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);margin:0 2px 0 6px}
 .hero [open] .sum-more::after{transform:rotate(225deg)}
-.hero .spec-body{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 24px 20px;box-shadow:var(--shadow)}
-.hero .acts{justify-content:center;gap:12px}
-.hero .btn{justify-content:center;min-width:188px;font-size:17px;font-weight:700;padding:15px 24px;border-radius:13px;letter-spacing:-.015em}
-.hero .btn svg{width:21px;height:21px}
-.hero .btn-main{background:#3d60e6;box-shadow:0 5px 14px #3457dd30}
-.hero .btn-main:hover{background:#2d4dcc}
-.hero .btn-line{background:white;color:#25314a;box-shadow:inset 0 0 0 1.4px #d5dce9,0 2px 4px #233b7008}
-.hero .btn-line:hover{background:#f5f7ff}
-.hero .privacy-line{justify-content:center;color:#687389;font-size:14px;margin-top:19px}
-.hero .privacy-line svg{margin:1px 0 0;width:17px;height:17px}
-.hero .privacy-line a{color:inherit;margin-left:5px}
-.explore{position:absolute;bottom:22px;display:grid;justify-items:center;gap:5px;font-weight:600;color:#667590;text-decoration:none;font-size:13px}
-.explore:hover{color:#3659de}
-.explore svg{width:19px;height:19px}
+.hero .spec-body{background:var(--sky);border-radius:12px;padding:8px 18px 16px}
+.upload-area{width:100%;padding:24px 8px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#f3fbf6;border:2px dashed #99c3b1;border-radius:16px;cursor:pointer}
+.upload-area:hover,.upload-area:focus-visible{border-color:#117658;background:#eaf9f0}
+.folder{width:86px;height:68px;transition:transform .2s}
+@media(prefers-reduced-motion:no-preference){.upload-area:hover .folder{transform:rotate(-5deg) translateY(-3px)}}
+.upload-label{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;background:#107456;color:#fff;padding:13px 32px;font-size:17px;font-weight:730}
+.upload-area:hover .upload-label{background:#085b44}
+.upload-label svg{width:21px;height:21px}
+.drag-note{font-size:14px;color:#557166}
+.hero .privacy-line{align-items:center;justify-content:center;margin-top:20px;gap:6px;color:#62716a;font-size:14px}
+.hero .privacy-line svg{width:16px;height:16px;margin:0}
+.hero .privacy-line a{color:inherit;margin-left:4px}
+.tour{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-block:1.5px solid #bccabc;max-width:1120px;margin:0 auto}
+.explore{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:#223e31;text-decoration:none;font-size:20px;letter-spacing:-.03em}
+.explore:hover{color:#117658}
+.explore svg{width:20px;height:20px}
 .band{scroll-margin-top:76px}
 .feat-in{max-width:1080px;margin:auto}
-.feat-ic{color:#3659de}
+.feat-ic{color:#146c53}
 .seo-ref{max-width:1160px;margin:30px auto 0}
-@media(max-width:1050px){
-  .bunny,.pup{left:10%}.kitten,.pink{right:10%}
-  .hero p.lead{font-size:16px}
-  .hero .spec-sum{max-width:min(65vw,540px)}
+@media(max-width:1070px){
+  .hero{grid-template-columns:.92fr 1.08fr;gap:32px}
+  .hero-in{padding:24px}
+  .hero .kinds button{font-size:14px}
+  .hero .sum-text{font-size:13px}
 }
-@media(max-width:850px){
+@media(max-width:900px){
   .top-in{gap:8px;padding:10px 16px;min-height:0}
   .brand{font-size:18px}
   .brand svg{width:31px;height:31px}
-  .guide-link,.top-cta{min-width:0;padding:8px 13px;font-size:13px;gap:6px}
+  .guide-link,.top-cta{font-size:14px;gap:6px}
   .tabs{order:3;width:100%;justify-content:space-evenly}
   .tabs button{padding:4px 2px;font-size:14px}
-  .hero{min-height:calc(100svh - 94px);padding:64px 16px 96px}
-  .chick,.frog{display:none}
-  .bunny{left:4%}.kitten{right:4%}
-  .pup{left:5%;top:80%}.pink{right:5%;top:80%}
-  .hero .spec-sum{max-width:min(68vw,480px)}
-  .hero p.lead{max-width:24em}
+  .hero{display:block;max-width:590px;padding:24px 0 52px}
+  .studio-intro{position:relative;padding:20px 0 32px}
+  .hero h1{font-size:clamp(32px,6.6vw,48px)}
+  .hero .lead{font-size:16px;margin:16px 0 0}
+  .hero-bg{position:absolute;width:35%;right:-1%;bottom:24px}
   .band{scroll-margin-top:96px}
 }
-@media(max-width:620px){
-  .hero{padding:98px 14px 100px}
-  .hero .eyebrow{font-size:13px;margin-bottom:16px}
-  .hero h1{font-size:clamp(32px,9.3vw,46px)}
-  .hero p.lead{margin:15px auto 24px;font-size:15px;max-width:20em}
-  .portrait{width:clamp(44px,13vw,64px);padding:4px}
-  .bunny,.kitten{top:clamp(18px,4vh,44px)}
-  .pup,.pink{top:auto;bottom:5%}
-  .pink{right:21%}
-  .o1{--w:120%;--h:89%}.o2{--w:130%;--h:78%}.o3{display:none}
-  .hero .kinds{padding:4px;width:100%;max-width:400px;gap:0}
-  .hero .kinds button{flex:auto;padding:9px 1px;font-size:clamp(12px,3.55vw,14px)}
-  .hero .kinds button[aria-pressed=true]::before{width:8px;margin-right:4px}
-  .hero .spec-sum{max-width:320px;margin:13px auto 23px}
-  .hero .spec-sum summary{gap:6px;font-size:13px}
-  .hero .sum-more{font-size:12px}
-  .hero .spec-body{padding:6px 15px 16px}
-  .hero .acts{gap:8px}
-  .hero .btn{font-size:15px;padding:14px 4px;min-width:0;width:47%;max-width:180px;gap:6px}
-  .hero .btn svg{width:18px;height:18px}
-  .hero .privacy-line{font-size:12px;margin-top:16px}
+@media(max-width:600px){
+  .hero{padding:8px 0 38px}
+  .studio-intro{padding:20px 0 24px}
+  .hero h1{font-size:clamp(27px,8.1vw,40px)}
+  .hero .lead{font-size:clamp(12px,3.55vw,16px);margin-top:12px;letter-spacing:-.04em}
+  .hero-bg{width:36%;bottom:21px;right:-2%}
+  .hero-in{padding:19px 15px 17px;border-radius:20px;box-shadow:4px 5px 0 #263f37}
+  .counter-title{margin-bottom:14px}
+  .counter-title h2{font-size:21px}
+  .sample-link{font-size:14px}
+  .hero .kinds{gap:5px}
+  .hero .kinds button{font-size:clamp(11px,3.25vw,14px);padding:10px 0 8px;gap:2px;border-radius:10px}
+  .hero .kinds svg{width:33px;height:33px}
+  .hero .kinds button[aria-pressed=true]::after{top:6px;right:5px;width:6px;height:3px}
+  .hero .spec-sum{margin:12px 0 16px}
+  .hero .sum-text,.hero .sum-more{font-size:12px}
+  .hero .sum-text{max-width:18em}
+  .upload-area{padding:20px 4px;gap:11px}
+  .upload-label{font-size:16px;padding:12px 25px}
+  .folder{width:76px;height:58px}
+  .drag-note{display:none}
+  .hero .privacy-line{font-size:12px;margin-top:15px;gap:4px}
   .hero .privacy-line svg{width:14px;height:14px}
-  .explore{bottom:19px;font-size:12px}
+  .explore{font-size:17px}
 }
-.pause{position:absolute;right:max(14px,calc(50% - 650px));bottom:20px;z-index:2;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--sky-deep);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:var(--shadow)}
-.pause:hover{background:#f6fafd}
+.pause{border:0;background:none;color:#46675a;display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:8px 0;font-size:14px;font-weight:600}
+.pause::after{content:"예시 애니메이션 멈춤"}
+.pause[aria-pressed=true]::after{content:"예시 애니메이션 재생"}
+.pause:hover{color:#117658}
 .pause .i-r,.pause[aria-pressed="true"] .i-p{display:none}
 .pause[aria-pressed="true"] .i-r{display:block}
 .pause svg{width:20px;height:20px}
@@ -656,7 +649,6 @@ html:not(.jsio) .dm .cur{display:none}
 
 @media (max-width:760px){
   .dm3 .demo-stage #demo{height:400px}
-  .pause{right:14px;bottom:16px}
   .feat-in,.feat.rev .feat-in{grid-template-columns:minmax(0,1fr);gap:36px}
   .feat.rev .feat-demo{order:0}
   .dm{padding:12px}
@@ -664,14 +656,68 @@ html:not(.jsio) .dm .cur{display:none}
 }
 
 .mv,.mv *{animation-play-state:running}
-@media (prefers-reduced-motion:reduce){.hero-bg,.hero-bg *{animation-play-state:paused}}
-html.motion-ok .hero-bg,html.motion-ok .hero-bg *{animation-play-state:running}
-html.calm .hero-bg,html.calm .hero-bg *{animation-play-state:paused !important}
-.hero.off .hero-bg,.hero.off .hero-bg *{animation-play-state:paused !important}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="face-bunny" viewBox="0 0 100 100">
+      <g fill="#fff" stroke="#382f38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 43C8 8 27 0 36 16q5 9 7 20l12-1C54 0 80-2 76 23l-5 18c12 7 17 19 15 30-2 16-18 20-38 20S12 85 12 68q0-16 12-25Z"/>
+        <path stroke="#ffb0bd" stroke-width="6" d="M26 20l6 14m34-15-3 13"/>
+        <path d="M35 60v3m28-3v3" stroke-width="5"/>
+        <path d="M44 66q3 5 6 0 3 5 6 0" fill="none"/>
+        <path stroke="#ffa6ae" stroke-width="7" d="M25 70h5m38 0h5"/>
+        <path d="M78 43C73 34 77 28 84 33C90 24 100 34 87 45L80 49Z" fill="#ff6888" stroke-width="2.7"/>
+      </g>
+    </symbol>
+  <symbol id="face-kitten" viewBox="0 0 100 100">
+      <g stroke="#3b2c28" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#ffbb61">
+        <path d="M15 45Q13 3 24 12l16 12q10-3 21 0L78 12q10-5 7 33C102 76 82 90 50 90S-2 76 15 45Z"/>
+        <path fill="#fff5de" stroke="none" d="M20 81q6-15 19-17 11-13 22 0 14 3 19 17-11 7-30 7t-30-7"/>
+        <path d="M41 29l1 6m9-7v10m10-9-1 6" stroke="#d57d38" stroke-width="5"/>
+        <path d="M23 23v11l8-5m46-6v11l-8-5" fill="#ff8a85" stroke="none"/>
+        <path d="M30 52l8 4-8 3m39-7-8 4 8 3M6 59l12 2M5 72l12-3m77-10-12 2m13 11-12-3"/>
+        <path d="M43 64q7 2 14 0c0 17-14 17-14 0Z" fill="#ff7d80"/>
+        <path d="M27 66h5m36 0h5" stroke="#fc8977" stroke-width="6"/>
+      </g>
+    </symbol>
+  <symbol id="face-chick" viewBox="0 0 100 100">
+      <g stroke="#392d27" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="#ffdf59">
+        <path d="M40 25C24 12 40 5 48 18c2-14 19-10 10 6 23 4 31 24 28 43-1 17-19 22-36 22S13 85 13 67q-1-33 27-42Z"/>
+        <path d="M18 65C2 55 1 70 15 77m68-11c14-13 18 3 2 10"/>
+        <path d="M34 50v3m31-3v3" stroke-width="5"/>
+        <path d="M39 60q10-12 21 0-10 13-21 0Z" fill="#ff9847" stroke-width="3"/>
+        <path d="M24 61h5m40 0h5" stroke="#ff9977" stroke-width="7"/>
+      </g>
+    </symbol>
+  <symbol id="face-pup" viewBox="0 0 100 100">
+      <g stroke="#3d302b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="white">
+        <path d="M24 32q23-23 52 0c8 6 13 27 9 40-7 21-61 21-70 1-6-15 0-32 9-41Z"/>
+        <path d="M31 26C7 13-3 65 11 65q9 1 20-39Zm38 0C93 13 103 65 89 65q-10 1-20-39Z" fill="#bc8459"/>
+        <path d="M34 49v4m32-4v4" stroke-width="6"/>
+        <path d="M43 64q2 5 7 0 5 5 7 0" fill="none"/>
+        <ellipse cx="50" cy="60" rx="4" ry="2.8" fill="#3d302b"/>
+        <path d="M24 62h5m42 0h5" stroke="#ffb4ab" stroke-width="7"/>
+        <path d="M43 66q7 17 14 0l-7-2Z" fill="#ff8897" stroke-width="2.5"/>
+      </g>
+    </symbol>
+  <symbol id="face-frog" viewBox="0 0 100 100">
+      <g stroke="#2e3830" stroke-width="3.6" stroke-linecap="round" fill="#99e293">
+        <path d="M16 45C5 17 35 9 42 28h16c8-19 38-11 26 17 23 32-4 41-34 41S-6 77 16 45Z"/>
+        <path d="M28 34v4m44-4v4" stroke-width="6"/>
+        <path d="M28 60q22 14 44 0" fill="none"/>
+        <path d="M21 53h5m48 0h5" stroke="#ff9996" stroke-width="7"/>
+      </g>
+    </symbol>
+  <symbol id="face-pink" viewBox="0 0 100 100">
+      <g stroke="#422c3e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffadcb">
+        <path d="M10 62Q17 19 50 19t40 43q6 24-40 24T10 62Z"/>
+        <path d="M30 48l8 4-8 4m40-8-8 4 8 4" fill="none"/>
+        <path d="M43 58h14c-1 14-13 14-14 0Z" fill="#f55a83"/>
+        <path d="M21 62h6m46 0h6" stroke="#ff7296" stroke-width="7"/>
+        <path d="M72 8l5 9 11 1-8 8 2 10-10-5-10 5 2-10-8-8 11-1Z" fill="#ffe065" stroke-width="2.6"/>
+      </g>
+    </symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.5 5.43"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.62-1.62"/></symbol>
@@ -696,9 +742,9 @@ html.calm .hero-bg,html.calm .hero-bg *{animation-play-state:paused !important}
   <div class="top-in">
     <a class="brand" href="./" aria-label="이모티콘 사진관 처음으로">
       <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path fill="#3d60e6" d="M2 14q0-6 6-6h4l2-3q1-1 3-1h6q2 0 3 1l2 3h4q6 0 6 6v16q0 6-6 6H8q-6 0-6-6Z"/>
-        <circle cx="20" cy="22" r="10.7" fill="white"/><circle cx="32.5" cy="13" r="1.6" fill="white"/>
-        <path d="M16.5 19v1m7-1v1m-8 4q4.5 6 9 0" stroke="#3d60e6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path stroke="#213e34" stroke-width="2.3" fill="#ffc957" d="M2 14q0-6 6-6h4l2-3q1-1 3-1h6q2 0 3 1l2 3h4q6 0 6 6v16q0 6-6 6H8q-6 0-6-6Z"/>
+        <circle cx="20" cy="22" r="10.7" fill="white" stroke="#213e34" stroke-width="2"/><circle cx="32.5" cy="13" r="1.6" fill="white"/>
+        <path d="M16.5 19v1m7-1v1m-8 4q4.5 6 9 0" stroke="#213e34" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       </svg>
       이모티콘 사진관
     </a>
@@ -707,7 +753,7 @@ html.calm .hero-bg,html.calm .hero-bg *{animation-play-state:paused !important}
       <button role="tab" data-view="look" aria-selected="false" tabindex="-1">실제 크기·비슷한 짝</button>
       <button role="tab" data-view="themes" aria-selected="false" tabindex="-1">테마 갤러리</button>
     </nav>
-    <a class="guide-link" href="/guide/">규격 가이드 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="guide-link" href="/guide/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>규격 가이드</a>
     <a class="top-cta" id="goCheck" href="#intake">검사하러 가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </header>
@@ -721,85 +767,83 @@ html.calm .hero-bg,html.calm .hero-bg *{animation-play-state:paused !important}
     <!-- 접수: 아무것도 안 올렸을 때 -->
     <p class="errbar" id="errDesk" role="alert" hidden></p>
     <section class="intake hero" id="intake" aria-labelledby="heroT">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
-    <svg class="portrait bunny" viewBox="0 0 100 100">
-      <g fill="#fff" stroke="#382f38" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 43C8 8 27 0 36 16q5 9 7 20l12-1C54 0 80-2 76 23l-5 18c12 7 17 19 15 30-2 16-18 20-38 20S12 85 12 68q0-16 12-25Z"/>
-        <path stroke="#ffb0bd" stroke-width="6" d="M26 20l6 14m34-15-3 13"/>
-        <path d="M35 60v3m28-3v3" stroke-width="5"/>
-        <path d="M44 66q3 5 6 0 3 5 6 0" fill="none"/>
-        <path stroke="#ffa6ae" stroke-width="7" d="M25 70h5m38 0h5"/>
-        <path d="M78 43C73 34 77 28 84 33C90 24 100 34 87 45L80 49Z" fill="#ff6888" stroke-width="2.7"/>
-      </g>
-    </svg>
-    <svg class="portrait kitten" viewBox="0 0 100 100">
-      <g stroke="#3b2c28" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#ffbb61">
-        <path d="M15 45Q13 3 24 12l16 12q10-3 21 0L78 12q10-5 7 33C102 76 82 90 50 90S-2 76 15 45Z"/>
-        <path fill="#fff5de" stroke="none" d="M20 81q6-15 19-17 11-13 22 0 14 3 19 17-11 7-30 7t-30-7"/>
-        <path d="M41 29l1 6m9-7v10m10-9-1 6" stroke="#d57d38" stroke-width="5"/>
-        <path d="M23 23v11l8-5m46-6v11l-8-5" fill="#ff8a85" stroke="none"/>
-        <path d="M30 52l8 4-8 3m39-7-8 4 8 3M6 59l12 2M5 72l12-3m77-10-12 2m13 11-12-3"/>
-        <path d="M43 64q7 2 14 0c0 17-14 17-14 0Z" fill="#ff7d80"/>
-        <path d="M27 66h5m36 0h5" stroke="#fc8977" stroke-width="6"/>
-      </g>
-    </svg>
-    <svg class="portrait chick" viewBox="0 0 100 100">
-      <g stroke="#392d27" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="#ffdf59">
-        <path d="M40 25C24 12 40 5 48 18c2-14 19-10 10 6 23 4 31 24 28 43-1 17-19 22-36 22S13 85 13 67q-1-33 27-42Z"/>
-        <path d="M18 65C2 55 1 70 15 77m68-11c14-13 18 3 2 10"/>
-        <path d="M34 50v3m31-3v3" stroke-width="5"/>
-        <path d="M39 60q10-12 21 0-10 13-21 0Z" fill="#ff9847" stroke-width="3"/>
-        <path d="M24 61h5m40 0h5" stroke="#ff9977" stroke-width="7"/>
-      </g>
-    </svg>
-    <svg class="portrait pup" viewBox="0 0 100 100">
-      <g stroke="#3d302b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="white">
-        <path d="M24 32q23-23 52 0c8 6 13 27 9 40-7 21-61 21-70 1-6-15 0-32 9-41Z"/>
-        <path d="M31 26C7 13-3 65 11 65q9 1 20-39Zm38 0C93 13 103 65 89 65q-10 1-20-39Z" fill="#bc8459"/>
-        <path d="M34 49v4m32-4v4" stroke-width="6"/>
-        <path d="M43 64q2 5 7 0 5 5 7 0" fill="none"/>
-        <ellipse cx="50" cy="60" rx="4" ry="2.8" fill="#3d302b"/>
-        <path d="M24 62h5m42 0h5" stroke="#ffb4ab" stroke-width="7"/>
-        <path d="M43 66q7 17 14 0l-7-2Z" fill="#ff8897" stroke-width="2.5"/>
-      </g>
-    </svg>
-    <svg class="portrait frog" viewBox="0 0 100 100">
-      <g stroke="#2e3830" stroke-width="3.6" stroke-linecap="round" fill="#99e293">
-        <path d="M16 45C5 17 35 9 42 28h16c8-19 38-11 26 17 23 32-4 41-34 41S-6 77 16 45Z"/>
-        <path d="M28 34v4m44-4v4" stroke-width="6"/>
-        <path d="M28 60q22 14 44 0" fill="none"/>
-        <path d="M21 53h5m48 0h5" stroke="#ff9996" stroke-width="7"/>
-      </g>
-    </svg>
-    <svg class="portrait pink" viewBox="0 0 100 100">
-      <g stroke="#422c3e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffadcb">
-        <path d="M10 62Q17 19 50 19t40 43q6 24-40 24T10 62Z"/>
-        <path d="M30 48l8 4-8 4m40-8-8 4 8 4" fill="none"/>
-        <path d="M43 58h14c-1 14-13 14-14 0Z" fill="#f55a83"/>
-        <path d="M21 62h6m46 0h6" stroke="#ff7296" stroke-width="7"/>
-        <path d="M72 8l5 9 11 1-8 8 2 10-10-5-10 5 2-10-8-8 11-1Z" fill="#ffe065" stroke-width="2.6"/>
-      </g>
-    </svg>
-  </div>
+      <div class="studio-intro">
+        <h1 id="heroT">이모티콘 <span>사진관<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14Q88-2 196 7L148 9 193 11Q90 10 4 19Z" fill="#ffc351"/></svg></span></h1>
+        <p class="lead">카카오톡에 제안하기 전, 내 이모티콘이<br>규격에 맞는지 무료로 확인해 보세요.</p>
+        <svg class="hero-bg" viewBox="0 0 520 348" aria-hidden="true">
+          <ellipse cx="260" cy="318" rx="213" ry="14" fill="#ecdfc4" opacity=".65"/>
+          <g fill="none" stroke="#283532" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <!-- instant prints -->
+            <g transform="translate(310 110) rotate(13 80 95)">
+              <rect x="4" y="5" width="152" height="188" rx="6" fill="#263630"/>
+              <rect width="152" height="188" rx="6" fill="#fffefa"/>
+              <rect x="12" y="12" width="128" height="130" rx="3" stroke-width="2.8" fill="#ffd5bf"/>
+              <use href="#face-kitten" x="23" y="18" width="113" height="113"/>
+              <path d="M20 164h46m10 0h9" stroke-width="3"/>
+              <path d="M117 173c-22-11-8-26 0-15 9-11 22 4 0 15Z" fill="#ff857a" stroke-width="2.6"/>
+              <path d="M39-10 119-7l-4 5 3 6-4 5 3 6-79-2 3-6-4-5 4-6Z" stroke="none" fill="#f8c14c" opacity=".82"/>
+            </g>
+            <!-- camera strap -->
+            <path d="M103 207Q27 174 30 256c2 64 67 34 72 16" stroke-width="17"/>
+            <path d="M103 207Q27 174 30 256c2 64 67 34 72 16" stroke="#e89055" stroke-width="10"/>
+            <g transform="rotate(-4 206 214)">
+              <use href="#face-bunny" x="92" y="0" width="202" height="202"/>
+              <rect x="116" y="147" width="43" height="22" rx="7" fill="#ff806a"/>
+              <rect x="251" y="137" width="65" height="31" rx="7" fill="#fff5d9"/>
+              <path d="M262 145v10m10-10v10m10-10v10m10-10v10m10-10v10" stroke-width="2.5"/>
+              <rect x="87" y="162" width="252" height="152" rx="25" fill="#214a42"/>
+              <rect x="84" y="156" width="252" height="152" rx="24" fill="#fffaed"/>
+              <path d="M85 210h250v69H85Z" fill="#4cbe9f"/>
+              <rect x="272" y="169" width="46" height="28" rx="6" fill="#314643"/>
+              <path d="M283 178h21" stroke="#b2d9d3" stroke-width="6"/>
+              <circle cx="113" cy="183" r="9" fill="#ff775e"/>
+              <path d="M106 230v28m9-28v28m9-28v28" stroke="#24785e" stroke-width="3"/>
+              <path d="M301 231h12m-12 10h12m-12 10h12" stroke-width="3"/>
+              <circle cx="216" cy="237" r="65" fill="#243432"/>
+              <circle cx="211" cy="231" r="65" fill="#ffe7a6"/>
+              <circle cx="211" cy="231" r="54" fill="#fffcf3"/>
+              <circle cx="211" cy="231" r="42" fill="#224846"/>
+              <circle cx="211" cy="231" r="30" fill="#263335"/>
+              <path d="M191 207q10-10 24-8" stroke="#fff" stroke-width="8"/>
+              <circle cx="228" cy="249" r="6" fill="#98e3d8" stroke="none"/>
+              <path d="M154 155c-1-35 45-28 41 2-1 16-37 17-41-2Zm75-1c0-31 40-32 40 1 0 17-39 16-40-1Z" fill="#fff"/>
+              <path d="M168 162v5m11-5v5m65-5v4m10-4v5" stroke-width="2.8"/>
+            </g>
+            <!-- flash marks -->
+            <path d="M61 61q1 30 29 32-27 1-29 32-3-30-29-32 26-2 29-32Z" fill="#ffd14d"/>
+            <path d="M91 41v20m-9-10h18M473 264v26m-12-13h24" stroke-width="4.5"/>
+            <path d="M338 82l17-27m-4 37 31-13m-62-5 3-20" stroke="#263633" stroke-width="5.5"/>
+            <path d="M478 80q2 18 20 21-18 1-20 21-3-20-20-21 17-3 20-21Z" fill="#fdc94b" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
       <div class="hero-in intake-main">
-        <p class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q20 5 24 5Q20 6 19 10Q18 6 14 5Q18 4 19 0"/></svg>카카오톡 이모티콘 제안 전 점검</p>
-        <h1 id="heroT">이모티콘 규격 검사,<br><strong>한 번에</strong> 끝내세요</h1>
-        <p class="lead">크기부터 용량, 투명 배경까지. 고쳐야 할 칸을 바로 찾아드려요.</p>
+        <div class="counter-title">
+          <h2>규격 검사</h2>
+          <button class="sample-link" data-act="sample"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>예시로 검사하기</button>
+        </div>
         <div class="kinds" id="kinds0" role="group" aria-label="이모티콘 종류"></div>
         <details class="spec-sum" id="specSum">
           <summary><span class="sum-text" id="sumText">PNG · 시트 1080×1260 또는 180×180px · 42개 · 100KB 이하</span><span class="sum-more">규격 보기</span></summary>
           <div class="spec-body" id="specBody"></div>
         </details>
-        <div class="acts">
-          <button class="btn btn-main" data-act="pick" title="화면에 파일을 끌어다 놓아도 돼요"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>내 파일 올리기</button>
-          <button class="btn btn-line" data-act="sample"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>예시로 검사하기</button>
-        </div>
-        <p class="privacy-line"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>무료 이용 · 파일은 서버로 전송되지 않아요. <a href="#faq-trust" id="trustLink">확인 방법</a></span></p>
+        <button class="upload-area" data-act="pick">
+          <svg class="folder" viewBox="0 0 96 74" aria-hidden="true" stroke="#243e36" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+            <path fill="#ffb942" d="M13 58 9 17q0-5 5-5h21l8 8h32q5 0 5 5v34Z"/>
+            <g transform="rotate(10 51 31)">
+              <rect x="31" y="6" width="40" height="47" rx="4" fill="white"/>
+              <path d="M38 29l8-7 7 6 6-5 6 6v7H38Z" fill="#8dd8bd" stroke-width="2"/>
+              <circle cx="57" cy="16" r="3" fill="#ffb658" stroke-width="2"/>
+            </g>
+            <path d="M12 57l3-19q1-5 6-5h60q5 0 4 6l-6 23q-1 5-6 5H19q-9 0-7-10Z" fill="#ffd264"/>
+            <path d="M40 48v2m16-2v2m-12 4q4 5 8 0M81 16l5-6m0 13 7-2"/>
+          </svg>
+          <span class="upload-label"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>내 파일 올리기</span>
+          <span class="drag-note">또는 여기에 파일을 끌어다 놓으세요</span>
+        </button>
+        <p class="privacy-line"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>파일은 서버로 전송되지 않아요. <a href="#faq-trust" id="trustLink">확인 방법</a></span></p>
         <p class="err" id="err" hidden></p>
       </div>
-      <a class="explore" href="#f-fix">기능 둘러보기<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
-      <button class="pause" id="motionBtn" type="button" aria-pressed="false" aria-label="화면 움직임 멈추기" title="움직임 멈추기"><svg class="i i-p" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i i-r" aria-hidden="true"><use href="#i-resume"/></svg></button>
     </section>
 
     <!-- 결과 -->
@@ -846,6 +890,10 @@ html.calm .hero-bg,html.calm .hero-bg *{animation-play-state:paused !important}
 
 
     <div class="landing" id="landing">
+      <div class="tour">
+      <a class="explore" href="#f-fix">사진관 이용 안내<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
+      <button class="pause" id="motionBtn" type="button" aria-pressed="false" aria-label="화면 움직임 멈추기" title="움직임 멈추기"><svg class="i i-p" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i i-r" aria-hidden="true"><use href="#i-resume"/></svg></button>
+      </div>
 
       <section class="band feat w" id="f-fix" aria-labelledby="f1-t">
         <div class="feat-in">
@@ -1236,9 +1284,18 @@ function specGroupsHTML(intro) {
   const li = (n, ic) => `<li><svg class="i"><use href="#${ic}"/></svg><span>${n}</span></li>`;
   return `<h3>규격</h3><ul class="notes">${(intro.sheet ? [...intro.rules, `시트는 한 장씩 올려 주세요. 낱장은 한 번에 ${MAX_FILES}개까지 올릴 수 있어요.`] : intro.rules).map(n => li(n, 'i-ok')).join('')}</ul><h3>조언 (참고)</h3><ul class="notes">${intro.tips.map(n => li(n, 'i-info')).join('')}</ul><p class="muted src">${intro.hint}</p>`;
 }
+// 버튼을 교체하지 않고 눌림 상태만 바꿔 키보드 초점을 유지해요.
+function buildKindButtons() {
+  const faces = { mini: 'chick', still: 'pup', anim: 'pink', large: 'frog' };
+  const buttons = decorated => Object.entries(KINDS).map(([k, v]) => {
+    const face = decorated ? `<svg aria-hidden="true"><use href="#face-${faces[k]}"/></svg>` : '';
+    return `<button data-k="${k}">${face}${v.name}</button>`;
+  }).join('');
+  $('#kinds0').innerHTML = buttons(true);
+  $('#kinds1').innerHTML = buttons(false);
+}
 function drawKinds(withDemo = true) {
-  const html = Object.entries(KINDS).map(([k, v]) => `<button data-k="${k}" aria-pressed="${k === kind}">${v.name}</button>`).join('');
-  $('#kinds0').innerHTML = html; $('#kinds1').innerHTML = html;
+  document.querySelectorAll('.kinds [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
   const k = K(), intro = INTRO[kind];
   $('#sumText').textContent = inputSummary(k);
   const body = specGroupsHTML(intro);
@@ -2611,6 +2668,7 @@ const isDemoInit = new URLSearchParams(location.search).has('demo');
 // ?demo=still·anim·large 로 열면 그 종류의 예시를 보여 줘요 (값이 없거나 모르는 값이면 미니). 통계에는 값 없이 ?demo만 가요
 const demoKind = new URLSearchParams(location.search).get('demo');
 if (isDemoInit && Object.hasOwn(KINDS, demoKind)) kind = demoKind;
+buildKindButtons();
 drawKinds(false);
 drawSkinPanels(); applySkin();
 // ?demo 로 열면 예시 시트를 바로 보여 줘요 (공유·소개용 링크)
@@ -2643,7 +2701,7 @@ const motion = (() => {
   const setCalm = v => {
     calm = v; root.classList.toggle('calm', v); updateButton();
     if (v) demos.forEach(d => clearTimeout(d.t));
-    else { root.classList.add('motion-ok'); demos.forEach(d => { if (d.i >= d.n) setStep(d, 0); sched(d); }); }
+    else { demos.forEach(d => { if (d.i >= d.n) setStep(d, 0); sched(d); }); }
   };
   btn.onclick = () => setCalm(!calm);
   mq.addEventListener?.('change', e => setCalm(e.matches));
@@ -2657,12 +2715,11 @@ const motion = (() => {
   document.querySelectorAll('.band').forEach(b => io.observe(b));
   const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fill(e.target); fio.unobserve(e.target); } }), { rootMargin: '400px 0px' });
   document.querySelectorAll('.band').forEach(b => fio.observe(b));
-  fill(hero);
   document.querySelectorAll('.sw12 i').forEach((e, i) => { e.style.background = PRESETS[i].bg; });
-  // 첫 화면이 안 보이면 캐릭터 움직임을 멈추고, 위쪽 바에 「검사하러 가기」를 보여 줘요
+  // 첫 화면이 안 보이면 위쪽 바에 「검사하러 가기」를 보여 줘요
   const cta = $('#goCheck');
   new IntersectionObserver(es => es.forEach(e => {
-    const heroSeen = e.isIntersecting; hero.classList.toggle('off', !heroSeen);
+    const heroSeen = e.isIntersecting;
     const show = !heroSeen && !hero.hidden && $('#v-check').classList.contains('on');
     cta.classList.toggle('on', show); cta.closest('.top').classList.toggle('cta-on', show);
   }), { rootMargin: '-100px 0px 0px', threshold: 0 }).observe(hero);
