@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uyV1myUmPCkckv9vUhwC1Xsah25/TocosiIah/hhfJQ='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DY8/TtGbqucfGl+aw/2RFPWl9b6ZUAuXxEVfaWsHJq8='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -1497,9 +1497,10 @@ const kbAtLimit = kb => kbText(kb) === kbText(K().maxKB);
 const kbVal = (kb, over) => over && kbAtLimit(kb) ? limitText() + ' 초과' : kbText(kb);
 
 /* ===== 익명 사용 통계 (Umami Cloud) =====
-   보내는 것: 방문 1회, upload(kind·파일 개수 구간·sheet·switched), sample(kind), tab(tab), print, zip(kind), share, guide(part), contact, filter(filter), skin(mode), scene(scene).
+   보내는 것: 방문 1회(유입 사이트의 도메인만 referrer로, 경로·검색어는 보내지 않아요. 주소의 ?demo와 정해진 ?from=threads·blog·cafe·insta·x·kakao·band·qr 값만 남기고 나머지 쿼리는 버려요), upload(kind·파일 개수 구간·sheet·switched), sample(kind), tab(tab), print, zip(kind), share, guide(part), contact, filter(filter), skin(mode), scene(scene).
    파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요. 외부 스크립트 없이 여기서 직접 보내요. */
 const UMAMI = { website: 'c2701a57-300d-43ba-8bb2-024a4d6f359f', endpoint: 'https://gateway.umami.is/api/send', hosts: ['emoticonphoto.com'] };
+const FROM_OK = ['threads', 'blog', 'cafe', 'insta', 'x', 'kakao', 'band', 'qr'];
 const onceSeen = new Set();
 const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|scrap|preview|facebookexternalhit|yeti|daumoa/i;
 function trackOn() {
@@ -1512,12 +1513,30 @@ function trackOn() {
     return true;
   } catch { return false; }
 }
+// 주소는 경로 + 허용된 쿼리(demo, 정해진 from 값)만 만들어요. 원래 쿼리 문자열은 그대로 쓰지 않아요
+function trackUrl() {
+  const q = new URLSearchParams(location.search), parts = [];
+  if (q.has('demo')) parts.push('demo');
+  const f = (q.get('from') || '').toLowerCase();
+  if (FROM_OK.includes(f)) parts.push('from=' + f);
+  return location.pathname + (parts.length ? '?' + parts.join('&') : '');
+}
+// 다른 사이트에서 왔을 때만 그 사이트의 출처(도메인)만 보내요. 경로와 검색어는 버려요
+function trackRef() {
+  try {
+    const r = document.referrer;
+    if (!r) return '';
+    const o = new URL(r).origin;
+    return o === location.origin || o === 'null' ? '' : o + '/';
+  } catch { return ''; }
+}
 // name이 없으면 방문(pageview)이에요. 실패해도 화면에는 아무 영향이 없어요
 function track(name, data) {
   if (!trackOn()) return;
   try {
-    const demo = new URLSearchParams(location.search).has('demo');
-    const payload = { website: UMAMI.website, hostname: location.hostname, url: location.pathname + (demo ? '?demo' : ''), title: document.title, language: navigator.language, screen: `${window.screen.width}x${window.screen.height}` };
+    const payload = { website: UMAMI.website, hostname: location.hostname, url: trackUrl(), title: document.title, language: navigator.language, screen: `${window.screen.width}x${window.screen.height}` };
+    const ref = trackRef();
+    if (ref) payload.referrer = ref;
     if (name) { payload.name = name; if (data) payload.data = data; }
     fetch(UMAMI.endpoint, { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json', 'x-umami-website-id': UMAMI.website, 'x-umami-hostname': location.hostname }, body: JSON.stringify({ type: 'event', payload }) }).catch(() => {});
   } catch {}

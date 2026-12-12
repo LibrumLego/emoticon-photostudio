@@ -69,8 +69,15 @@
 
 ## 익명 통계 (Umami Cloud)
 방문 수와 기능 사용 횟수만 익명으로 세요. 파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요.
-- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo` 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리), `print`, `zip`(시트 낱장 ZIP 내려받기, 종류), `share`(주소 복사), `guide`(사용법·종류별 안내·체크리스트 펼치기), `contact`(문의 링크 클릭), `filter`(검정 배경 또는 표시가 있는 칸만 켜기), `skin`(대화방 색 견본·밝기·직접 고르기·배경 사진 적용), `scene`(대화 상황 전환) — `tab`·`zip`·`share`·`guide`·`contact`·`filter`·`skin`·`scene`은 페이지를 열 때마다 항목당 첫 1회만 보내요.
+- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo`, 홍보 링크는 허용된 `?from=` 값만 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리), `print`, `zip`(시트 낱장 ZIP 내려받기, 종류), `share`(주소 복사), `guide`(사용법·종류별 안내·체크리스트 펼치기), `contact`(문의 링크 클릭), `filter`(검정 배경 또는 표시가 있는 칸만 켜기), `skin`(대화방 색 견본·밝기·직접 고르기·배경 사진 적용), `scene`(대화 상황 전환), `go`(안내 페이지에서 검사 화면으로 가는 링크 클릭, `page`는 `guide`·`mini`·`animated`, 안내 페이지당 첫 1회) — `tab`·`zip`·`share`·`guide`·`contact`·`filter`·`skin`·`scene`은 페이지를 열 때마다 항목당 첫 1회만 보내요.
 - **안 보내는 경우:** 로컬이나 파일로 연 경우, 브라우저의 Do Not Track 또는 Global Privacy Control이 켜진 경우, 주소에 `?notrack`이 있는 경우, 자동화 브라우저(`navigator.webdriver`)이거나 User-Agent가 검색·미리보기 봇·헤드리스 브라우저인 경우(`BOT_UA`). 카카오톡·네이버·다음·스레드 앱 안 브라우저는 사람으로 세요(테스트로 확인)
 - **운영자 자기 방문 제외:** 주소 끝에 `?notrack`을 붙이면 그 주소로 연 페이지에서는 보내지 않아요.
 - 보내는 주소는 `https://gateway.umami.is/api/send` 하나예요. 외부 추적 스크립트는 넣지 않아요.
 - 요청에는 이 사이트의 Umami 사이트 ID(`website`, `x-umami-website-id` 헤더)와 호스트 헤더가 함께 가고, 쿠키는 보내지 않아요(`credentials: 'omit'`). 이벤트 값은 모두 고정 영어 코드(`mini`·`still`·`anim`·`large`, `look`·`themes`, `howto`·`spec`·`checklist`, `night`·`only_bad`, `preset`·`tone`·`color`·`photo`, `couple`·`group`·`work`)로 보내요.
+- **안내 페이지 통계:** `/guide/`·`/mini/`·`/animated/`는 `assets/track.js`가 같은 규칙(호스트 제한·DNT·GPC·`?notrack`·webdriver·`BOT_UA`)으로 방문 1회와 `go` 1회만 보내요. 이 세 페이지의 CSP는 `script-src 'self'`, `connect-src https://gateway.umami.is`예요. `terms`·`privacy`·404는 세지 않아요.
+- **유입 사이트(referrer):** 다른 출처에서 왔을 때만 `document.referrer`의 출처(`https://example.com/`)만 `referrer`로 보내요. 경로와 검색어는 버려요. 같은 출처면 보내지 않아요.
+- **홍보 링크 출처 표시(`?from=`):** 정해진 값 `threads`·`blog`·`cafe`·`insta`·`x`·`kakao`·`band`·`qr`만 `url`에 `?from=값`으로 남겨요(대소문자는 소문자로 바꿔요). 다른 값과 다른 쿼리는 버리고 원래 쿼리 문자열은 보내지 않아요. 값을 늘릴 때는 `index.html`의 `FROM_OK`, `assets/track.js`, 이 목록, 테스트를 함께 고쳐요. 예시 링크:
+  - `https://emoticonphoto.com/?from=threads`
+  - `https://emoticonphoto.com/mini/?from=blog`
+  - `https://emoticonphoto.com/animated/?from=cafe`
+  - `https://emoticonphoto.com/guide/?from=qr`
