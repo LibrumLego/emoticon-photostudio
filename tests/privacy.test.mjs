@@ -118,7 +118,7 @@ test('CSP는 외부 연결을 통계와 공개 예시 경로로만 열어요', (
   const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   const dir = Object.fromEntries(csp.split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
   assert.deepEqual(dir['default-src'], ["'none'"]);
-  assert.deepEqual(dir['connect-src'].sort(), ['https://emoticonphoto.com/assets/motion/v3/', 'https://gateway.umami.is'].sort());
+  assert.deepEqual(dir['connect-src'].sort(), ['https://preview.emoticon-photostudio.pages.dev/assets/motion/v3/', 'https://gateway.umami.is'].sort());
   assert.deepEqual(dir['object-src'], ["'none'"]);
   assert.equal(dir['script-src'].length, 1, '인라인 스크립트 해시 하나만 허용해요');
 });
