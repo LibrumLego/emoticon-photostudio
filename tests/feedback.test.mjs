@@ -5,6 +5,16 @@ import { onRequest } from '../functions/api/feedback.js';
 
 const home = 'https://emoticonphoto.com';
 const example = { topic: '오류 제보', message: '  전송 확인 🐰\n다음 줄  ' };
+
+test('운영 피드백은 미리보기·개발 보관함과 분리해요', () => {
+  const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url)));
+  const inbox = config => config.kv_namespaces.find(entry => entry.binding === 'FEEDBACK').id;
+  const production = inbox(config.env.production);
+  assert.ok(production);
+  assert.notEqual(production, inbox(config.env.preview));
+  assert.notEqual(production, inbox(config));
+});
+
 function submit({ origin = home, host = home, ip = '192.0.2.1', method = 'POST',
   type = 'application/json', path = '/api/feedback', data = example, raw, put } = {}) {
   const request = new Request(host + path, {
