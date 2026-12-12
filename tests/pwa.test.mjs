@@ -100,8 +100,8 @@ test('매니페스트 필수 항목과 아이콘 파일이 맞아요', () => {
   assert.equal(m.start_url, '/');
   assert.equal(m.scope, '/');
   assert.equal(m.display, 'standalone');
-  assert.equal(m.background_color, '#d9ebf8');
-  assert.equal(m.theme_color, '#1f3a5c');
+  assert.equal(m.background_color, '#fffaf0');
+  assert.equal(m.theme_color, '#107456');
   assert.deepEqual(m.icons.map(i => [i.sizes, i.purpose]), [['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable']]);
   for (const i of m.icons) {
     const f = root + i.src.slice(1);
@@ -120,7 +120,7 @@ test('모든 HTML이 매니페스트와 theme-color를 연결하고 CSP가 manif
     const dir = Object.fromEntries(csp.split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
     assert.deepEqual(dir['manifest-src'], ["'self'"], p);
     assert.ok(t.includes('<link rel="manifest" href="/manifest.webmanifest">'), p);
-    assert.equal(t.match(/<meta name="theme-color" content="#1f3a5c">/g)?.length, 1, p);
+    assert.equal(t.match(/<meta name="theme-color" content="#107456">/g)?.length, 1, p);
     if (p === 'index.html') {
       assert.deepEqual(dir['worker-src'], ["'self'"]);
       assert.deepEqual(dir['connect-src'], ['https://gateway.umami.is', 'https://emoticonphoto.com/assets/motion/v2/'], 'connect-src 그대로');
