@@ -15,8 +15,8 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
 
-# 예시 WebP는 경로에 버전(v2)이 있어서 바뀌면 새 경로를 써요. 오래 캐시해도 돼요
-/assets/motion/v2/*
+# 예시 WebP는 경로에 버전(v3)이 있어서 바뀌면 새 경로를 써요. 오래 캐시해도 돼요
+/assets/motion/v3/*
   Cache-Control: public, max-age=31536000, immutable
 
 # RSS 피드 (네이버 서치어드바이저 제출용)
