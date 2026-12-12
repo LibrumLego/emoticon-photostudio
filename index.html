@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MriOq0A9fG2pjcQR7dhSLb+FvhJavS0jHWRa7J7UfR0='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uyV1myUmPCkckv9vUhwC1Xsah25/TocosiIah/hhfJQ='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -782,9 +782,7 @@ html:not(.jsio) .dm .cur{display:none}
 .detail-drawer,.gallery-nav,.guide-jumps{display:none}
 @media screen and (max-width:760px){
   html:has(.detail-drawer[open]){overflow:hidden}
-  html{scroll-padding-top:56px}
   main{padding:12px 14px 26px}
-  html:has(#v-check.on .hero:not([hidden])){scroll-padding-top:105px}
   body:not(:has(#v-check.on .hero:not([hidden]))) .top:not(:has(:focus-visible)){top:-53px}
   .top-in{padding:5px 14px 0;gap:4px}
   .top .brand,.guide-link,.top-cta{min-height:44px}
@@ -2480,8 +2478,12 @@ function drawFriend(c, { id, t = 0, motion }) {
       at(109,-85+(motion==='drop'?lift*45:0),0,()=>path('M0-45C-13-27-45 19 0 23C43 23 16-25 0-45Z','#75ccff',7)); break;
     case 'spark': both(()=>paw(62,91,.5)); shine(121,-99,33);shine(-132,61,23);break;
     case 'headset':
-      line('M-121-2C-122-186 123-182 121 0',17);
-      both(()=>{rect(98,-39,45,81,19,mint);paw(66,91,.4);});break;
+      line('M-121-2C-122-186 123-182 121 0',friend === 'frog' ? 24 : 17);
+      both(()=>{
+        if (friend === 'frog') { rect(93,-42,55,86,22,ink); rect(116,-25,19,52,9,mint,0); }
+        else rect(98,-39,45,81,19,mint);
+        paw(66,91,.4);
+      });break;
     default:
       at(0,92,pose==='pillow'?-.12:0,()=>{
         switch(pose){
