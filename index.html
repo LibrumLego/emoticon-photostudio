@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oLUcArKbrs9zn9c129zfgHJ1VLJmDbQr+XG1Yw7ObTI='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v2/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MriOq0A9fG2pjcQR7dhSLb+FvhJavS0jHWRa7J7UfR0='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -21,16 +21,16 @@
 <meta property="og:title" content="이모티콘 규격 검사 | 이모티콘 사진관">
 <meta property="og:description" content="미니·멈춰있는·움직이는·큰 이모티콘 규격·용량·투명 배경·24프레임 WebP·다크모드·실제 크기 무료 검수 및 시트 낱장 PNG(ZIP) 분할. 파일은 기기 밖으로 나가지 않아요.">
 <meta property="og:url" content="https://emoticonphoto.com/">
-<meta property="og:image" content="https://emoticonphoto.com/og.png?v=hamster-1">
+<meta property="og:image" content="https://emoticonphoto.com/og.png?v=friends-1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="이모티콘 사진관의 햄스터 예시와 규격 검수 안내">
+<meta property="og:image:alt" content="이모티콘 사진관의 사진관 친구들 예시와 규격 검수 안내">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이모티콘 규격 검사 | 이모티콘 사진관">
 <meta name="twitter:description" content="미니·멈춰있는·움직이는·큰 이모티콘 규격·다크모드·실제 크기 무료 검수 및 시트 낱장 PNG(ZIP) 분할. 파일은 기기 밖으로 나가지 않아요.">
-<meta name="twitter:image" content="https://emoticonphoto.com/og.png?v=hamster-1">
-<meta name="twitter:image:alt" content="이모티콘 사진관의 햄스터 예시와 규격 검수 안내">
+<meta name="twitter:image" content="https://emoticonphoto.com/og.png?v=friends-1">
+<meta name="twitter:image:alt" content="이모티콘 사진관의 사진관 친구들 예시와 규격 검수 안내">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -778,6 +778,145 @@ html:not(.jsio) .dm .cur{display:none}
 }
 
 .mv,.mv *{animation-play-state:running}
+/* 작은 화면의 검사 도구 */
+.detail-drawer,.gallery-nav,.guide-jumps{display:none}
+@media screen and (max-width:760px){
+  html:has(.detail-drawer[open]){overflow:hidden}
+  html{scroll-padding-top:56px}
+  main{padding:12px 14px 26px}
+  html:has(#v-check.on .hero:not([hidden])){scroll-padding-top:105px}
+  body:not(:has(#v-check.on .hero:not([hidden]))) .top:not(:has(:focus-visible)){top:-53px}
+  .top-in{padding:5px 14px 0;gap:4px}
+  .top .brand,.guide-link,.top-cta{min-height:44px}
+  .top .tabs{gap:0;justify-content:space-between}
+  .top .tabs button{font-size:clamp(13px,3.7vw,16px);padding:0 3px;min-height:46px;flex:1;white-space:nowrap;letter-spacing:-.035em}
+  .top .tabs [data-view="look"]{flex:1.7}
+  .top .tabs [aria-selected=true]{background:#e1f4e9;color:#075d49;border-radius:12px 12px 0 0;text-decoration:none;box-shadow:inset 0 -3px var(--accent)}
+  .hero .kinds button{min-height:78px}
+  .hero .kinds button,.rail .kinds button{font-size:clamp(12px,3.5vw,15px)}
+  .hero .kinds svg,.rail .kinds svg{width:36px;height:36px}
+  .hero .lead{font-size:clamp(13px,3.7vw,16px);line-height:1.55;max-width:64%}
+  .hero .lead br{display:none}
+  .hero .lead{word-break:keep-all;text-wrap:balance}
+  .studio-intro{padding:14px 2px 23px}
+  .hero .spec-sum{margin:10px 0}
+  .hero .spec-sum summary{min-height:50px}
+  .hero .sum-more,.hero .sum-text{font-size:13px}
+  .upload-area{padding:15px 4px 20px;gap:7px}
+  .upload-label{width:min(90%,260px);min-height:49px}
+  .sample-link,.receipt-toggle,.faq-list summary,.foot-links a,.foot-links .linkbtn,.pause,.guide summary,.skinp summary{min-height:44px}
+  .guide summary,.skinp summary,.faq-list summary{padding-block:11px}
+  .faq-list details,.guide{padding-block:0}
+  .faq-list details[open],.guide[open]{padding-bottom:12px}
+  .faq-list p,.faq-list li,.spec-body .notes li,.spec-body .src,.spec-tbl,.foot-links a,.foot-links .linkbtn{font-size:14px}
+  .tour{padding:9px 0;border-bottom:none}
+  .tour .pause{font-size:12px}
+  .guide-jumps{display:flex;justify-content:space-between;gap:5px;padding-bottom:16px;flex-wrap:wrap}
+  .guide-jumps a{min-height:44px;flex:auto;display:grid;place-items:center;gap:3px;color:var(--ink);background:#fffefa;border:1px solid #d9d6c8;border-radius:11px;text-decoration:none;font-weight:700;font-size:clamp(12px,3.4vw,14px);padding:8px 3px}
+  .guide-jumps a:is(:active,:focus){background:var(--sky)}
+  .guide-jumps svg{color:var(--accent)}
+  .band{padding:38px 0;scroll-margin-top:105px}
+  .feat-in,.feat.rev .feat-in{gap:21px}
+  .feat h2{font-size:25px;margin-bottom:12px}
+  .feat h2 br{display:none}
+  .feat-ic{width:37px;height:37px;float:left;margin:-2px 10px 5px 0;border-radius:11px}
+  .feat-ic svg{width:22px;height:22px}
+  .feat-copy>p{clear:both;font-size:15px;line-height:1.6;margin-bottom:16px}
+  .pts{gap:11px;margin-bottom:16px}
+  .pts li{border-color:#7bb09c}
+  .feat .btn{width:100%;justify-content:center}
+  .seo-ref{gap:20px;margin-top:20px}
+  .page-head{margin:0 0 12px;gap:6px 10px}
+  .page-head h2{font-size:23px}
+  .page-head h2 svg{width:37px;height:37px}
+  .page-head p{font-size:14px;text-wrap:pretty}
+  .result-head{margin:0}
+  .result-actions{margin-top:3px}
+  .result-actions .btn{font-size:14px}
+  .desk{gap:14px}
+  .desk .rail{padding:5px 12px 11px}
+  .rail .kinds{margin-top:0;gap:5px}
+  .rail .kinds button{min-height:48px;gap:3px;padding:6px 2px}
+  .rail .kinds button svg{width:25px;height:25px}
+  .desk .board,.panel{padding:13px}
+  .board-head{gap:5px 8px}
+  .board-head .toggle{min-height:42px;gap:7px;padding:4px 2px;font-size:14px}
+  .board-head .sp{display:none}
+  .board-head .toggle:first-of-type{margin-left:0}
+  .board-head::after{content:"";order:1;flex-basis:100%;height:0}
+  .board-head .toggle{order:2}
+  .toggle input{appearance:none;width:34px;height:21px;background:#d6dfd9;border-radius:16px;position:relative;transition:background .15s}
+  .toggle input::before{content:"";position:absolute;top:3px;left:3px;background:white;width:15px;height:15px;border-radius:50%;box-shadow:0 1px 3px #15291f40}
+  .toggle input:checked{background:var(--accent)}
+  .toggle input:checked::before{left:16px}
+  .board-head .chip{font-size:12px}
+  .board-status{font-size:13px;padding-top:7px;margin-bottom:10px}
+  .prints{padding:8px;gap:8px}
+  .prints .print{padding:5px 5px 23px;-webkit-tap-highlight-color:transparent}
+  .prints .print:active{background:#cef1dc}
+  .prints .print .no{top:4px;left:4px;font-size:11px}
+  .print .mark span{font-size:11px}
+  .prints .print.fhide{display:none}
+  .print.dev .face{animation-duration:.3s;animation-delay:calc(var(--n) * 4ms)}
+  @supports selector(dialog:modal){.desk>.inspector{display:none}}
+  .detail-drawer[open]{display:flex;flex-direction:column;position:fixed;inset:auto 0 0;margin:auto;padding:0;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;border:1.5px solid var(--ink);border-bottom:none;max-height:94dvh;width:min(100%,510px);max-width:100%;overflow:hidden;overscroll-behavior:contain}
+  .detail-drawer::backdrop{background:#162d27a1}
+  .detail-drawer .inspector{border:0;box-shadow:none;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:12px 16px 18px;min-height:0;border-radius:0}
+  .detail-drawer .title{margin-bottom:10px}
+  .detail-drawer .now{padding:10px 12px;margin-bottom:10px}
+  .detail-drawer .sheet-row{justify-content:center;padding:8px;gap:8px}
+  .detail-drawer .back-board{display:none}
+  .detail-drawer .facts{margin-top:6px}
+  .detail-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .detail-nav button,.gallery-nav button{min-height:44px;min-width:44px;display:inline-flex;gap:4px;align-items:center;justify-content:center;background:#e4f3eb;border:none;color:#175541;border-radius:11px;cursor:pointer;font-weight:700}
+  .detail-nav button{flex:1}
+  .detail-nav .back-board{margin:0;display:inline-flex;background:var(--accent);color:white;flex:1.25}
+  .detail-nav button:disabled,.gallery-nav button:disabled{opacity:.4;cursor:default}
+  .dir-prev svg{transform:rotate(180deg)}
+  .skinp{padding:1px 12px}
+  .skinp[open]{padding-bottom:12px}
+  .skinp .sw-row{gap:9px 3px}
+  .skinp .sw{width:clamp(30px,9vw,39px)}
+  .skinp .tog .btn,#scenes button{min-height:44px;font-size:14px}
+  .skinp .pick label{font-size:13px}
+  .skinp .pick input{height:44px}
+  .strip-go{display:grid;place-items:center;min-width:31px;min-height:36px}
+  .strip{padding:8px;gap:3px;justify-content:space-evenly}
+  .strip-wrap h3{margin:15px 0 7px}
+  .pair .two .pair-go{min-width:56px;font-size:13px}
+  .pair .two{gap:10px}
+  .pair .tiny-cap{font-size:12px}
+  .pair .rank{font-size:16px}
+  #v-themes .scene{padding:9px 12px;margin-bottom:14px}
+  #v-themes .scene strong{font-size:14px}
+  #skin2{margin-bottom:10px}
+  #v-themes:has(.phone) .gallery-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 7px}
+  .gallery-nav select{flex:1;min-width:0;border:1px solid #9cbcaf;border-radius:11px;background:var(--paper);color:var(--ink);padding:8px;font:inherit;font-size:16px;font-weight:650;min-height:44px}
+  .gallery-nav output{font-size:14px;font-variant-numeric:tabular-nums}
+  #phones:has(.phone){display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:3px 5px 10px;scroll-padding:5px;gap:12px;scrollbar-width:thin;scrollbar-color:#8cb7a7 transparent}
+  .phone{flex:0 0 100%;min-width:0;scroll-snap-align:start;box-shadow:3px 3px 0 var(--ink)}
+  .phone .name{font-size:16px}
+  .room{min-height:290px;gap:10px}
+  .bub{font-size:14px}
+  .phone[data-sk] .name::after{content:"내 대화방에 적용";font-size:13px}
+  .phone[data-current] .name::after{content:"✓ 적용 중"}
+  .phone[data-current]{border-color:var(--accent)}
+}
+@media screen and (max-width:359px){
+  .hero .lead{font-size:12px}
+  .hero .kinds button,.rail .kinds button{font-size:11px}
+  .hero .sum-text,.hero .sum-more{font-size:12px}
+  .board-head .toggle{font-size:12px}
+  #scenes button{font-size:13px}
+  .detail-drawer .inspector{padding:10px}
+  .detail-drawer .sheet-row{gap:5px;padding:7px}
+  .tour .pause{font-size:11px}
+  .tour .explore{font-size:15px}
+}
+@media print{
+  .detail-drawer[open]{display:block;position:static;max-height:none;max-width:none;width:100%;border:0;overflow:visible}
+  .detail-nav,.gallery-nav,.guide-jumps{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -891,7 +1030,7 @@ html:not(.jsio) .dm .cur{display:none}
     <section class="intake hero" id="intake" aria-labelledby="heroT">
       <div class="studio-intro">
         <h1 id="heroT">이모티콘 <span>사진관<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14Q88-2 196 7L148 9 193 11Q90 10 4 19Z" fill="#ffc351"/></svg></span></h1>
-        <p class="lead">카카오톡에 제안하기 전, 내 이모티콘이<br>규격에 맞는지 무료로 확인해 보세요.</p>
+        <p class="lead">카카오톡 제안 전, 내 이모티콘이 <br>규격에 맞는지 무료로 확인해요.</p>
         <svg class="hero-bg" viewBox="0 0 520 348" aria-hidden="true">
           <ellipse cx="260" cy="318" rx="213" ry="14" fill="#ecdfc4" opacity=".65"/>
           <g fill="none" stroke="#283532" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -1021,18 +1160,32 @@ html:not(.jsio) .dm .cur{display:none}
     </div>
 
 
+    <dialog id="detailDrawer" class="detail-drawer" aria-label="칸 상세 보기">
+      <div class="detail-nav">
+        <button id="prevCell" class="dir-prev"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>이전</button>
+        <button id="closeCell" class="back-board" autofocus>목록으로</button>
+        <button id="nextCell">다음<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </dialog>
     <div class="landing" id="landing">
       <div class="tour">
       <a class="explore" href="#f-fix">사진관 이용 안내<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
       <button class="pause" id="motionBtn" type="button" aria-pressed="false" aria-label="화면 움직임 멈추기" title="움직임 멈추기"><svg class="i i-p" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i i-r" aria-hidden="true"><use href="#i-resume"/></svg></button>
       </div>
 
+      <nav class="guide-jumps" aria-label="이용 안내 바로가기">
+        <a href="#f-fix"><svg class="i" aria-hidden="true"><use href="#i-focus"/></svg>검사</a>
+        <a href="#f-sheet"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>분할</a>
+        <a href="#f-size"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>크기</a>
+        <a href="#f-theme"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>테마</a>
+        <a href="#f-local"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>보안</a>
+      </nav>
       <section class="band feat w" id="f-fix" aria-labelledby="f1-t">
         <div class="feat-in">
           <div class="feat-copy">
             <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-focus"/></svg></span>
-            <h2 id="f1-t">고칠 칸이<br>바로 보여요</h2>
-            <p>화면에 파일을 끌어다 놓으면 칸마다 규격에 맞는지 바로 표시해요. 크기⁠·⁠용량⁠·⁠투명 배경⁠·⁠움직이는 WebP 프레임까지 칸 아래에 이름이 붙어서, 어디를 고칠지 찾아다닐 필요가 없어요.</p>
+            <h2 id="f1-t">고칠 칸이 <br>바로 보여요</h2>
+            <p>파일을 올리면 칸마다 규격에 맞는지 바로 표시해요. 크기⁠·⁠용량⁠·⁠투명 배경⁠·⁠움직이는 WebP 프레임까지 칸 아래에 이름이 붙어서, 어디를 고칠지 찾아다닐 필요가 없어요.</p>
             <ul class="pts">
               <li><b>빨간 표시는 손볼 칸</b>크기⁠·⁠용량⁠·⁠형식⁠·⁠빈칸⁠·⁠투명 배경⁠·⁠프레임이 걸린 칸만 세요.</li>
               <li><b>하늘색 표시는 참고</b>다크모드⁠·⁠여백은 안내서의 규격이 아니라서 손볼 칸으로 세지 않아요.</li>
@@ -1055,7 +1208,7 @@ html:not(.jsio) .dm .cur{display:none}
         <div class="feat-in">
           <div class="feat-copy">
             <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>
-            <h2 id="f2-t">시트 한 장이<br>42칸 ZIP이 돼요</h2>
+            <h2 id="f2-t">시트 한 장이 <br>42칸 ZIP이 돼요</h2>
             <p>미니 시트(1080×1260px, 6열 7행)를 한 장 올리면 칸마다 검사해요. 검수한 칸은 순서대로 이름이 붙은 낱장 PNG로 묶어서 받을 수 있어요.</p>
             <ul class="pts">
               <li><b>01.png부터 42.png까지</b>순서대로 이름 붙인 낱장이 ZIP 파일 하나로 나와요.</li>
@@ -1085,7 +1238,7 @@ html:not(.jsio) .dm .cur{display:none}
         <div class="feat-in">
           <div class="feat-copy">
             <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-eye"/></svg></span>
-            <h2 id="f3-t">실제 채팅 크기로<br>확인해요</h2>
+            <h2 id="f3-t">실제 채팅 크기로 <br>확인해요</h2>
             <p>미니는 글자 사이에 들어가서 20~40px로 줄어들어요. 종류별 실제 크기로 대화창과 키보드 목록에서 어떻게 보이는지 한 번에 비교해요.</p>
             <ul class="pts">
               <li><b>20px⁠·⁠40px 한 줄 보기</b>멈춰있는⁠·⁠움직이는⁠·⁠큰 이모티콘은 채팅창⁠·⁠키보드 목록 크기로 보여요(약 값은 참고예요).</li>
@@ -1116,7 +1269,7 @@ html:not(.jsio) .dm .cur{display:none}
         <div class="feat-in">
           <div class="feat-copy">
             <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-moon"/></svg></span>
-            <h2 id="f4-t">다크모드에서도<br>잘 보이는지 봐요</h2>
+            <h2 id="f4-t">다크모드에서도 <br>잘 보이는지 봐요</h2>
             <p>어두운 대화방에서 묻히는 그림을 찾아 표시하고, 같은 대화를 테마 12종에 동시에 띄워서 비교해요. 내 대화방에는 직접 고른 배경 사진도 쓸 수 있어요.</p>
             <ul class="pts">
               <li><b>하늘색 「다크」 표시</b>어두운 배경에서 윤곽이 묻힐 수 있는 칸에 참고로 붙어요.</li>
@@ -1144,7 +1297,7 @@ html:not(.jsio) .dm .cur{display:none}
         <div class="feat-in">
           <div class="feat-copy">
             <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-lock"/></svg></span>
-            <h2 id="f5-t">파일은 기기 밖으로<br>나가지 않아요</h2>
+            <h2 id="f5-t">파일은 기기 밖으로 <br>나가지 않아요</h2>
             <p>검사⁠·⁠시트 분할⁠·⁠ZIP 만들기⁠·⁠배경 사진 미리보기는 모두 이 브라우저 안에서만 처리해요. 인터넷을 끊은 상태에서도 검사가 끝나요.</p>
             <ul class="pts">
               <li><b>한 번 열면 앱처럼 설치⁠·⁠오프라인 검사</b>설치해도 올린 파일은 저장되지 않아요. 움직이는⁠·⁠큰 이모티콘 예시는 처음 볼 때 인터넷이 필요해요.</li>
@@ -1274,6 +1427,12 @@ html:not(.jsio) .dm .cur{display:none}
       <div class="kinds" id="scenes" role="group" aria-label="대화 상황"></div>
     </div>
     <div id="skin2" class="skin-slot"></div>
+    <div class="gallery-nav">
+      <button id="prevRoom" class="dir-prev" aria-label="이전 테마"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <select id="gallerySelect" aria-label="미리 볼 테마"></select>
+      <output id="galleryCount" aria-live="off"></output>
+      <button id="nextRoom" aria-label="다음 테마"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
     <div class="phones" id="phones"></div>
   </section>
 </main>
@@ -1337,6 +1496,7 @@ let switchNote = '';
 let loading = false;
 let requestId = 0;
 function beginRequest() {
+  if (drawer.open) drawer.close();
   loading = false;
   refreshTab();
   return ++requestId;
@@ -2013,6 +2173,53 @@ function drawPrints(develop) {
   }).join('');
   syncFilterEmpty();
 }
+// 작은 화면에서는 같은 상세 보기를 대화상자로 옮겨 그리드 위치를 유지해요.
+const compactView = matchMedia('(max-width:760px)');
+const drawer = $('#detailDrawer');
+function moveDetail(direction) {
+  const cells = $('#prints').children;
+  for (let i = selected + direction; i >= 0 && i < cells.length; i += direction) {
+    if (!cells[i].classList.contains('fhide')) return i;
+  }
+  return -1;
+}
+function syncDrawer() {
+  $('#prevCell').disabled = moveDetail(-1) < 0;
+  $('#nextCell').disabled = moveDetail(1) < 0;
+  $('#inspector').scrollTop = 0;
+}
+function stepDetail(direction) {
+  const idx = moveDetail(direction);
+  if (idx < 0) return;
+  selectTile(idx);
+  syncDrawer();
+}
+function openDetail() {
+  drawer.prepend($('#inspector'));
+  syncDrawer();
+  drawer.showModal();
+}
+drawer.addEventListener('close', () => {
+  if (drawer.open) return;
+  $('#desk').append($('#inspector'));
+  if ($('#desk').hidden || !$('#v-check').classList.contains('on')) return;
+  const cell = $('#prints .print[aria-pressed=true]:not(.fhide)') || $('#onlyBad');
+  cell.focus({ preventScroll:true });
+  const rect = cell.getBoundingClientRect();
+  if (rect.top < $('.top').getBoundingClientRect().bottom || rect.bottom > innerHeight)
+    cell.scrollIntoView({ block:'center' });
+});
+$('#prevCell').onclick = () => stepDetail(-1);
+$('#nextCell').onclick = () => stepDetail(1);
+$('#closeCell').onclick = () => drawer.close();
+drawer.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); stepDetail(e.key === 'ArrowLeft' ? -1 : 1);
+});
+drawer.addEventListener('click', e => {
+  if (e.target === drawer && e.clientY < drawer.getBoundingClientRect().top) drawer.close();
+});
+compactView.addEventListener?.('change', () => { if (drawer.open) drawer.close(); });
 function selectTile(idx, focusTile = false, scrollInsp = false) {
   if (idx < 0 || idx >= items.length) return;
   const btns = $('#prints').children;
@@ -2029,7 +2236,8 @@ function selectTile(idx, focusTile = false, scrollInsp = false) {
   }
   drawInspector();
   if (focusTile && b && !b.classList.contains('fhide')) b.focus();
-  if (scrollInsp && matchMedia('(max-width:1180px)').matches) $('#inspector').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scrollInsp && compactView.matches && drawer.showModal) openDetail();
+  else if (scrollInsp && matchMedia('(max-width:1180px)').matches) $('#inspector').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 $('#prints').onclick = e => {
   const b = e.target.closest('.print'); if (!b) return;
@@ -2100,35 +2308,8 @@ function drawInspector() {
     <button class="back-board">↑ 칸 목록으로</button>`;
 }
 
-/* ===== 예시 캐릭터: 직접 그린 가상 햄스터 ===== */
+/* ===== 예시 캐릭터: 사진관 친구들 ===== */
 const FONT = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-const HC = { ol: '#6b4a3a', body: '#ffe0bd', shade: '#f2c8a4', belly: '#fff6ea', patch: '#f8c897', earIn: '#ffb7c5', pink: '#ffb3c1', hot: '#ff7f9c', sky: '#b9e2f7', gold: '#fff3a8', rose: '#ff8f8f' };
-// 끝이 살짝 가늘어지는 곡선: 2차 베지어를 따라 둥근 점을 이어 그려요
-function tq(x, p0, c, p1, w) {
-  x.save(); x.fillStyle = HC.ol;
-  for (let i = 0; i <= 28; i++) {
-    const t = i / 28, u = 1 - t, X = u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], Y = u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1];
-    x.beginPath(); x.arc(X, Y, w / 2 * (.5 + .5 * Math.sqrt(Math.sin(Math.PI * t))), 0, 7); x.fill();
-  }
-  x.restore();
-}
-function hHeart(x, X, Y, k, fill) {
-  x.beginPath(); x.moveTo(X, Y + 9 * k); x.bezierCurveTo(X - 17 * k, Y - 2 * k, X - 8 * k, Y - 14 * k, X, Y - 5 * k); x.bezierCurveTo(X + 8 * k, Y - 14 * k, X + 17 * k, Y - 2 * k, X, Y + 9 * k); x.closePath();
-  x.fillStyle = fill; x.fill(); x.lineWidth = 5; x.strokeStyle = HC.ol; x.stroke();
-}
-function hStar(x, X, Y, r, fill) {
-  x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * .34 : r; x.lineTo(X + Math.cos(a) * rr, Y + Math.sin(a) * rr); }
-  x.closePath(); x.fillStyle = fill; x.fill(); x.lineWidth = 4; x.strokeStyle = HC.ol; x.stroke();
-}
-function hDrop(x, X, Y, s, fill) {
-  x.beginPath(); x.moveTo(X, Y - s); x.bezierCurveTo(X + s * .9, Y - s * .1, X + s * .6, Y + s * .8, X, Y + s * .8); x.bezierCurveTo(X - s * .6, Y + s * .8, X - s * .9, Y - s * .1, X, Y - s); x.closePath();
-  x.fillStyle = fill; x.fill(); x.lineWidth = 4; x.strokeStyle = HC.ol; x.stroke();
-}
-function hTicks(x, X, Y, a0, n) {
-  x.save(); x.strokeStyle = HC.ol; x.lineWidth = 7;
-  for (let i = 0; i < n; i++) { const a = a0 + i * .5; x.beginPath(); x.moveTo(X + Math.cos(a) * 22, Y + Math.sin(a) * 22); x.lineTo(X + Math.cos(a) * 40, Y + Math.sin(a) * 40); x.stroke(); }
-  x.restore();
-}
 // 캔버스 글자 굵기. 웹폰트가 받아지면 800, 아니면 시스템 글꼴의 진짜 굵게(700)로 그려요(가짜 900은 획이 뭉개져요)
 let glyphWeight = 700;
 function hGlyph(x, ch, X, Y, size, col) {
@@ -2137,228 +2318,201 @@ function hGlyph(x, ch, X, Y, size, col) {
 }
 
 
-// 표정 스물한 가지. fx는 곁들이는 효과, fx2는 두 번째 변형에서 쓰는 효과예요
-const EXPR = {
-  joy:      { eyes: 'arc',   mouth: 'open',  fx: 'sparkle', fx2: 'ticks',   arms: 'up',     tilt: 4 },
-  laugh:    { eyes: 'arc',   mouth: 'big',   fx: 'ticks',   fx2: 'note',    arms: 'hug',    tilt: -5, tears: 'joy' },
-  surprise: { eyes: 'wide',  mouth: 'o',     fx: 'sweat',   fx2: 'bang',    arms: 'out',    tilt: -3, brow: 'up' },
-  angry:    { eyes: 'angry', mouth: 'frown', fx: 'anger',   fx2: 'ticks',   arms: 'hips',   tilt: 0,  brow: 'angry', puff: 1 },
-  love:     { eyes: 'heart', mouth: 'smile', fx: 'hearts',  fx2: 'sparkle', arms: 'heart',  tilt: 4 },
-  cry:      { eyes: 'down',  mouth: 'wavy',  fx: 'none',    fx2: 'sweat',   arms: 'out',    tilt: -3, tears: 'big' },
-  thumb:    { eyes: 'wink',  mouth: 'open',  fx: 'sparkle', fx2: 'stars',   arms: 'thumb',  tilt: 5 },
-  wink:     { eyes: 'wink',  mouth: 'tongue', fx: 'hearts', fx2: 'note',    arms: 'wave',   tilt: -4 },
-  sleepy:   { eyes: 'line',  mouth: 'o',     fx: 'zzz',     fx2: 'none',    arms: 'down',   tilt: 6 },
-  shy:      { eyes: 'dot',   mouth: 'smile', fx: 'ticks',   fx2: 'hearts',  arms: 'cheeks', tilt: -3, blush: 1.5 },
-  confused: { eyes: 'dot',   mouth: 'wavy',  fx: 'question', fx2: 'sweat',  arms: 'down',   tilt: 6 },
-  drool:    { eyes: 'star',  mouth: 'big',   fx: 'drool',   fx2: 'sparkle', arms: 'hug',    tilt: 0 },
-  proud:    { eyes: 'arc',   mouth: 'cat',   fx: 'stars',   fx2: 'flower',  arms: 'hips',   tilt: -12 },
-  awkward:  { eyes: 'dot',   mouth: 'wavy',  fx: 'sweat',   fx2: 'ticks',   arms: 'out',    tilt: 3, small: 1 },
-  sorry:    { eyes: 'dot',   mouth: 'frown', fx: 'sweat',   fx2: 'none',    arms: 'heart',  tilt: -4, brow: 'sad' },
-  sulk:     { eyes: 'dot',   mouth: 'flat',  fx: 'ticks',   fx2: 'anger',   arms: 'down',   tilt: -5, brow: 'angry', puff: 1 },
-  hello:    { eyes: 'arc',   mouth: 'smile', fx: 'note',    fx2: 'sparkle', arms: 'wave',   tilt: 4 },
-  dizzy:    { eyes: 'swirl', mouth: 'o',     fx: 'stars',   fx2: 'sweat',   arms: 'out',    tilt: 5 },
-  pray:     { eyes: 'arc',   mouth: 'smile', fx: 'flower',  fx2: 'hearts',  arms: 'heart',  tilt: 0 },
-  excited:  { eyes: 'star',  mouth: 'open',  fx: 'sparkle', fx2: 'stars',   arms: 'up',     tilt: -4 },
-  yum:      { eyes: 'arc',   mouth: 'tongue', fx: 'note',   fx2: 'drool',   arms: 'hug',    tilt: 4 },
+// 사진관 친구들. 표정, 포즈, 소품, 짧은 말의 조합을 한 줄에 하나씩 정의해요.
+const friends = {
+  bunny: '#fffefa', cat: '#ffac50', chick: '#ffdd54',
+  pup: '#fff1d7', frog: '#91df9b', mochi: '#ffaac6'
 };
-const EXPR_NAMES = Object.keys(EXPR);
-// 글자(두 글자 이하)는 표정과 어울리는 말로, 칸 아래에 크게 얹어요
-const EXPR_TEXT = { joy: '최고', laugh: 'ㅋㅋ', surprise: '헐', angry: '흥', love: '사랑', cry: 'ㅠㅠ', thumb: '굿', wink: '쏘리', sleepy: '쿨쿨', shy: '쑥', confused: '응?', drool: '냠', proud: '짱', awkward: '앗', sorry: '미안', sulk: '칫', hello: '안녕', dizzy: '어질', pray: '감사', excited: '좋아', yum: '냠냠' };
-// 예시 글자에 쓰는 글자만 웹폰트로 받아 둬요(나눠 받는 폰트라 캔버스만으로는 받지 않아요). 막혀도 2초 뒤엔 그대로 진행해요
+const reactions = [
+  ['bunny','happy','wave','안녕'], ['cat','wink','camera','찰칵'], ['chick','wow','shock','헉'],
+  ['pup','love','heart','사랑'], ['frog','happy','music','룰루'], ['mochi','laugh','cheer','신나'],
+  ['cat','cool','spark','굿'], ['chick','sleep','pillow','쿨쿨'], ['pup','cry','tears','흑흑'],
+  ['frog','blink','cup','휴'], ['mochi','wow','question','응?'], ['bunny','love','flower','감사'],
+  ['chick','wink','wave','여기'], ['pup','happy','cake','축하'], ['frog','mad','steam','흥'],
+  ['mochi','smile','mail','톡'], ['bunny','laugh','carrot','냠냠'], ['cat','sad','sweat','미안'],
+  ['pup','sleep','pillow','잘자'], ['frog','cool','headset','둠칫'], ['mochi','love','heart','쪽'],
+  ['bunny','wow','shock','헐'], ['cat','cry','tears','엉엉'], ['chick','happy','cheer','최고'],
+  ['frog','wink','flower','하이'], ['mochi','mad','steam','부글'], ['bunny','blink','cup','한숨'],
+  ['cat','laugh','music','야호'], ['chick','love','mail','고마워'], ['pup','wow','question','왜?'],
+  ['mochi','sleep','pillow','졸려'], ['bunny','cool','headset','집중'], ['cat','happy','cake','짠'],
+  ['chick','cry','tears','ㅠㅠ'], ['pup','wink','wave','바이'], ['frog','sad','sweat','앗'],
+  ['bunny','mad','steam','화남'], ['cat','smile','fish','맛나'], ['chick','blink','cup','후우'],
+  ['pup','laugh','cheer','ㅋㅋ'], ['frog','love','heart','좋아'], ['mochi','wink','camera','치즈']
+];
 const glyphFont = (async () => {
   try {
-    const chars = Object.values(EXPR_TEXT).join('') + '!?z';
-    const faces = await Promise.race([document.fonts.load('800 100px "Pretendard Variable"', chars), new Promise(ok => setTimeout(() => ok([]), 2000))]);
-    if (faces.length) { glyphWeight = 800; for (const k in demoCache) delete demoCache[k]; if (!$('#intake').hidden && $('#demo').hasChildNodes()) drawDemo(); }
+    const chars = reactions.map(r => r[3]).join('');
+    const fonts = await Promise.race([document.fonts.load('800 100px "Pretendard Variable"', chars), new Promise(ok => setTimeout(() => ok([]), 2000))]);
+    if (fonts.length) { glyphWeight = 800; for (const k in demoCache) delete demoCache[k]; if (!$('#intake').hidden && $('#demo').hasChildNodes()) drawDemo(); }
   } catch {}
 })();
-const POSE = {
-  down:   { L: [124, 306], R: [236, 306] },
-  up:     { L: [62, 214], R: [298, 214] },
-  out:    { L: [64, 254], R: [296, 254] },
-  hips:   { L: [112, 296], R: [248, 296] },
-  cheeks: { L: [100, 212], R: [260, 212], front: 2 },
-  heart:  { L: [166, 250], R: [194, 250], front: 2 },
-  hug:    { L: [158, 292], R: [202, 292], front: 2 },
-  thumb:  { L: [124, 306], R: [298, 208], front: 1, thumb: 1 },
-  wave:   { L: [124, 306], R: [296, 204], wave: 1 },
-};
-function hamFace(x, E, cx, cy, dx) {
-  const ol = HC.ol, EX = [cx - dx, cx + dx], my = cy + 24;
-  x.lineCap = x.lineJoin = 'round'; x.strokeStyle = ol; x.fillStyle = ol; x.lineWidth = 7;
-  const eye = (X, Y, rx, ry) => {
-    x.beginPath(); x.ellipse(X, Y, rx, ry, 0, 0, 7); x.fillStyle = ol; x.fill();
-    x.fillStyle = '#fff'; x.beginPath(); x.arc(X - rx * .3, Y - ry * .36, rx * .4, 0, 7); x.fill(); x.beginPath(); x.arc(X + rx * .38, Y + ry * .36, rx * .2, 0, 7); x.fill(); x.fillStyle = ol;
-  };
-  const cheek = k => {
-    for (const side of [-1, 1]) {
-      const X = cx + side * dx * 1.43, Y = cy + 24;
-      x.fillStyle = '#f3a39a'; x.beginPath();
-      x.ellipse(X, Y, 19 * k, 10 * k, side * -.12, 0, 7); x.fill();
-      x.strokeStyle = '#c7776f'; x.lineWidth = 2.5;
-      for (const offset of [-5, 5]) {
-        x.beginPath(); x.moveTo(X + offset + 2, Y - 3); x.lineTo(X + offset - 2, Y + 3); x.stroke();
-      }
-    }
-    x.fillStyle = x.strokeStyle = ol; x.lineWidth = 7;
-  };
-  cheek(E.puff ? 1.7 : E.blush || 1);
-  // 눈썹
-  if (E.brow === 'up') EX.forEach(X => tq(x, [X - 13, cy - 28], [X, cy - 38], [X + 13, cy - 28], 7));
-  if (E.brow === 'angry') { tq(x, [EX[0] - 16, cy - 22], [EX[0] - 3, cy - 19], [EX[0] + 10, cy - 13], 9); tq(x, [EX[1] + 16, cy - 22], [EX[1] + 3, cy - 19], [EX[1] - 10, cy - 13], 9); }
-  if (E.brow === 'sad') { tq(x, [EX[0] - 14, cy - 15], [EX[0], cy - 21], [EX[0] + 12, cy - 28], 7); tq(x, [EX[1] + 14, cy - 15], [EX[1], cy - 21], [EX[1] - 12, cy - 28], 7); }
-  // 눈
-  EX.forEach((X, i) => {
-    if (E.eyes === 'arc') tq(x, [X - 14, cy + 5], [X, cy - 17], [X + 14, cy + 5], 9);
-    else if (E.eyes === 'down') tq(x, [X - 14, cy - 3], [X, cy + 16], [X + 14, cy - 3], 9);
-    else if (E.eyes === 'line') tq(x, [X - 14, cy + 2], [X, cy + 9], [X + 14, cy + 2], 8);
-    else if (E.eyes === 'wide') eye(X, cy, 13, 17);
-    else if (E.eyes === 'angry') eye(X, cy + 4, 9, 11);
-    else if (E.eyes === 'heart') hHeart(x, X, cy + 1, 1.35, HC.hot);
-    else if (E.eyes === 'star') hStar(x, X, cy + 1, 17, HC.gold);
-    else if (E.eyes === 'swirl') { x.beginPath(); for (let a = 0; a < 12.5; a += .25) { const r = a * 1.2; x.lineTo(X + Math.cos(a) * r, cy + Math.sin(a) * r); } x.lineWidth = 4; x.stroke(); x.lineWidth = 7; }
-    else if (E.eyes === 'wink') { if (i === 0) eye(X, cy, 12, 16); else tq(x, [X - 10, cy - 9], [X + 4, cy], [X - 10, cy + 9], 8); }
-    else eye(X, cy + (E.small ? 3 : 0), E.small ? 9 : 12, E.small ? 12 : 16);
-  });
-  // 눈물
-  if (E.tears === 'big') EX.forEach((X, i) => hDrop(x, X + (i ? 6 : -6), cy + 34, 13, HC.sky));
-  if (E.tears === 'joy') EX.forEach((X, i) => hDrop(x, X + (i ? 30 : -30), cy + 2, 9, HC.sky));
-  // 입
-  const M = E.mouth;
-  if (M === 'smile') tq(x, [cx - 10, my - 2], [cx, my + 14], [cx + 10, my - 2], 7);
-  else if (M === 'open') { x.beginPath(); x.moveTo(cx - 10, my - 6); x.quadraticCurveTo(cx, my + 16, cx + 10, my - 6); x.closePath(); x.fillStyle = ol; x.fill(); x.fillStyle = HC.pink; x.beginPath(); x.ellipse(cx, my + 6, 5, 3.5, 0, 0, 7); x.fill(); }
-  else if (M === 'big') { x.beginPath(); x.moveTo(cx - 15, my - 6); x.quadraticCurveTo(cx, my + 28, cx + 15, my - 6); x.closePath(); x.fillStyle = ol; x.fill(); x.fillStyle = HC.pink; x.beginPath(); x.ellipse(cx, my + 11, 8, 5, 0, 0, 7); x.fill(); }
-  else if (M === 'o') { x.beginPath(); x.ellipse(cx, my + 4, 7, 9, 0, 0, 7); x.fillStyle = ol; x.fill(); }
-  else if (M === 'frown') tq(x, [cx - 10, my + 5], [cx, my - 8], [cx + 10, my + 5], 7);
-  else if (M === 'flat') tq(x, [cx - 9, my + 2], [cx, my + 3], [cx + 9, my + 2], 7);
-  else if (M === 'wavy') { x.beginPath(); x.moveTo(cx - 11, my + 6); x.quadraticCurveTo(cx - 5, my - 4, cx, my + 4); x.quadraticCurveTo(cx + 5, my - 4, cx + 11, my + 6); x.lineWidth = 6; x.stroke(); x.lineWidth = 7; }
-  else if (M === 'cat') { x.lineWidth = 6; [-6, 6].forEach(d => { x.beginPath(); x.arc(cx + d, my - 1, 6, .1, Math.PI - .1); x.stroke(); }); x.lineWidth = 7; }
-  else if (M === 'tongue') { x.fillStyle = HC.pink; x.beginPath(); x.ellipse(cx + 3, my + 9, 6, 8, 0, 0, 7); x.fill(); x.lineWidth = 4; x.stroke(); x.lineWidth = 7; tq(x, [cx - 10, my - 2], [cx, my + 14], [cx + 10, my - 2], 7); }
-}
-function hamFx(x, name, o) {
-  const t = o.t == null ? .5 : o.t, L = 64, R = 304;
-  if (name === 'sparkle') { hStar(x, R, 66, 17, HC.gold); hStar(x, L, 104, 11, HC.gold); }
-  else if (name === 'stars') { hStar(x, R + 2, 84, 14, HC.gold); hStar(x, L, 70, 17, HC.gold); hStar(x, L + 6, 132, 10, HC.gold); }
-  else if (name === 'ticks') { hTicks(x, L + 6, 84, -2.6, 3); hTicks(x, R - 6, 84, -.55, 3); }
-  else if (name === 'sweat') hDrop(x, R - 2, 98 + (o.m === 'drop' ? 70 * t : 0), 14, HC.sky);
-  else if (name === 'bang') hGlyph(x, '!', R, 74, 64, HC.rose);
-  else if (name === 'question') hGlyph(x, '?', R, 74, 64, '#9ac7ee');
-  else if (name === 'anger') { x.save(); x.strokeStyle = HC.rose; x.lineWidth = 7; [[-1, -1, 0, 1.57], [1, -1, 1.57, 3.14], [1, 1, 3.14, 4.71], [-1, 1, 4.71, 6.28]].forEach(([a, b, s0, s1]) => { x.beginPath(); x.arc(R + 2 + a * 10, 64 + b * 10, 10, s0, s1); x.stroke(); }); x.restore(); }
-  else if (name === 'hearts') { const up = o.m === 'heart' ? -22 * t : 0; hHeart(x, R - 2, 70 + up, 1, HC.pink); hHeart(x, L + 4, 88 + up * .7, .8, HC.pink); }
-  else if (name === 'zzz') { hGlyph(x, 'z', R - 14, 108, 40, '#9ad0f5'); hGlyph(x, 'z', R + 6, 76, 32, '#9ad0f5'); hGlyph(x, 'z', R + 20, 50, 24, '#9ad0f5'); }
-  else if (name === 'note') { x.save(); x.fillStyle = HC.ol; x.beginPath(); x.ellipse(R - 6, 90, 10, 7, -.4, 0, 7); x.fill(); x.strokeStyle = HC.ol; x.lineWidth = 6; x.beginPath(); x.moveTo(R + 3, 86); x.lineTo(R + 3, 50); x.quadraticCurveTo(R + 20, 54, R + 14, 70); x.stroke(); x.restore(); }
-  else if (name === 'flower') { for (let i = 0; i < 5; i++) { const a = i * 1.2566; x.beginPath(); x.arc(R + Math.cos(a) * 11, 70 + Math.sin(a) * 11, 9, 0, 7); x.fillStyle = HC.pink; x.fill(); x.lineWidth = 4; x.strokeStyle = HC.ol; x.stroke(); } x.beginPath(); x.arc(R, 70, 8, 0, 7); x.fillStyle = HC.gold; x.fill(); x.stroke(); }
-  else if (name === 'drool') hDrop(x, 204, 222, 10, HC.sky);
-}
-// 햄스터 한 마리를 360×360 기준 좌표에 그려요. 움직임은 o.m(wave·nod·shake·jump·heart·drop)과 o.t(0~1)로 정해요
-function hamster(x, o) {
-  const E = EXPR[o.e], t = o.t == null ? .5 : o.t, m = o.m, ol = HC.ol, TAU = Math.PI * 2;
-  let dy = 0, hdy = 0, hrot = 0;
-  if (m === 'jump') dy = -30 * 4 * t * (1 - t);
-  if (m === 'nod') hdy = 9 * Math.sin(t * TAU);
-  if (m === 'shake') hrot = 6 * Math.sin(t * 3 * TAU) * Math.PI / 180;
-  x.save(); x.lineCap = x.lineJoin = 'round';
-  if (o.mirror) { x.translate(360, 0); x.scale(-1, 1); }
-  x.translate(0, dy); x.translate(180, 330); x.rotate((o.tilt != null ? o.tilt : E.tilt || 0) * Math.PI / 180); x.translate(-180, -330);
-  x.lineWidth = 7; x.strokeStyle = ol;
-  const oval = (cx, cy, rx, ry, color, angle = 0, outline = false) => {
-    x.beginPath(); x.ellipse(cx, cy, rx, ry, angle, 0, TAU);
-    x.fillStyle = color; x.fill();
-    if (outline) { x.lineWidth = 6; x.strokeStyle = ol; x.stroke(); }
-  };
-  const path = (d, color, outline = true) => {
-    const shape = new Path2D(d);
-    x.fillStyle = color; x.fill(shape);
-    if (outline) { x.strokeStyle = ol; x.lineWidth = 6; x.stroke(shape); }
-    return shape;
-  };
-  const gradient = (top, bottom, light, dark) => {
-    const fill = x.createLinearGradient(0, top, 0, bottom);
-    fill.addColorStop(0, light); fill.addColorStop(1, dark);
-    return fill;
-  };
-  const cream = '#fff1dc', honey = '#eab178', coral = '#f48c88', leaf = '#82ac82';
-  const resting = o.e === 'sleepy' || o.e === 'sulk';
-  const pose = POSE[m === 'wave' ? 'wave' : E.arms];
-  const prop = o.prop || (['yum','drool','excited'].includes(o.e) ? 'berry' : ['love','shy','pray'].includes(o.e) ? 'heart'
-    : resting || o.e === 'cry' ? 'pillow' : ['proud','sorry','awkward'].includes(o.e) ? 'seed' : 'arms');
-  let paws = prop === 'arms'
-    ? [pose.L, pose.R].map(([px, py]) => [180 + (px - 180) * .88, py - 22])
-    : [[143, 261], [215, 262]];
-  if (m === 'wave') paws[1][1] += 22 * Math.sin(t * TAU);
-  if (resting) { x.translate(0, 75); x.scale(1, .75); }
-  if (o.miniPose === 'cheer') {
-    path('M110 232 Q72 216 58 174 Q50 152 65 145 Q79 139 89 163 L123 207Z', honey);
-    path('M250 232 Q288 216 302 174 Q310 152 295 145 Q281 139 271 163 L237 207Z', honey);
-  } else if (o.miniPose === 'greet') {
-    path('M240 244 Q285 226 306 177 Q313 157 326 164 Q343 173 332 196 Q312 253 256 267Z', honey);
-  } else if (!o.miniPose && prop === 'arms') {
-    paws.forEach(([px, py], i) => {
-      const side = i ? 1 : -1;
-      if ((i ? pose.R : pose.L)[1] > 262) return;
-      const shoulder = 180 + side * 76;
-      path(`M${shoulder} 252 Q${shoulder + side * 20} 221 ${px - side * 8} ${py - 8}
-        L${px + side * 12} ${py + 5} Q${shoulder + side * 29} 260 ${shoulder} 275Z`, honey);
+
+function drawFriend(c, { id, t = 0, motion }) {
+  const [friend, mood, pose] = reactions[id];
+  const fur = friends[friend], ink = '#372d32', rose = '#ff6182', gold = '#ffcf45', mint = '#54c8aa';
+  const phase = t * 2 * Math.PI, swing = Math.sin(phase), lift = (1 - Math.cos(phase)) / 2;
+  const jump = motion === 'jump' ? lift : 0, nod = motion === 'nod' ? lift : 0;
+  const wave = motion === 'wave' ? swing : 0, pulse = motion === 'heart' ? lift : 0;
+  c.lineJoin = c.lineCap = 'round';
+  function paint(shape, fill, width, stroke) {
+    if (fill) { c.fillStyle = fill; c.fill(shape); }
+    if (width) { c.lineWidth = width; c.strokeStyle = stroke; c.stroke(shape); }
+  }
+  const path = (d, fill, w = 9, col = ink) => paint(new Path2D(d), fill, w, col);
+  const line = (d, w = 9, col = ink) => path(d, null, w, col);
+  function oval(x,y,rx,ry,color,w=0,a=0) {
+    const p = new Path2D(); p.ellipse(x,y,rx,ry,a,0,Math.PI*2); paint(p,color,w,ink);
+  }
+  function rect(x,y,w,h,r,color,stroke=8) {
+    const p = new Path2D(); p.roundRect(x,y,w,h,r); paint(p,color,stroke,ink);
+  }
+  function at(x,y,angle,fn) { c.save(); c.translate(x,y); c.rotate(angle); fn(); c.restore(); }
+  function heart(x,y,size) {
+    at(x,y,0,() => {
+      c.scale(size/100,size/100);
+      path('M0 46C-106-13-30-75 0-32C30-75 106-13 0 46Z',rose,8);
+      line('M-32-17Q-31-25-24-25',7,'white');
     });
   }
-  for (const side of [-1, 1]) {
-    const foot = 180 + side * 58;
-    oval(foot, 303, 25, 15, gradient(291, 319, cream, honey), side * .18, true);
-    tq(x, [foot + side * 9, 302], [foot + side * 13, 303], [foot + side * 14, 308], 3);
-  }
-  x.save(); x.translate(0, hdy); x.translate(180, 240); x.rotate(hrot); x.translate(-180, -240);
-  for (const side of [-1, 1]) {
-    oval(180 + side * 81, 104, 28, 32, gradient(73, 131, '#ffdbab', honey), side * .55, true);
-    oval(180 + side * 84, 103, 17, 20, gradient(84, 120, '#db8b7e', '#ffc7b3'), side * .55);
-    oval(180 + side * 88, 96, 5, 8, '#ffd4bc', side * .55);
-  }
-  const coat = path('M78 171 Q78 113 123 96 Q144 88 161 90 Q151 78 158 77 Q173 76 184 87 Q184 71 193 76 Q202 80 207 91 Q275 98 283 163 C287 181 313 197 308 225 Q305 250 273 259 C274 290 244 306 181 307 Q91 309 85 262 Q52 256 52 227 C51 205 73 189 78 171Z', gradient(78, 268, '#ffd6a1', '#dc9860'));
-  x.save(); x.clip(coat);
-  path('M33 197 Q65 169 103 177 C137 181 145 196 157 192 Q180 167 203 192 C224 200 240 164 283 177 Q315 180 336 212 L327 334 L28 330Z', gradient(175, 308, '#fff8ec', '#f5d5b7'), false);
-  path('M61 219 Q84 255 129 255 C153 256 157 244 180 244 C203 244 211 256 232 254 Q281 250 300 218 Q296 251 275 263 Q257 300 179 302 Q101 303 86 266 Q63 253 61 219Z', '#e9b89055', false);
-  path('M98 141 Q116 106 153 105 Q131 112 116 133 Q104 147 98 141Z', '#ffe7bc', false);
-  path('M151 95 Q167 91 177 118 Q170 117 165 109 Q158 101 151 95Z', '#c98758', false);
-  path('M181 92 Q193 94 196 111 Q190 110 181 92Z', '#c98758', false);
-  x.restore(); x.strokeStyle = ol; x.lineWidth = 6; x.stroke(coat);
-  hamFace(x, E, 180, 173, 53);
-  path('M171 183 Q180 178 189 183 Q190 187 182 192 Q180 194 178 192 Q170 187 171 183Z', '#92594f', false);
-  oval(178, 183.5, 3.5, 1.3, '#eeb9a4');
-  for (const side of [-1, 1]) {
-    for (const offset of [0, 9]) oval(180 + side * (77 + offset), 204 - offset / 4, 2.4, 2.4, '#ba796a');
-  }
-  x.restore();
-  if (prop === 'berry') {
-    path('M142 249 C144 231 165 229 178 236 C200 220 222 230 221 247 C220 270 192 294 181 295 Q151 284 142 249Z',coral);
-    path('M176 237 Q160 237 156 224 Q171 222 179 231 Q177 213 190 211 Q196 226 187 232 Q202 224 211 231 Q202 244 184 240Z',leaf);
-    for (const [px, py] of [[160,249],[180,255],[201,246],[171,268],[193,267],[182,282]]) oval(px,py,2.4,4,cream,.3);
-  } else if (prop === 'heart') {
-    hHeart(x,180,257,3.8,coral);
-    oval(164,240,7,4,'#ffd7c8',-.55);
-  } else if (prop === 'pillow') {
-    path('M82 237 Q129 250 166 237 Q215 216 278 241 L274 263 Q265 307 179 309 Q92 309 82 265Z','#9fcac4');
-    for (const [px,py] of [[134,267],[178,286],[222,255],[241,277]]) hStar(x,px,py,7,cream);
-    paws = [[117,241],[236,237]];
-  } else if (prop === 'seed') {
-    path('M180 219 C217 244 211 277 183 292 C157 285 142 257 180 219Z','#bd936e');
-    tq(x,[180,230],[167,261],[181,285],4);
-  }
-  if (o.miniPose === 'cheer') {
-    paws = [[67, 151], [293, 151]];
-    hStar(x, 180, 45, 31, HC.gold);
-  } else if (o.miniPose === 'greet') {
-    paws = [[134, 275], [325, 172]];
-    hTicks(x, 324, 116, -.3, 3);
-  } else if (o.miniPose === 'approve') {
-    path('M248 219 Q266 210 284 214 L291 184 Q295 170 306 175 Q315 179 312 193 L309 212 L330 212 Q345 214 343 230 L338 255 Q336 270 320 270 L280 267 Q263 264 251 254Z', '#9fcac4');
-    paws = [[134, 277], [261, 245]];
-  }
-  paws.forEach(([px,py],i) => {
-    const side = i ? 1 : -1;
-    oval(px, py, 19, 14, gradient(py - 13, py + 15, cream, '#ebbc95'), -side * .48, true);
-    tq(x, [px + side * 3, py - 6], [px + side * 6, py - 4], [px + side * 7, py], 3);
+  const shine = (x,y,r) => at(x,y,0,() => {
+    c.scale(r/30,r/30); path('M0-32Q5-4 27 0Q4 4 0 32Q-4 4-27 0Q-4-4 0-32Z',gold,6);
   });
-  if (!o.miniPose) hamFx(x, m === 'heart' ? 'hearts' : m === 'drop' ? 'sweat' : (o.alt ? E.fx2 : E.fx), o);
-  x.restore();
+  const paw = (x,y,a=0) => oval(x,y,24,20,fur,8,a);
+  const both = fn => { for (const side of [-1,1]) { c.save(); c.scale(side,1); fn(side); c.restore(); } };
+  c.save();
+  c.translate(180,190 - jump*48);
+  c.rotate((motion === 'shake' ? .17*Math.sin(phase*2) : 0) + (pose==='wave' ? -.11+wave*.05 : pose==='question' ? .18 : pose==='music' ? -.13 : 0));
+  // 몸와 두 발
+  if (jump || pose==='cheer') {
+    both(() => oval(52,121,22,28,fur,9,-.5));
+  }
+  path('M-80 101Q-80 5 0 5Q80 5 80 101Q72 131 0 131Q-72 131-80 101Z',fur);
+  oval(0,96,45,29,'#fffcf1');
+  c.save();
+  c.translate(0,nod*19);
+  c.rotate(nod*.11);
+  // 귀와 머리를 같은 윤곽으로 그려 작게 줄여도 이음매가 없어요.
+  if (friend==='bunny') {
+    path('M-84-56C-150-166-62-204-28-80Q0-85 27-80C50-209 148-178 84-56C159 32 92 79 0 79C-90 79-159 32-84-56Z',fur);
+    both(()=>line('M74-133Q69-116 60-91',18,'#ffabc1'));
+  } else if (friend==='cat') {
+    path('M-105-26Q-125-155-89-124L-36-85Q0-96 36-85L89-124Q125-155 105-26C160 109-160 109-105-26Z',fur);
+    both(()=>path('M70-76L94-99L95-57Z','#ff806a',0));
+    line('M0-79v24M-29-75l4 16M29-75l-4 16',12,'#d16b38');
+    path('M-78 55Q-70 32-34 31Q0 1 34 31Q70 32 78 55Q0 93-78 55Z','#fff4dc',0);
+    both(()=>line('M94 14l36-8M95 30l32 9',7));
+  } else if (friend==='chick') {
+    path('M-25-97C-79-129-20-156-4-119C-3-163 63-144 26-98C132-79 162 80 0 80C-164 80-138-79-25-97Z',fur);
+  } else if (friend==='pup') {
+    path('M-101-9C-111-131 111-131 101-9C143 99-143 99-101-9Z',fur);
+    both(()=>path('M59-75C96-119 143-44 129 0Q118 29 89 5Q75-6 59-75Z','#b8774f'));
+    oval(0,33,39,28,'#fffefa');
+    oval(0,15,12,8,ink);
+  } else if (friend==='frog') {
+    path('M-111-22C-140-98-59-143-26-83Q0-90 26-83C59-143 140-98 111-22C171 112-171 112-111-22Z',fur);
+    both(()=>oval(66,-69,24,22,'#d8ffc3'));
+    oval(0,48,60,21,'#d8ffc3');
+  } else {
+    path('M-118 8Q-97-83-28-91Q0-111 28-91Q109-86 123 10C151 97-145 97-118 8Z',fur);
+    path('M64-144L78-117L109-114L87-92L92-62L64-77L37-62L42-92L20-114L51-117Z',gold,7);
+  }
+  const eyeY = friend==='frog' ? -64 : -13, eyeX = friend==='frog' ? 66 : 48;
+  both(side=>{
+    oval(friend==='frog'?89:76,friend==='frog'?-16:15,19,10,friend==='mochi'?'#f5658b':'#ff9587');
+    at(eyeX,eyeY,0,()=>{
+      if (mood==='love') heart(0,0,41);
+      else if (mood==='laugh') line('M15-15L-10 0L15 15',10);
+      else if (mood==='happy'||(mood==='wink'&&side<0)) line('M-15 2Q0-26 15 2',10);
+      else if (mood==='sleep'||mood==='blink') line('M-17 0Q0 13 17 0',9);
+      else if (mood==='cry') {
+        path('M-13 0Q0 6 13 0L18 68Q18 84 0 83Q-18 84-18 68Z','#66c8ff',6);
+        line('M-21-6L20 2',11);
+        line('M-5 18v29',5,'white');
+      } else if (mood==='cool') {
+        path('M-43-17H40Q39 29 0 29Q-39 29-43-17Z','#28343b',8);
+        line('M5-7L-8 8',7,'#a7d6dd');
+        line('M-44-12H-67',8);
+      } else {
+        if (mood==='mad') line('M-17-1L22-21',10);
+        if (mood==='sad') line('M-15-23L14-13',8);
+        oval(0,3,mood==='wow'?16:10,mood==='wow'?21:14,ink);
+        if(mood==='wow') oval(-4,-5,5,6,'white');
+      }
+    });
+  });
+  at(0,friend==='pup'?38:friend==='frog'?-9:16,0,()=>{
+    if (friend==='chick') path('M-25 0Q0-26 25 0Q0 30-25 0Z','#ff943a',7);
+    else if (mood==='wow'||mood==='sleep') oval(0,4,12,15,'#ff9191',8);
+    else if (mood==='mad'||mood==='sad'||mood==='cry') line('M-19 7Q0-13 19 7',8);
+    else if (mood==='laugh'||mood==='wink'||mood==='happy') path('M-23-6Q0 0 23-6C19 33-19 33-23-6Z','#ff828e',8);
+    else line(friend==='cat'?'M-23 0Q-11 17 0 0Q11 17 23 0':'M-18 0Q0 20 18 0',8);
+  });
+  c.restore();
+  // 손과 소품
+  switch (pose) {
+    case 'wave':
+      paw(-67,95,.5);
+      at(93,75+wave*11,.38+wave*.6,()=>{
+        rect(-23,-44,46,84,23,fur);
+        oval(0,-16,11,11,'#ff978c');
+      });
+      line('M138 36l14-15M145 57l20-3',8);
+      break;
+    case 'cheer': case 'music':
+      both(()=>oval(100,67,22,40,fur,9,.96));
+      if(pose==='cheer'){shine(-125,-86,28);shine(124,-108,36);}
+      else {line('M126-109v-56l39-10v48',10);oval(112,-108,20,14,ink);oval(152,-126,19,14,ink);}
+      break;
+    case 'shock': case 'question':
+      both(()=>paw(76,54,-.52));
+      if (pose==='shock') {line('M120-151l4 39M145-145l-2 37',14);oval(125,-90,7,7,ink);oval(141,-87,7,7,ink);}
+      else {line('M-152-130C-154-176-78-169-105-132Q-123-122-123-109',15);oval(-123,-87,8,8,ink);}
+      break;
+    case 'steam':
+      both(()=>paw(74,92,.2));
+      line('M111-140q4 21-15 20m36-18q-5 20 13 20m-49 19q20-4 17 17m30-17q-17-1-14 17',10,'#ef4541');
+      break;
+    case 'tears':
+      both(()=>paw(91,60,-.5));
+      oval(0,125,120,17,'#7ad6ff',6); break;
+    case 'sweat':
+      both(()=>paw(23,98,.3));
+      at(109,-85+(motion==='drop'?lift*45:0),0,()=>path('M0-45C-13-27-45 19 0 23C43 23 16-25 0-45Z','#75ccff',7)); break;
+    case 'spark': both(()=>paw(62,91,.5)); shine(121,-99,33);shine(-132,61,23);break;
+    case 'headset':
+      line('M-121-2C-122-186 123-182 121 0',17);
+      both(()=>{rect(98,-39,45,81,19,mint);paw(66,91,.4);});break;
+    default:
+      at(0,92,pose==='pillow'?-.12:0,()=>{
+        switch(pose){
+          case 'heart':heart(0,-8,121+pulse*36);heart(-130,-204,50+pulse*15);break;
+          case 'camera':
+            rect(-39,-57,78,26,8,mint);rect(-76,-42,152,91,16,mint);
+            oval(0,4,35,35,'white',8);oval(0,4,21,21,ink);oval(-6,-4,7,7,'white');oval(52,-19,8,8,gold);shine(119,-153,32);break;
+          case 'pillow':
+            rect(-108,-41,216,96,38,'#a9bbff');shine(18,6,27);at(friend==='mochi'?-210:0,-27,0,()=>line('M87-206h38l-38 39h38M132-241h24l-24 24h24',9));break;
+          case 'cup':
+            oval(48,0,28,23,'#fffbdf',8);path('M-53-34H44V15Q43 47-6 47Q-53 47-53 15Z',mint);heart(-3,4,39);line('M-126-132q-33-21-4-45t-4-41',9,'#747588');break;
+          case 'mail':
+            rect(-76,-43,152,94,10,'#fff8dc');line('M-70-34L0 13L70-34',7);heart(0,4,55);break;
+          case 'cake':
+            rect(-72,-28,144,78,12,'#ffb993');line('M-66 18H66',12,'#fff5d7');rect(-74,-38,148,33,15,'white',7);
+            oval(0,-45,21,20,rose,6);line('M-5-62l7-11 13 4',8,'#389766');shine(124,-169,27);break;
+          case 'flower':
+            line('M0 0V49',12,'#278e65');
+            for(let n=0;n<6;n++)at(0,-27,n*Math.PI/3,()=>oval(0,-34,24,25,'#ff91aa',6));
+            oval(0,-27,23,23,gold,6);break;
+          case 'fish':
+            path('M-50 0L-90-38V38Z','#76c4ec',7);oval(9,0,73,42,'#78cff2',8);
+            oval(46,-6,7,7,ink);line('M8-30q-14 27 0 60',6);break;
+          case 'carrot':
+            path('M-83-12Q61-74 60-11Q59 65-83-12Z','#ff903d');
+            path('M53-19Q51-69 74-36Q112-36 63 1Z','#72d480',7);line('M-19-23l-3 17M12-30L9-10',6);break;
+        }
+        both(()=>paw(pose==='pillow'?91:64,8,-.44));
+      });
+  }
+  c.restore();
 }
 // 얇은 흰 테두리를 둘러요. 안내서는 글자에만 흰 테두리를 권해서, 일부 칸(sp.bare)은 그림에는 테두리를 두지 않고 글자에만 둬요
 function stickerOut(cv, src, r) {
@@ -2369,21 +2523,21 @@ function stickerOut(cv, src, r) {
   x.drawImage(src, 0, 0);
 }
 // 그림이 실제로 차지하는 범위를 작게 그려서 재 둬요 (기울기·효과 때문에 한쪽으로 쏠리지 않게 칸 안에 맞추려고요)
-const hamBoxCache = new Map();
-function hamBox(sp) {
-  const key = [sp.e, sp.alt ? 1 : 0, sp.mirror ? 1 : 0, sp.tilt, sp.motion, sp.miniPose, sp.prop].join();
-  if (hamBoxCache.has(key)) return hamBoxCache.get(key);
+const friendBoundsCache = new Map();
+function friendBounds(sp) {
+  const key = sp.id + ":" + (sp.motion || "");
+  if (friendBoundsCache.has(key)) return friendBoundsCache.get(key);
   // 회전한 손과 효과도 경계 측정에 포함되도록 그림 둘레를 넉넉히 비워요.
   const pad = 96, k = .5, R = (360 + pad * 2) * k;
   const c = Object.assign(document.createElement('canvas'), { width: R, height: R }), x = c.getContext('2d', { willReadFrequently: true });
   const b = [1e9, 1e9, -1e9, -1e9];
   for (const t of sp.motion ? [0, .125, .25, .375, .5, .625, .75, .875, 1] : [.5]) {
-    x.clearRect(0, 0, R, R); x.save(); x.scale(k, k); x.translate(pad, pad); hamster(x, { ...sp, t, m: sp.motion }); x.restore();
+    x.clearRect(0, 0, R, R); x.save(); x.scale(k, k); x.translate(pad, pad); drawFriend(x, { ...sp, t }); x.restore();
     const d = x.getImageData(0, 0, R, R).data;
     for (let y = 0; y < R; y++) for (let X = 0; X < R; X++) if (d[(y * R + X) * 4 + 3] > 8) { if (X < b[0]) b[0] = X; if (y < b[1]) b[1] = y; if (X > b[2]) b[2] = X; if (y > b[3]) b[3] = y; }
   }
   const box = [b[0] / k - pad, b[1] / k - pad, (b[2] + 1) / k - pad, (b[3] + 1) / k - pad];
-  hamBoxCache.set(key, box); return box;
+  friendBoundsCache.set(key, box); return box;
 }
 function renderSample(cv, sp, t) {
   const W = sp.w, H = sp.h, u = Math.min(W, H) / 360, text = sp.text, x0 = cv.getContext("2d"), m = 24 * u;
@@ -2394,78 +2548,58 @@ function renderSample(cv, sp, t) {
   else if (text && H > W) { area = [m, m, W - m, H * .64]; tx = W / 2; ty = H * .83; ts = 110 * u; }
   else if (text && sp.textAt === 'top') { area = [m, 122 * u, W - m, H - m]; tx = W / 2; ty = 74 * u; ts = 78 * u; } // 글자를 위에 얹는 칸
   else if (text) { area = [m, m, W - m, 246 * u]; tx = W / 2; ty = 294 * u; ts = 78 * u; }
-  const b = hamBox(sp), bw = b[2] - b[0], bh = b[3] - b[1], aw = area[2] - area[0], ah = area[3] - area[1];
-  const S = Math.min(aw / bw, ah / bh);
+  if (text?.length > 2) ts *= .76;
+  const b = friendBounds(sp), bw = b[2] - b[0], bh = b[3] - b[1], aw = area[2] - area[0], ah = area[3] - area[1];
+  // 가로형의 짧은 변에는 흰 외곽선과 글자 주변에 여유를 둬요.
+  const S = Math.min(aw / bw, ah / bh) * (W > H && !sp.motion ? .91 : 1);
   x.save(); x.translate((area[0] + area[2]) / 2, (area[1] + area[3]) / 2); x.scale(S, S); x.translate(-(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2);
-  hamster(x, { ...sp, t, m: sp.motion });
+  drawFriend(x, { ...sp, t });
   x.restore();
   const r = 5 * u; // 180px 칸 2.5px, 360px 칸 5px (칸 크기에 비례)
   if (sp.bare) {
     x0.drawImage(tmp, 0, 0);
     if (text) {
       const tt = Object.assign(document.createElement('canvas'), { width: W, height: H }), tx2 = tt.getContext('2d');
-      tx2.translate(tx, ty); tx2.rotate(-.07); tx2.translate(-tx, -ty); hGlyph(tx2, text, tx, ty, ts, '#6b4a3a');
+      tx2.translate(tx, ty); tx2.rotate(-.07); tx2.translate(-tx, -ty); hGlyph(tx2, text, tx, ty, ts, '#372d32');
       stickerOut(cv, tt, r);
     }
     return;
   }
-  if (text) { x.save(); x.translate(tx, ty); x.rotate(-.07); x.translate(-tx, -ty); hGlyph(x, text, tx, ty, ts, '#6b4a3a'); x.restore(); }
+  if (text) { x.save(); x.translate(tx, ty); x.rotate(-.07); x.translate(-tx, -ty); hGlyph(x, text, tx, ty, ts, '#372d32'); x.restore(); }
   stickerOut(cv, tmp, r);
 }
-// 그림에는 테두리를 두지 않는 칸(글자가 있으면 글자에만 흰 테두리). 실제 작업물처럼 흩어서 일부만 둬요
-const markBare = (specs, idx) => { idx.forEach(i => { specs[i].bare = true; }); return specs; };
-const faceCanvas = n => { const c = Object.assign(document.createElement('canvas'), { width: 180, height: 180 }); renderSample(c, miniSpecs()[n % 42]); return c; };
-// 종류별 예시 칸 목록. 모든 칸이 규격에 맞는 예시예요
+const faceCanvas = n => {
+  const c = Object.assign(document.createElement('canvas'), { width: 180, height: 180 });
+  renderSample(c, miniSpecs()[n % reactions.length]); return c;
+};
+// 각 세트는 같은 친구들의 다른 순간을 담아요. 움직임이 있는 번호는 공개 WebP와 일치해요.
+const sampleOrder = {
+  still: [5,0,1,3,6,8,12,11,32,17,13,7,9,15,4,24,2,36,34,20,19,16,25,31,38,26,40,39,37,28,27,33],
+  anim: [0,1,9,18,7,3,27,24,5,11,6,14,15,21,17,2,19,12,33,38,40,32,39,4],
+  large: [34,26,23,20,1,8,2,4,13,16,10,36,19,11,6,5]
+};
+const sampleMotion = {
+  anim: { 0:'wave', 2:'nod', 5:'heart', 8:'jump', 11:'shake', 14:'drop', 17:'wave', 20:'heart', 22:'jump' },
+  large: { 0:'wave', 1:'nod', 2:'jump', 3:'heart', 15:'jump' }
+};
 function miniSpecs() {
-  const miniPoses = { joy: 'cheer', hello: 'greet', thumb: 'approve' };
-  // 24px에서도 구분할 수 있게 손에 든 것과 글자로 칸마다 실루엣을 달리해요.
-  const firstProps = { 1: 'seed', 9: 'arms', 10: 'berry', 13: 'arms' }, altProps = ['seed', 'heart', 'arms', 'berry', 'pillow', 'arms'];
-  const specs = Array.from({ length: 42 }, (_, i) => {
-    const e = EXPR_NAMES[i % 21], sp = { w: 180, h: 180, e, alt: i >= 21, mirror: i >= 21, miniPose: miniPoses[e] };
-    if (i < 21) { if (firstProps[i]) sp.prop = firstProps[i]; }
-    else { if (!sp.miniPose) sp.prop = i === 26 ? 'seed' : altProps[i % 6]; if (i % 2) { sp.text = EXPR_TEXT[e]; if (i % 4 === 3) sp.textAt = 'top'; } }
-    return sp;
-  });
-  specs[27].tilt = -22;
-  specs[28].tilt = 22;
-  return markBare(specs, [2, 6, 11, 15, 19, 23, 29, 33, 38, 41]);
+  return reactions.map(([, , , word], id) => ({
+    w:180, h:180, id,
+    text: [6,13,17,21,25,29,32,35,39].includes(id) ? word : '',
+    textAt: id % 2 ? 'top' : 'bottom',
+    bare: [2,6,11,15,19,23,29,33,38,41].includes(id)
+  }));
 }
 function sampleSpecs(key) {
-  const out = [], N = EXPR_NAMES;
   if (key === 'mini') return miniSpecs();
-  if (key === 'still') {
-    const ord = [0, 2, 4, 6, 1, 3, 5, 7, 8, 10, 12, 14, 9, 11, 13, 15, 16, 18, 20, 17, 19];
-    for (let i = 0; i < 32; i++) {
-      const e = N[ord[i % 21]], sp = { w: 360, h: 360, e, alt: i >= 21, mirror: i >= 21 };
-      if (i % 3 === 1) sp.text = EXPR_TEXT[e];
-      out.push(sp);
-    }
-    markBare(out, [1, 5, 9, 14, 18, 22, 27, 30]);
-  } else if (key === 'anim') {
-    const mot = { 0: 'wave', 2: 'nod', 5: 'heart', 8: 'jump', 11: 'shake', 14: 'drop', 17: 'wave', 20: 'heart', 22: 'jump' };
-    const me = { 0: 'hello', 2: 'joy', 5: 'love', 8: 'excited', 11: 'angry', 14: 'awkward', 17: 'wink', 20: 'pray', 22: 'laugh' };
-    const rest = N.filter(n => !Object.values(me).includes(n)); let k = 0;
-    for (let i = 0; i < 24; i++) {
-      if (mot[i]) { out.push({ w: 360, h: 360, e: me[i], motion: mot[i], frames: 8 }); continue; }
-      const j = k++, e = rest[j % rest.length], sp = { w: 360, h: 360, e, alt: j >= rest.length, mirror: j >= rest.length };
-      if (i % 3 === 1) sp.text = EXPR_TEXT[e];
-      out.push(sp);
-    }
-    markBare(out, [3, 5, 12, 14, 19, 22]);
-  } else {
-    const forms = ['sq', 'wide', 'tall', 'sq', 'sq', 'wide', 'tall', 'sq', 'sq', 'wide', 'tall', 'sq', 'sq', 'wide', 'tall', 'sq'];
-    const mot = { 0: 'wave', 1: 'nod', 2: 'jump', 3: 'heart', 15: 'jump' }, me = { 0: 'hello', 1: 'joy', 2: 'excited', 3: 'love', 15: 'laugh' };
-    const rest = N.filter(n => !Object.values(me).includes(n)); let k = 0;
-    forms.forEach((form, i) => {
-      const sp = { form, w: form === 'tall' ? 300 : 540, h: form === 'wide' ? 300 : 540 };
-      if (mot[i]) { sp.motion = mot[i]; sp.frames = 8; sp.e = me[i]; }
-      else sp.e = rest[k++ % rest.length];
-      if (form !== 'sq' || (!mot[i] && i % 2 === 0)) sp.text = EXPR_TEXT[sp.e];
-      out.push(sp);
-    });
-    markBare(out, [2, 5, 10, 15]);
-  }
-  return out;
+  return sampleOrder[key].map((id,i) => {
+    const large = key === 'large', motion = sampleMotion[key]?.[i];
+    const w = large ? (i%4===2 ? 300 : 540) : 360;
+    const h = large ? (i%4===1 ? 300 : 540) : 360;
+    return { id, w, h, motion, frames:motion ? 8 : 1,
+      text: w!==h || (!motion && i%3===1) ? reactions[id][3] : '',
+      textAt: i%2 ? 'bottom' : 'top', bare: !motion && i%5===2 };
+  });
 }
 // 공개 예시만 필요한 시점에 읽고, 받은 예시는 올린 파일과 같은 검사 경로로 넘겨요.
 const motionFiles = new Map();
@@ -2473,7 +2607,7 @@ const sampleNumber = i => String(i + 1).padStart(2, '0');
 function motionSample(key, i) {
   const n = sampleNumber(i), id = key + '-' + n;
   if (!motionFiles.has(id)) {
-    const request = fetch(`/assets/motion/v2/${id}.webp`, {
+    const request = fetch(`/assets/motion/v3/${id}.webp`, {
       mode: 'same-origin', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
     }).then(async response => {
       if (!response.ok) throw new Error('예시를 받지 못했어요.');
@@ -2564,18 +2698,19 @@ const DEMO_BUILD = (() => {
     sizes: key => {
       const sp = key === 'mini' ? null : sampleSpecs(key);
       const th = (i, px) => sp ? pic(sp[i], px) : face(i, px);
-      const pair = `<div class="pairx"><span class="chip note">비슷한 짝 · 참고</span>${th(3, 40)}<b>≈</b>${th(9, 40)}<span>작게 줄이면 헷갈릴 수 있어요</span></div>`;
+      const [first, second] = { mini:[4,27], still:[0,17], anim:[3,4], large:[2,15] }[key];
+      const pair = `<div class="pairx"><span class="chip note">비슷한 짝 · 참고</span>${th(first, 40)}<b>≈</b>${th(second, 40)}<span>작게 줄이면 헷갈릴 수 있어요</span></div>`;
       if (!sp) return `<div class="szrow"><span class="szl">20px</span>${[1, 3, 5, 8, 11, 14, 17, 19].map(i => face(i, 20)).join('')}</div><div class="szrow"><span class="szl">40px</span>${[2, 4, 6, 9, 12].map(i => face(i, 40)).join('')}</div>` + pair;
       return `<div class="szcols">${VIEW[key].map(([px, label]) => `<span>${th(0, px)}${label.replace('<br>', ' ')}</span>`).join('')}</div>` + pair;
     },
     sheet: () => {
       const cell = (n, num, chip) => `<div class="sheet-cell"><span class="pic">${face(n, 36)}</span><span>${num}${chip ? `<span class="chip ${chip[0]}">${chip[1]}</span>` : ''}</span></div>`;
-      return `<h4>출력지 예시<span class="chip note">예시</span></h4>${cell(2, '03')}${cell(6, '07', ['retake', '용량 초과'])}${cell(9, '12', ['note', '다크 참고'])}<p class="sheet-note">예시 그림이에요. 실제 검사 결과가 아니에요</p>`;
+      return `<h4>출력지 예시<span class="chip note">예시</span></h4>${cell(2, '03')}${cell(6, '07', ['retake', '용량 초과'])}${cell(11, '12', ['note', '다크 참고'])}<p class="sheet-note">예시 그림이에요. 실제 검사 결과가 아니에요</p>`;
     },
     mini: () => scene(
       you('나 카페 도착') + me('혹시 창가 자리 됨?') +
       you(`이미 두 자리 잡음 ${face(6, 24)}`) +
-      me(`아 이게 되네ㅋㅋ ${face(0, 24)}`) +
+      me(`아 이게 되네ㅋㅋ ${face(5, 24)}`) +
       `<div class="ph-row me">${face(4, 40)}</div>`,
       '', '<b>글자 옆 약 24px · 단독 약 40px</b><br>글자 사이에 붙으면 이만큼 작게 보여요'),
     still: () => {
@@ -2774,6 +2909,7 @@ document.addEventListener('click', e => {
   else if (ph) { skin = { ...PRESETS[+ph.dataset.sk] }; trackOnce('skin:preset', 'skin', { mode: 'preset' }); }
   else return;
   applySkin();
+  if (!ph) viewRoom(0);
   if (focused) $(`.phone[data-sk="${ph.dataset.sk}"] .phone-pick`)?.focus({ preventScroll: true });
 });
 document.addEventListener('input', e => { const i = e.target.closest('[data-ck]'); if (!i) return; if (i.dataset.ck === 'bg') { photoRequest++; setWallpaper('', ''); } skin[i.dataset.ck] = i.value; trackOnce('skin:color', 'skin', { mode: 'color' }); applySkin(); });
@@ -2787,6 +2923,38 @@ let scene = '연인';
 $('#scenes').innerHTML = Object.keys(SCENES).map(s => `<button data-s="${s}" aria-pressed="${s === scene}">${s}</button>`).join('');
 $('#scenes').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; if (b.dataset.s !== scene) trackOnce('scene:' + SCENE_CODE[b.dataset.s], 'scene', { scene: SCENE_CODE[b.dataset.s] }); scene = b.dataset.s; $('#scenes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawThemes(); };
 let themesKey = '', themesLines = null;
+// 스와이프, 방향 버튼, 목록이 같은 테마를 가리켜요.
+const gallery = $('#phones'), gallerySelect = $('#gallerySelect');
+['내 대화방', ...PRESETS.map(p => p.name)].forEach((name, i) => gallerySelect.add(new Option(name, i)));
+function syncGallery() {
+  if (!compactView.matches || !gallery.clientWidth || !gallery.querySelector('.phone')) return;
+  const cards = gallery.children;
+  const step = cards[1].offsetLeft - cards[0].offsetLeft;
+  const index = Math.min(cards.length - 1, Math.max(0, Math.round(gallery.scrollLeft / step)));
+  gallerySelect.selectedIndex = index;
+  $('#galleryCount').textContent = `${index + 1} / ${cards.length}`;
+  $('#prevRoom').disabled = index === 0;
+  $('#nextRoom').disabled = index === cards.length - 1;
+}
+function viewRoom(index) {
+  if (!compactView.matches) return;
+  const room = gallery.children[index];
+  if (room) gallery.scrollLeft = room.offsetLeft - gallery.firstElementChild.offsetLeft;
+  syncGallery();
+}
+function markPreset() {
+  gallery.querySelectorAll('[data-sk]').forEach(card => {
+    const current = !wallpaper && SKIN_KEYS.every(k => PRESETS[card.dataset.sk][k] === skin[k]);
+    card.toggleAttribute('data-current', current);
+    card.querySelector('button').setAttribute('aria-pressed', current);
+  });
+  syncGallery();
+}
+gallery.addEventListener('scroll', syncGallery, { passive:true });
+window.addEventListener('resize', syncGallery);
+gallerySelect.onchange = () => viewRoom(gallerySelect.selectedIndex);
+$('#prevRoom').onclick = () => viewRoom(gallerySelect.selectedIndex - 1);
+$('#nextRoom').onclick = () => viewRoom(gallerySelect.selectedIndex + 1);
 function drawThemes() {
   const box = $('#phones');
   if (loading) { themesKey = ''; box.innerHTML = '<div class="empty-tab">파일을 불러오는 중이에요.</div>'; return; }
@@ -2796,13 +2964,16 @@ function drawThemes() {
     const room = box.firstElementChild.querySelector('.room');
     room.style.backgroundColor = skin.bg;
     room.innerHTML = themesLines.map(l => line(l, skin)).join('');
+    markPreset();
     return;
   }
   themesKey = key;
   const usable = items.filter(it => it.src && !it.problems.blank);
-  const pick = i => usable[(i * 7 + 3) % usable.length];
+  const demoPicks = { '연인':[8,11,32,4,3,18], '친구 단톡':[10,23,17,5,13,2], '회사':[15,11,0,9,29,6] };
+  const pick = i => usable[isSample && kind === 'mini' ? demoPicks[scene][i] : (i * 7 + 3) % usable.length] || usable[0];
   themesLines = SCENES[scene].map(([who, text], i) => ({ who, text, emos: !usable.length ? [] : K().inline && !text ? usable.slice(-3) : [pick(i)] }));
   box.innerHTML = [{ ...skin, name: '내 대화방' }, ...PRESETS].map((sk, i) => `<div class="phone"${i ? ` data-sk="${i - 1}"` : ''}><div class="name"${i ? ` style="--room-swatch:${sk.bg}"` : ''}>${sk.name}</div><div class="room" style="background-color:${sk.bg}">${themesLines.map(l => line(l, sk)).join('')}</div>${i ? `<button type="button" class="phone-pick" aria-label="${esc(sk.name)} 테마 적용"></button>` : ''}</div>`).join('');
+  markPreset();
 }
 function line({ who, text, emos }, sk) {
   const bg = who === 'mine' ? sk.mine : sk.other, ink = who === 'mine' ? sk.mineInk : sk.otherInk, side = who === 'mine' ? 'me' : 'you';

@@ -81,3 +81,16 @@ table.info th { color: #203b33; background: #ecf7f0; white-space: nowrap; }
   table.info.wide td::before { content: attr(data-label); color: #43655b; font-weight: 700; }
 }
 table.info.wide td[data-label="개수"] { white-space: nowrap; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 7px; }
+.toc a { display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px; font-size: 14px; font-weight: 700; border-radius: 11px; text-decoration: none; background: #edf6ef; }
+.toc a:is(:hover,:focus-visible) { background: #d6eee3; }
+@media (max-width: 600px) {
+  .brand, .foot-links a, .toc a { min-height: 44px; }
+  .foot-links a { font-size: 14px; }
+  .toc { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .toc a { padding: 5px 2px; font-size: clamp(12px,3.5vw,15px); }
+  table.info.wide tr { margin-top: 10px; padding: 8px; background: #f2f8f3; border-radius: 12px; border: 0; }
+  table.info.wide td { grid-template-columns: 5.4em 1fr; padding-inline: 6px; }
+  table.info.wide th[scope="row"] { color: var(--accent); padding: 4px 6px 6px; }
+}
