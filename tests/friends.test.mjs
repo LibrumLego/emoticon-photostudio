@@ -1,13 +1,13 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { declSource, fnSource, loadCore } from './harness.mjs';
 
 const core = loadCore();
-const sampleSpecs = vm.runInNewContext([
-  ...['reactions', 'sampleOrder', 'sampleMotion'].map(declSource),
-  fnSource('miniSpecs'), fnSource('sampleSpecs'), 'sampleSpecs',
+const { sampleSpecs, motionId, scenes } = vm.runInNewContext([
+  ...['reactions', 'sampleOrder', 'sampleMotion', 'sampleNumber', 'SCENES'].map(declSource),
+  fnSource('miniSpecs'), fnSource('sampleSpecs'), fnSource('motionId'), '({ sampleSpecs, motionId, scenes: SCENES })',
 ].join('\n'));
 
 for (const [kind, moving] of Object.entries({ mini: 0, still: 0, anim: 9, large: 5 })) {
@@ -22,7 +22,7 @@ for (const [kind, moving] of Object.entries({ mini: 0, still: 0, anim: 9, large:
       assert.ok(id >= 0 && id < core.KINDS.mini.need);
       assert.ok(core.dimOk(w, h));
       if (!motion) return;
-      const name = kind + '-' + String(i + 1).padStart(2, '0') + '.webp';
+      const name = motionId(kind, i) + '.webp';
       const bytes = readFileSync(new URL('../assets/motion/v3/' + name, import.meta.url));
       const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
       assert.deepEqual([...core.imageDims(new DataView(data))], [w, h], name);
@@ -31,3 +31,12 @@ for (const [kind, moving] of Object.entries({ mini: 0, still: 0, anim: 9, large:
     });
   });
 }
+
+test('대화 답장에 쓰는 포즈는 네 종류의 예시에 모두 있어요', () => {
+  for (const kind of Object.keys(core.KINDS)) {
+    const ids = sampleSpecs(kind).map(s => s.id);
+    for (const [, text, pose] of Object.values(scenes).flat()) {
+      if (pose !== undefined || !text) assert.ok(ids.includes(pose), kind + ' ' + pose);
+    }
+  }
+});
