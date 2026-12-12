@@ -123,7 +123,7 @@ test('모든 HTML이 매니페스트와 theme-color를 연결하고 CSP가 manif
     assert.equal(t.match(/<meta name="theme-color" content="#107456">/g)?.length, 1, p);
     if (p === 'index.html') {
       assert.deepEqual(dir['worker-src'], ["'self'"]);
-      assert.deepEqual(dir['connect-src'], ['https://gateway.umami.is', 'https://emoticonphoto.com/assets/motion/v3/'], 'connect-src 그대로');
+      assert.deepEqual(dir['connect-src'], ['https://gateway.umami.is', 'https://preview.emoticon-photostudio.pages.dev/assets/motion/v3/'], 'connect-src 그대로');
     } else {
       assert.equal(dir['worker-src'], undefined, `${p}는 워커를 등록하지 않아요`);
     }
