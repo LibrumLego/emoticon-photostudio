@@ -70,7 +70,7 @@ test('실행 스크립트는 같은 출처 track.js뿐이고 외부 출처가 �
 });
 
 test('JSON-LD가 파싱되고 Article·BreadcrumbList만 있어요 (FAQPage 없음)', () => {
-  for (const [p, url] of [['guide/index.html', 'guide'], ['mini/index.html', 'mini'], ['animated/index.html', 'animated']]) {
+  for (const [p, url] of [['guide/index.html', 'guide'], ['mini/index.html', 'mini'], ['animated/index.html', 'animated'], ['margin/index.html', 'margin']]) {
     const html = read(p);
     const blocks = ldBlocks(html);
     assert.equal(blocks.length, 1, p);
@@ -79,7 +79,7 @@ test('JSON-LD가 파싱되고 Article·BreadcrumbList만 있어요 (FAQPage 없�
     assert.ok(!/FAQPage/.test(html), `${p} FAQPage 금지`);
     const [a, b] = blocks[0]['@graph'];
     assert.equal(a.inLanguage, 'ko');
-    assert.equal(a.datePublished, '2026-12-11');
+    assert.equal(a.datePublished, url === 'margin' ? '2026-12-12' : '2026-12-11');
     assert.ok(a.dateModified >= a.datePublished);
     assert.equal(a.publisher['@type'], 'Organization');
     assert.equal(a.publisher.name, '이모티콘 사진관');
@@ -114,11 +114,11 @@ test('feed.xml이 RSS 2.0이고 항목 주소가 sitemap에 있어요', () => {
   }
   assert.deepEqual(stack, []);
   const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
-  assert.equal(items.length, 3);
+  assert.equal(items.length, 4);
   const sitemap = read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const links = items.map(i => i.match(/<link>([^<]+)<\/link>/)[1]);
-  assert.deepEqual(links, ['https://emoticonphoto.com/guide/', 'https://emoticonphoto.com/mini/', 'https://emoticonphoto.com/animated/']);
+  assert.deepEqual(links, ['https://emoticonphoto.com/guide/', 'https://emoticonphoto.com/mini/', 'https://emoticonphoto.com/animated/', 'https://emoticonphoto.com/margin/']);
   for (const [i, it] of items.entries()) {
     assert.ok(locs.includes(links[i]), links[i]);
     assert.ok(it.includes(`<guid isPermaLink="true">${links[i]}</guid>`));
@@ -136,4 +136,32 @@ test('feed.xml이 RSS 2.0이고 항목 주소가 sitemap에 있어요', () => {
 
 test('모든 페이지 footer에 /guide/ 링크가 있어요', () => {
   for (const p of ['index.html', 'terms/index.html', 'privacy/index.html', '404.html']) assert.ok(read(p).includes('<a href="/guide/">규격 정리</a>'), p);
+});
+
+test('/margin/ 페이지: 제목·설명 길이, 수치, 고지, 스크립트 없음', () => {
+  const m = read('margin/index.html');
+  const mb = m.slice(m.indexOf('<main'), m.indexOf('</main>'));
+  assert.ok(m.includes('<title>이모티콘 글씨 잘림·여백·다크모드 확인법: 작게 봐도 읽히는지 점검 | 이모티콘 사진관</title>'));
+  assert.ok(!/<title>[^<]*카카오/.test(m));
+  assert.ok(m.match(/name="description" content="([^"]+)"/)[1].length <= 80);
+  for (const k of ['og:description', 'twitter:description']) assert.ok(m.match(new RegExp(`${k}" content="([^"]+)"`))[1].length <= 60, k);
+  assert.ok(m.includes('<link rel="canonical" href="https://emoticonphoto.com/margin/">'));
+  assert.ok(m.includes('<meta property="og:url" content="https://emoticonphoto.com/margin/">'));
+  assert.ok(m.includes('https://emoticonphoto.com/assets/og/margin.png?v=1'));
+  assert.ok(readFileSync(new URL('../assets/og/margin.png', import.meta.url)).length > 1000);
+  assert.ok(m.includes('카카오와 관련 없는 개인 도구예요') && mb.includes('비공식') && mb.includes('공식 심사 기준이 아니에요'));
+  assert.ok(mb.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준), 바뀔 수 있어요'));
+  assert.ok(mb.includes('확인일 2026-11-15, 글 작성 2026-12-12'));
+  for (const h of ['왜 끝에 닿으면 문제가 되나요', "사진관의 ‘여백’ 표시 보는 법", '글자는 작게 봐도 읽혀야 해요', '다크모드에서 글자 테두리', '움직이는 이모티콘은 마지막 장면 기준', '제안 전 점검 순서', '자주 묻는 질문']) assert.ok(mb.includes(`>${h}`), h);
+  assert.ok(mb.includes('<ol>') && mb.includes('href="/guide/"') && mb.includes('href="/mini/"') && mb.includes('href="/?demo"'));
+  // 규격 수치는 KINDS와 같아요
+  for (const k of [KINDS.mini, KINDS.large]) for (const [w, h] of k.dims) assert.ok(mb.includes(`${w}×${h}px`), `${k.name} ${w}×${h}`);
+  assert.ok(mb.includes('360×360px') && KINDS.still.dims[0].join('×') === '360×360');
+  for (const s of ['180×180px', '360×360px', '540×540px', '540×300px', '300×540px']) assert.ok(mb.includes(s), s);
+  // 안내문은 앱의 문구와 같아요
+  const app = read('index.html');
+  for (const s of ['그림이 끝에 닿아요', '잘려 보이지 않는지 확인해 보세요', '그림이 칸 끝에 닿아요', '이어 붙이는 연결 칸이면 괜찮아요']) assert.ok(app.includes(s) && mb.includes(s), s);
+  assert.ok(app.includes('touch > (w + h) / 18'));
+  assert.ok(!/dpi|ppi|FAQPage/i.test(m));
+  assert.ok(read('guide/index.html').includes('href="/margin/"') && read('mini/index.html').includes('href="/margin/"'));
 });

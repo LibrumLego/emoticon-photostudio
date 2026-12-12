@@ -7,7 +7,7 @@ import { root, html } from './harness.mjs';
 import { precacheList, expectedVersion, readSw } from './pwa-version.mjs';
 
 const origin = 'https://emoticonphoto.com';
-const PAGES = ['index.html', 'mini/index.html', 'animated/index.html', 'guide/index.html', 'terms/index.html', 'privacy/index.html', '404.html'];
+const PAGES = ['index.html', 'mini/index.html', 'animated/index.html', 'guide/index.html', 'margin/index.html', 'terms/index.html', 'privacy/index.html', '404.html'];
 
 // 가짜 self·caches·fetch로 sw.js를 실행해요
 function loadSw({ network }) {
@@ -72,7 +72,7 @@ test('ok가 아닌 응답은 캐시하지 않아요', async () => {
 });
 
 test('precache 목록은 같은 출처 공개 파일뿐이에요', () => {
-  const expected = ['/', '/mini/', '/animated/', '/guide/', '/terms/', '/privacy/', '/404.html', '/assets/guide.css', '/assets/track.js', '/favicon.svg', '/apple-touch-icon.png',
+  const expected = ['/', '/mini/', '/animated/', '/guide/', '/margin/', '/terms/', '/privacy/', '/404.html', '/assets/guide.css', '/assets/track.js', '/favicon.svg', '/apple-touch-icon.png',
     '/manifest.webmanifest', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png', '/assets/icons/icon-maskable-512.png'];
   assert.deepEqual(precacheList(), expected);
   for (const p of precacheList()) assert.ok(p.startsWith('/') && !p.startsWith('//') && !p.includes('://'), p);

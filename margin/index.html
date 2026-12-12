@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://gateway.umami.is; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<title>이모티콘 글씨 잘림·여백·다크모드 확인법: 작게 봐도 읽히는지 점검 | 이모티콘 사진관</title>
+<meta name="description" content="그림이 끝에 닿는지, 작게 봐도 글씨가 읽히는지, 다크모드에서 묻히는지 점검하는 방법을 정리했어요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://emoticonphoto.com/margin/">
+<link rel="alternate" type="application/rss+xml" title="이모티콘 사진관 가이드" href="https://emoticonphoto.com/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#107456">
+<link rel="stylesheet" href="/assets/guide.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="이모티콘 사진관">
+<meta property="og:title" content="이모티콘 글씨 잘림·여백·다크모드 확인법: 작게 봐도 읽히는지 점검 | 이모티콘 사진관">
+<meta property="og:description" content="끝에 닿는 그림, 작은 글씨, 다크모드를 제안 전에 점검해요.">
+<meta property="og:url" content="https://emoticonphoto.com/margin/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://emoticonphoto.com/assets/og/margin.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글씨 잘림·여백 확인: 캔버스 끝에 닿은 그림에 여백 표시, 다크 배경 위 흰 테두리 그림">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이모티콘 글씨 잘림·여백·다크모드 확인법: 작게 봐도 읽히는지 점검 | 이모티콘 사진관">
+<meta name="twitter:description" content="끝에 닿는 그림, 작은 글씨, 다크모드를 제안 전에 점검해요.">
+<meta name="twitter:image" content="https://emoticonphoto.com/assets/og/margin.png?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "이모티콘 글씨 잘림·여백·다크모드 확인법: 작게 봐도 읽히는지 점검 | 이모티콘 사진관",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "mainEntityOfPage": "https://emoticonphoto.com/margin/",
+      "image": "https://emoticonphoto.com/assets/og/margin.png?v=1",
+      "author": { "@type": "Organization", "name": "이모티콘 사진관", "url": "https://emoticonphoto.com/" },
+      "publisher": { "@type": "Organization", "name": "이모티콘 사진관", "url": "https://emoticonphoto.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://emoticonphoto.com/" },
+        { "@type": "ListItem", "position": 2, "name": "여백 확인", "item": "https://emoticonphoto.com/margin/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main class="card doc">
+  <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="">이모티콘 사진관</a>
+  <p class="meta">카카오톡 이모티콘 제안 전 점검 · 비공식 개인 도구</p>
+  <h1>이모티콘 글씨 잘림·여백 확인법</h1>
+  <p>그림이나 글씨가 캔버스 끝에서 잘려 보이면 아쉬워요. 작게 줄였을 때 읽히지 않거나, 다크모드에서 묻히는 경우도 있어요. 이 글은 이모티콘 사진관의 ‘여백’·‘다크’ 표시와 실제 크기 보기로 이 세 가지를 점검하는 방법을 정리했어요. 카카오와 관련 없는 개인 도구의 비공식 글이에요.</p>
+  <nav class="actions" aria-label="검수 도구">
+    <a class="primary" href="/">내 파일 검사하기</a>
+    <a href="/?demo">예시 보기</a>
+  </nav>
+  <nav class="toc" aria-label="여백 확인 바로 가기"><a href="#why">끝에 닿으면</a>
+    <a href="#tag">여백 표시</a>
+    <a href="#small">작게 보기</a>
+    <a href="#dark">다크모드</a>
+    <a href="#last">마지막 장면</a>
+    <a href="#steps">점검 순서</a>
+    <a href="#faq">FAQ</a></nav>
+
+  <section aria-labelledby="why">
+    <h2 id="why">왜 끝에 닿으면 문제가 되나요</h2>
+    <p>이모티콘은 정해진 크기의 캔버스 안에 그려요. 미니는 180×180px, 멈춰있는·움직이는 이모티콘은 360×360px, 큰 이모티콘은 540×540px·540×300px·300×540px 중 하나예요. 그림이 이 캔버스의 끝에 닿아 있으면 채팅에서 그림이 잘려 보일 수 있어요.</p>
+    <p>끝에 닿는 것이 늘 잘못은 아니에요. 미니 이모티콘은 여러 칸을 이어 붙여 하나의 그림처럼 쓰기도 해요. 그래서 사진관은 끝에 닿은 칸을 ‘손볼 칸’이 아니라 ‘참고’로만 알려 줘요.</p>
+  </section>
+
+  <section aria-labelledby="tag">
+    <h2 id="tag">사진관의 ‘여백’ 표시 보는 법</h2>
+    <p>그림의 불투명한 픽셀이 캔버스 가장자리에 많이 닿으면 그 칸에 하늘색 ‘여백’ 표시가 붙어요. 끝에 살짝 스치는 정도는 넘어가고, 닿은 부분이 길 때만 표시해요. 배경 판으로 칠한 칸은 ‘배경’ 표시가 따로 있어서 여백 표시에서는 빠져요.</p>
+    <ul>
+      <li><strong>미니.</strong> “그림이 칸 끝에 닿아요 — 이어 붙이는 연결 칸이면 괜찮아요.”라고 알려 줘요.</li>
+      <li><strong>멈춰있는·움직이는·큰 이모티콘.</strong> “그림이 끝에 닿아요 — 잘려 보이지 않는지 확인해 보세요.”라고 알려 줘요.</li>
+      <li><strong>색.</strong> 하늘색은 참고예요. 규격 위반이 아니라서 빨강으로 세지 않고, 손볼 칸 수에도 들어가지 않아요.</li>
+    </ul>
+    <p>표시가 붙은 칸을 열어서 글씨나 그림의 끝이 잘려 보이는지 직접 봐 주세요. 의도한 그림이면 그대로 써도 돼요.</p>
+  </section>
+
+  <section aria-labelledby="small">
+    <h2 id="small">글자는 작게 봐도 읽혀야 해요 (실제 크기)</h2>
+    <p>검사 결과의 ‘실제 크기·비슷한 짝’ 탭은 키보드 목록 크기로 줄인 모습을 밝은 배경과 어두운 배경에 나란히 보여 주고, 대화방 크기로도 보여 줘요. 미니 이모티콘은 글자 크기(약 20px)까지 작아져서, 비슷한 표정끼리 헷갈릴 수 있어요.</p>
+    <ul>
+      <li>글씨는 획이 굵고 간단한지 봐 주세요. 가는 선은 작게 줄이면 사라져요.</li>
+      <li>글씨가 캔버스 끝에 바짝 붙어 있으면 줄였을 때 더 답답해 보여요. 가장자리에 여유를 둬 보세요.</li>
+      <li>비슷한 짝으로 뽑힌 칸은 실제 크기에서 구분되는지 확인해 주세요.</li>
+    </ul>
+    <p class="small"><a href="/mini/">미니 이모티콘 시트 검수·분할 가이드 ›</a></p>
+  </section>
+
+  <section aria-labelledby="dark">
+    <h2 id="dark">다크모드에서 글자 테두리</h2>
+    <p>다크모드에서는 대화방 배경이 어두워져요. 검은 글씨나 어두운 선은 그 배경에 묻힐 수 있어요. 안내서는 글자에 흰 테두리를 넣으라고 해요. 사진관은 어두운 픽셀이 가장자리에서 안쪽으로 이어지는 칸에 ‘다크’ 표시를 붙여요. 이것도 참고 정보라서 빨강으로 세지 않아요.</p>
+    <p>테마 갤러리에서는 같은 그림을 12가지 대화방 색 위에 밝은 테마와 다크 테마로 띄워 볼 수 있어요. 글씨가 배경과 섞이는 테마가 없는지 훑어보세요.</p>
+    <p class="small"><a href="/guide/#dark">규격 정리의 다크모드 설명 ›</a></p>
+  </section>
+
+  <section aria-labelledby="last">
+    <h2 id="last">움직이는 이모티콘은 마지막 장면 기준</h2>
+    <p>움직이는 WebP는 여백과 다크모드를 가능하면 마지막 장면(마지막 프레임) 기준으로 봐요. 움직이는 중간에 그림이 끝에 닿는 것은 이 표시로 알 수 없어요. 재생 시간과 움직임이 자연스러운지도 검사하지 못해요. 마지막 장면 말고도 한 번씩 직접 재생해서 확인해 주세요.</p>
+    <p class="small"><a href="/animated/">움직이는 이모티콘 프레임 수·사이즈·용량 가이드 ›</a></p>
+  </section>
+
+  <section aria-labelledby="steps">
+    <h2 id="steps">제안 전 점검 순서</h2>
+    <ol>
+      <li>파일을 올리고 결과에서 ‘여백’ 표시가 붙은 칸을 찾아요.</li>
+      <li>표시된 칸을 열어 그림과 글씨의 끝이 잘려 보이지 않는지 봐요.</li>
+      <li>‘실제 크기·비슷한 짝’ 탭에서 작게 줄인 모습을 보고 글씨가 읽히는지 확인해요.</li>
+      <li>‘다크’ 표시가 붙은 칸은 글자 흰 테두리를 넣을지 정해요.</li>
+      <li>테마 갤러리에서 밝은 테마와 다크 테마를 모두 훑어봐요.</li>
+      <li>움직이는 이모티콘은 마지막 장면과 직접 재생한 모습을 함께 봐요.</li>
+      <li>고친 파일을 다시 올려서 표시가 줄었는지 확인해요.</li>
+    </ol>
+    <p class="small">파일은 서버로 보내지 않고 브라우저 안에서만 처리해요. 규격 수치와 체크리스트는 <a href="/guide/">규격 정리</a>에서 볼 수 있어요.</p>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">자주 묻는 질문</h2>
+    <h3>‘여백’ 표시가 붙으면 반려되나요?</h3>
+    <p>알 수 없어요. 이 표시는 사진관이 붙이는 참고 표시이고, 안내서에 있는 규격이 아니에요. 심사 기준은 공식 안내서를 확인해 주세요.</p>
+    <h3>그림이 끝에 닿는 것이 항상 문제인가요?</h3>
+    <p>아니에요. 의도한 그림이거나 미니 이모티콘의 연결 칸이면 괜찮을 수 있어요. 잘려 보이는지만 직접 확인해 주세요.</p>
+    <h3>다크모드에서 글씨가 묻히면 어떻게 하나요?</h3>
+    <p>안내서는 글자에 흰 테두리를 넣으라고 해요. 테두리를 넣고 테마 갤러리의 다크 테마에서 다시 확인해 보세요.</p>
+    <h3>올린 그림이 서버로 가나요?</h3>
+    <p>아니에요. 파일은 브라우저 안에서만 처리하고 밖으로 보내지 않아요.</p>
+  </section>
+
+  <div class="page-note">
+    <p>카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준), 바뀔 수 있어요. 이 글은 카카오와 관련 없는 개인 도구의 비공식 정리이며 공식 검수가 아니에요. ‘여백’·‘다크’는 사진관의 참고 표시이고 공식 심사 기준이 아니에요. 최종 규격과 심사 기준은 공식 안내서를 확인해 주세요.</p>
+    <p>규격 수치는 확인일 2026-11-15, 글 작성 2026-12-12이에요.</p>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="foot-card">
+    <div class="foot-about">
+      <p class="foot-note">© 2026 이모티콘 사진관 · 카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보 처리방침</a>
+      <a href="/mini/">미니 가이드</a>
+      <a href="/guide/">규격 정리</a>
+      <!--email_off--><a href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의</a><!--/email_off-->
+      <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>

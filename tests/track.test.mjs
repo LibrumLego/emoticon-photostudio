@@ -1,4 +1,4 @@
-// 안내 페이지(/guide/, /mini/, /animated/)용 assets/track.js: 방문 1회와 go 1회, 보내지 않는 조건, CSP
+// 안내 페이지(/guide/, /mini/, /animated/, /margin/)용 assets/track.js: 방문 1회와 go 1회, 보내지 않는 조건, CSP
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -84,8 +84,8 @@ test('안내 페이지: / 로 시작하는 홈 링크도 go로 세고, 안내가
   assert.equal(b.sent.length, 1);
 });
 
-test('안내 페이지 세 곳이 track.js를 불러오고 CSP가 script-src self·통계 주소만 열어요', () => {
-  for (const p of ['guide', 'mini', 'animated']) {
+test('안내 페이지 네 곳이 track.js를 불러오고 CSP가 script-src self·통계 주소만 열어요', () => {
+  for (const p of ['guide', 'mini', 'animated', 'margin']) {
     const t = readFileSync(`${root}${p}/index.html`, 'utf8');
     assert.equal(t.match(/<script src="\/assets\/track\.js" defer><\/script>/g)?.length, 1, p);
     const csp = t.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
