@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- 콘텐츠 보안 정책: connect-src는 익명 통계와 공개 움직이는 예시 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
+<!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BaHmGf94b9w7rUM2W6jDF1yWhvFJ1bf2rENjdoPBYdc='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hAxJ2AoiWpaAMTt/dQij77HNFoFEXhrjL2sK59Gk/2Q='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -51,7 +51,7 @@
     "시트 한 장(1080x1260 등) 낱장 PNG(ZIP) 자동 분할",
     "실제 채팅창·키보드 크기 및 비슷한 그림 TOP 8 참고",
     "다크모드·12가지 대화방 색·내 배경 사진 테마 미리보기",
-    "서버 전송 없는 100% 브라우저 내부 처리"
+    "이미지 검사와 미리보기는 브라우저 안에서만 처리"
   ]
 }
 </script>
@@ -902,7 +902,7 @@ html:not(.jsio) .dm .cur{display:none}
   .detail-nav,.gallery-nav{display:none!important}
 }
 /* 피드백 편지 */
-.top-tools,.letter-trigger,.letter-call,.letter-intro,.letter-actions,.letter-recipient{display:flex;align-items:center}
+.top-tools,.letter-trigger,.letter-call,.letter-intro,.letter-actions{display:flex;align-items:center}
 .top-tools{gap:18px;white-space:nowrap}
 .letter-trigger{background:#e4f4eb;color:#086346;border:0;border-radius:12px;gap:6px;padding:0 13px;min-height:44px;font-weight:750;cursor:pointer}
 .letter-trigger:hover{background:#d1ecde}
@@ -931,11 +931,10 @@ html:has(#letter[open]){overflow:hidden}
 .letter-hint{color:var(--ink-2);margin:0 0 14px;font-size:14px}
 .letter-actions{gap:8px}
 .letter-actions .btn{justify-content:center;min-height:48px;padding:10px;flex:1}
-.letter-actions .btn-main{flex:1.7}
-.letter-recipient{justify-content:center;flex-wrap:wrap;gap:7px;margin-top:6px;font-size:14px;color:var(--ink-2)}
-.letter-recipient span{user-select:all;-webkit-user-select:all}
-.letter-recipient button{min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--accent);cursor:pointer}
-#letterStatus:not(:empty){padding:9px 11px;border-radius:10px;font-size:14px;color:#1b4d39;background:#e4f4eb}
+#letterStatus:not(:empty){margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px;color:#873b28;background:#ffefe5}
+#letter.sent .letter-intro{border:0;padding-bottom:22px}
+#letter.sent .letter-kinds,#letter.sent .letter-caption,#letter.sent #letterBody,#letter.sent .letter-hint{display:none}
+#openLetter:disabled{cursor:wait;opacity:.7}
 @media(max-width:980px){
   .top-tools{gap:10px}
   .letter-trigger{font-size:14px;padding:0 10px}
@@ -968,7 +967,6 @@ html:has(#letter[open]){overflow:hidden}
   .letter-kinds label{gap:3px;font-size:12px}
   .letter-intro .letter-art{width:42px;height:42px}
   .letter-intro h2{font-size:19px}
-  .letter-recipient{gap:2px;font-size:13px}
 }
 @media(max-width:355px){
   .top-in .brand{font-size:16px;gap:5px}
@@ -1446,7 +1444,7 @@ body:has(dialog[open]) #afterCheck{display:none}
             <ol class="trust-steps">
               <li><b>인터넷을 끊어 보세요.</b> 한 번 연 뒤에는 와이파이를 끄거나 비행기 모드로 바꿔도 앱이 열리고 검사돼요(움직이는·큰 이모티콘 예시는 처음 볼 때 인터넷이 필요해요). 서버로 보내지 않으니까요.</li>
               <li><b>소스 코드를 읽어 보세요.</b> 코드가 공개돼 있어요. <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">GitHub에서 보기</a></li>
-              <li><b>네트워크 탭을 열어 보세요.</b> 개발자도구(F12)의 네트워크 탭에서 파일을 올려도 업로드 요청이 없는 걸 볼 수 있어요. 익명 방문 통계 요청만 보이고, 거기에는 파일 이름·이미지·검사 결과가 들어 있지 않아요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침</a>에 있어요.</li>
+              <li><b>네트워크 탭을 열어 보세요.</b> 개발자도구(F12)의 네트워크 탭에서 파일을 올려도 업로드 요청이 없는 걸 볼 수 있어요. 익명 통계에 파일 이름·이미지·검사 결과는 포함되지 않아요. 피드백은 직접 보낼 때만 선택한 주제와 쓴 글이 전송돼요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침</a>에 있어요.</li>
             </ol>
           </details>
           <details>
@@ -1526,7 +1524,7 @@ body:has(dialog[open]) #afterCheck{display:none}
       <a href="/privacy/">개인정보 처리방침</a>
       <a href="/mini/">미니 가이드</a>
       <a href="/guide/">규격 정리</a>
-      <!--email_off--><a id="contactLink" href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">의견·문의</a><!--/email_off-->
+      <!--email_off--><a id="contactLink" href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">메일 문의</a><!--/email_off-->
       <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
       <button class="linkbtn" id="copyUrlBtn" type="button"><span>주소 복사</span></button>
       <button class="linkbtn" id="installBtn" type="button" hidden><span>앱으로 설치</span></button>
@@ -1556,14 +1554,9 @@ body:has(dialog[open]) #afterCheck{display:none}
   </fieldset>
   <label class="letter-caption" for="letterBody">전하고 싶은 말 <span id="letterLength">0 / 180</span></label>
   <textarea id="letterBody" maxlength="180" rows="4" autocomplete="off" spellcheck="false" aria-describedby="letterHint" placeholder="이런 기능이 있으면 좋겠어요."></textarea>
-  <p class="letter-hint" id="letterHint">메일 앱에서 직접 보내야 전달돼요. 올린 파일과 검사 결과는 첨부되지 않아요.</p>
+  <p class="letter-hint" id="letterHint">주제와 글만 전송해 90일간 비공개로 보관해요. 이름이나 연락처는 적지 마세요.</p>
   <div class="letter-actions">
-    <button type="button" class="btn btn-line" id="copyLetter">내용 복사</button>
-    <button type="button" class="btn btn-main" id="openLetter"><svg class="i" aria-hidden="true"><use href="#i-letter"/></svg>메일 앱 열기</button>
-  </div>
-  <div class="letter-recipient">
-    <!--email_off--><span id="letterAddress">hello@emoticonphoto.com</span><!--/email_off-->
-    <button type="button" id="copyAddress">주소 복사</button>
+    <button type="button" class="btn btn-main" id="openLetter"><svg class="i" aria-hidden="true"><use href="#i-letter"/></svg><span>피드백 보내기</span></button>
   </div>
   <div id="letterStatus" role="status"></div>
 </dialog>
@@ -1873,10 +1866,17 @@ const feedbackPrompt = (() => {
   return { schedule, dismiss, reset };
 })();
 
-// 피드백은 사용자가 선택한 주제와 직접 쓴 글만 메일 앱으로 넘겨요.
+// 피드백 전송 시 주제와 직접 쓴 글만 포함해요.
 (() => {
   const box = $('#letter'), body = $('#letterBody'), status = $('#letterStatus');
-  const address = $('#letterAddress').textContent;
+  const send = $('#openLetter'), label = send.querySelector('span');
+  const kinds = box.querySelector('.letter-kinds');
+  const title = $('#letterTitle'), intro = $('.letter-intro p');
+  const heading = title.textContent, subtitle = intro.textContent;
+  function close() {
+    if (box.close) box.close();
+    else box.removeAttribute('open');
+  }
   const topic = () => box.querySelector('input:checked').value;
   const prompts = {
     '개선 제안': '이런 기능이 있으면 좋겠어요.',
@@ -1885,59 +1885,80 @@ const feedbackPrompt = (() => {
   };
   document.querySelectorAll('[data-letter]').forEach(button => {
     button.onclick = () => {
-      if (!box.showModal) { $('#contactLink').click(); return; }
-      status.textContent = '';
+      if (box.classList.contains('sent')) {
+        box.classList.remove('sent');
+        title.textContent = heading;
+        intro.textContent = subtitle;
+        label.textContent = '피드백 보내기';
+      }
       const opener = button.closest('#afterCheck') ? $('.letter-trigger') : button;
       feedbackPrompt.dismiss();
       opener.focus({ preventScroll:true });
-      box.showModal();
+      if (box.showModal) box.showModal();
+      else box.setAttribute('open', '');
       box.scrollTop = 0;
     };
   });
-  $('.letter-close').onclick = () => box.close();
-  box.querySelector('.letter-kinds').onchange = () => {
+  $('.letter-close').onclick = close;
+  if (location.hash === '#feedback') $('.letter-trigger').click();
+  kinds.onchange = () => {
     body.placeholder = prompts[topic()];
     status.textContent = '';
   };
   body.oninput = () => {
+    label.textContent = '피드백 보내기';
     $('#letterLength').textContent = body.value.length + ' / ' + body.maxLength;
     status.textContent = '';
   };
-  const message = () => {
-    const text = body.value.trim();
-    if (!text) {
+  send.onclick = async () => {
+    if (send.disabled) return;
+    if (box.classList.contains('sent')) return close();
+    const message = body.value.trim();
+    if (!message) {
       status.textContent = '전하고 싶은 말을 먼저 적어 주세요.';
       body.focus();
+      return;
     }
-    return text;
-  };
-  async function copy(text, source, success) {
+    const payload = JSON.stringify({ topic: topic(), message });
+    send.disabled = kinds.disabled = body.readOnly = true;
+    status.textContent = '';
+    label.textContent = '보내는 중…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = success;
-    } catch {
-      if (source === body) { body.focus(); body.select(); }
-      else {
-        const selection = window.getSelection();
-        selection.selectAllChildren(source);
+      const response = await fetch('/api/feedback', {
+        method: 'POST', mode: 'same-origin', credentials: 'omit', redirect: 'error',
+        referrerPolicy: 'origin', cache: 'no-store', signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' }, body: payload
+      });
+      if (response.status === 429) {
+        status.textContent = '잠시 후 다시 보내 주세요. 1분에 최대 4번까지 보낼 수 있어요.';
+      } else if (response.status === 400) {
+        status.textContent = '내용을 확인해 주세요. 특수 제어 문자를 빼고 180자 이내로 적어 주세요.';
+      } else if (response.status === 201 && (await response.json()).ok === true) {
+        body.value = '';
+        body.oninput();
+        kinds.querySelector('input').checked = true;
+        kinds.onchange();
+        box.classList.add('sent');
+        title.textContent = '피드백을 받았어요!';
+        intro.textContent = '시간 내어 의견을 남겨 주셔서 고마워요.';
+      } else {
+        throw new Error();
       }
-      status.textContent = '자동 복사가 차단됐어요. 선택한 부분을 직접 복사해 주세요.';
+    } catch {
+      status.textContent = navigator.onLine === false
+        ? '인터넷 연결이 끊겼어요. 연결한 뒤 다시 보내 주세요.'
+        : '전송을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    } finally {
+      clearTimeout(timer);
+      send.disabled = kinds.disabled = body.readOnly = false;
+      label.textContent = box.classList.contains('sent') ? '확인' : '다시 보내기';
+      if (box.open) {
+        send.focus({ preventScroll: true });
+        box.scrollTop = box.scrollHeight;
+      }
     }
-  }
-  $('#copyAddress').onclick = () => copy(address, $('#letterAddress'), '메일 주소를 복사했어요.');
-  $('#copyLetter').onclick = () => {
-    const text = message();
-    if (text) copy(text, body, '내용을 복사했어요. 메일에 붙여 넣어 주세요.');
-  };
-  $('#openLetter').onclick = () => {
-    const text = message();
-    if (!text) return;
-    const subject = '[이모티콘 사진관] ' + topic();
-    const link = document.createElement('a');
-    link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
-    status.textContent = '메일 앱이 열리지 않으면 주소와 내용을 복사해 웹메일에서 보내 주세요.';
-    link.click();
   };
 })();
 function openTrust(scroll) { const d = $('#faq-trust'); d.open = true; if (scroll) d.scrollIntoView({ block: 'center' }); }

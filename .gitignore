@@ -11,3 +11,5 @@ _test/
 # 개발 도구 설정은 저장소와 사이트에 올리지 않아요
 .impeccable/
 .claude/
+.wrangler/
+.dev.vars*
