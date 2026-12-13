@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a//8YVoPJGP7U+O0gZxdGEje65Bzj0e21ooc0CAyaJg='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://preview.emoticon-photostudio.pages.dev/assets/motion/v3/ https://preview.emoticon-photostudio.pages.dev/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A99ru154RnnQEXDtl8IuCVmdPzMowSmFQXzYlrvZ/ps='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://preview.emoticon-photostudio.pages.dev/assets/motion/v3/ https://preview.emoticon-photostudio.pages.dev/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -1554,7 +1554,7 @@ body:has(dialog[open]) #afterCheck{display:none}
   </fieldset>
   <label class="letter-caption" for="letterBody">전하고 싶은 말 <span id="letterLength">0 / 180</span></label>
   <textarea id="letterBody" maxlength="180" rows="4" autocomplete="off" spellcheck="false" aria-describedby="letterHint" placeholder="이런 기능이 있으면 좋겠어요."></textarea>
-  <p class="letter-hint" id="letterHint">주제와 글만 전송해 90일간 비공개로 보관해요. 이름이나 연락처는 적지 마세요.</p>
+  <p class="letter-hint" id="letterHint">주제와 글은 비공개 보관함에 90일간 저장하고 운영자 메일로도 보내요. 메일 사본은 별도로 관리해요. 이름이나 연락처는 적지 마세요.</p>
   <div class="letter-actions">
     <button type="button" class="btn btn-main" id="openLetter"><svg class="i" aria-hidden="true"><use href="#i-letter"/></svg><span>피드백 보내기</span></button>
   </div>
@@ -1931,7 +1931,7 @@ const feedbackPrompt = (() => {
       const response = await fetch('/api/feedback', {
         method: 'POST', mode: 'same-origin', credentials: 'omit', redirect: 'error',
         referrerPolicy: 'origin', cache: 'no-store', signal: controller.signal,
-        headers: { 'Content-Type': 'application/json' }, body: payload
+        headers: { 'Content-Type': 'application/json', 'X-Feedback-Notice': 'email-v1' }, body: payload
       });
       if (response.status === 429) {
         status.textContent = '잠시 후 다시 보내 주세요. 1분에 최대 4번까지 보낼 수 있어요.';
