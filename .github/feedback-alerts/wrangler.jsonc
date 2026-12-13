@@ -1,0 +1,15 @@
+{
+  "name": "photo-feedback-alerts",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "send_email": [
+    { "name": "MAIL", "allowed_sender_addresses": ["feedback@emoticonphoto.com"] }
+  ],
+  "kv_namespaces": [
+    { "binding": "INBOX", "id": "ca0a12b57a8a407fb1b2ccc00c11e79f" },
+    { "binding": "ALERTS", "id": "a7e67bd144d944f0942788976607bea8" }
+  ]
+}
