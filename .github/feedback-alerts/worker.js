@@ -1,24 +1,29 @@
-// Scheduled only. Read the keys, never the contents of a feedback submission.
+// Scheduled only. Only read new submissions made with the email notice.
 const day = 86400000;
 const stateKey = 'sent-v1';
 const inbox = 'https://dash.cloudflare.com/?to=/:account/workers/kv/namespaces';
 
 async function feedbackKeys(store, date) {
   const prefix = 'feedback:' + new Date(date).toISOString().slice(0, 10) + 'T';
-  const names = [];
+  const keys = [];
   let cursor;
   do {
     const page = await store.list({ prefix, cursor });
-    for (const { name } of page.keys) {
+    for (const { name, metadata } of page.keys) {
       if (/^feedback:\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z:[a-f0-9-]{36}$/.test(name)) {
-        names.push(name);
+        keys.push([name, metadata?.notice === 'email-v1']);
       }
     }
     if (page.list_complete) break;
     cursor = page.cursor;
     if (!cursor) throw new Error('Missing feedback cursor');
   } while (cursor);
-  return names;
+  return keys;
+}
+
+function localTime(key) {
+  const time = Date.parse(key.slice(9, 33));
+  return new Date(time + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ');
 }
 
 export default {
@@ -31,27 +36,40 @@ export default {
     ]);
     const since = new Date(scheduledTime - day).toISOString();
     const sent = new Set((previous ?? []).filter(name => name.slice(9, 33) >= since));
-    const pending = [...new Set([...yesterday, ...today])]
-      .filter(name => name.slice(9, 33) >= since && !sent.has(name)).sort();
+    const notices = new Map([...yesterday, ...today]);
+    const pending = [...notices.keys()]
+      .filter(name => name.slice(9, 33) >= since && !sent.has(name)).sort().slice(0, 50);
     if (!pending.length) return;
 
-    const last = Date.parse(pending.at(-1).slice(9, 33));
-    const localTime = new Date(last + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ');
+    const allowed = pending.filter(name => notices.get(name));
+    const records = allowed.length ? await env.INBOX.get(allowed, 'json') : new Map();
+    const included = [];
+    const sections = [];
+    for (const name of pending) {
+      if (!notices.get(name)) {
+        sections.push(localTime(name) + ' · 이전 화면에서 접수된 의견은 보관함에서 확인해 주세요.');
+      } else {
+        const record = records.get(name);
+        // Listing may see a new key before its value is available. Retry on the next tick.
+        if (!record || record.createdAt !== name.slice(9, 33) ||
+            !['개선 제안', '오류 제보', '좋았어요'].includes(record.topic) ||
+            typeof record.message !== 'string' || !record.message.trim() || record.message.length > 180) continue;
+        const body = record.message.replace(/\r\n?/g, '\n').split('\n').map(line => '│ ' + line).join('\n');
+        sections.push(record.topic + ' · ' + localTime(name) + '\n' + body);
+      }
+      included.push(name);
+    }
+    if (!included.length) return;
     await env.MAIL.send({
       from: { name: '이모티콘 사진관', email: 'feedback@emoticonphoto.com' },
       to: env.OWNER_EMAIL,
-      subject: '[이모티콘 사진관] 새 피드백 ' + pending.length + '건이 도착했어요',
+      subject: '[이모티콘 사진관] 새 피드백 ' + included.length + '건 · ' + localTime(included.at(-1)),
       text: [
-        '새 피드백이 ' + pending.length + '건 있어요.',
-        '마지막 접수 시각은 ' + localTime + ' (한국 시간)입니다.',
-        '',
-        '아래 링크에서 Cloudflare에 로그인한 뒤 photo-feedback을 열어 주세요.',
-        inbox,
-        '',
-        '개인정보 보호를 위해 작성한 글은 알림에 포함하지 않아요.'
-      ].join('\n')
+        ...sections,
+        '접수 시각은 한국 시간 기준입니다.\n비공개 보관함 · photo-feedback\n' + inbox
+      ].join('\n\n')
     });
-    for (const name of pending) sent.add(name);
+    for (const name of included) sent.add(name);
     await env.ALERTS.put(stateKey, JSON.stringify([...sent]), { expirationTtl: 2 * 86400 });
   }
 };

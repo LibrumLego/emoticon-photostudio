@@ -16,9 +16,9 @@ test('운영 피드백은 미리보기·개발 보관함과 분리해요', () =>
 });
 
 function submit({ origin = home, host = home, ip = '192.0.2.1', method = 'POST',
-  type = 'application/json', path = '/api/feedback', data = example, raw, put } = {}) {
+  type = 'application/json', path = '/api/feedback', data = example, raw, put, notice = '' } = {}) {
   const request = new Request(host + path, {
-    method, headers: { Origin: origin, 'Content-Type': type, 'CF-Connecting-IP': ip },
+    method, headers: { Origin: origin, 'Content-Type': type, 'CF-Connecting-IP': ip, 'X-Feedback-Notice': notice },
     body: method === 'POST' ? raw ?? JSON.stringify(data) : undefined
   });
   return onRequest({ request, env: { FEEDBACK: { put } } });
@@ -32,6 +32,16 @@ test('피드백 전용 경로만 함수로 연결하고 공개 조회를 막아�
     assert.equal(res.status, 405);
     assert.equal(res.headers.get('Allow'), 'POST');
     assert.equal(res.headers.get('Cache-Control'), 'no-store');
+  }
+});
+
+test('메일 안내를 포함한 버전만 발송 대상으로 표시해요', async () => {
+  for (const notice of ['email-v1', '', 'unknown']) {
+    const writes = [];
+    const res = await submit({ notice, ip: '192.0.2.5', put: (...args) => writes.push(args) });
+    assert.equal(res.status, 201);
+    assert.deepEqual(writes[0][2].metadata, notice === 'email-v1' ? { notice } : undefined);
+    assert.equal(writes[0][2].expirationTtl, 90 * 86400);
   }
 });
 

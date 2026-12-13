@@ -68,10 +68,15 @@ export async function onRequest({ request, env }) {
   if (await tooFrequent(request.headers.get('CF-Connecting-IP'))) return reply(429);
 
   const createdAt = new Date().toISOString();
+  // Older open tabs and offline copies only showed the original KV notice.
+  const options = { expirationTtl: retention };
+  if (request.headers.get('X-Feedback-Notice') === 'email-v1') {
+    options.metadata = { notice: 'email-v1' };
+  }
   try {
     await env.FEEDBACK.put('feedback:' + createdAt + ':' + crypto.randomUUID(),
       JSON.stringify({ createdAt, topic: data.topic, message: data.message.trim() }),
-      { expirationTtl: retention });
+      options);
   } catch {
     return reply(503);
   }
