@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hAxJ2AoiWpaAMTt/dQij77HNFoFEXhrjL2sK59Gk/2Q='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a//8YVoPJGP7U+O0gZxdGEje65Bzj0e21ooc0CAyaJg='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -1873,6 +1873,7 @@ const feedbackPrompt = (() => {
   const kinds = box.querySelector('.letter-kinds');
   const title = $('#letterTitle'), intro = $('.letter-intro p');
   const heading = title.textContent, subtitle = intro.textContent;
+  let unseenReceipt = false;
   function close() {
     if (box.close) box.close();
     else box.removeAttribute('open');
@@ -1885,7 +1886,7 @@ const feedbackPrompt = (() => {
   };
   document.querySelectorAll('[data-letter]').forEach(button => {
     button.onclick = () => {
-      if (box.classList.contains('sent')) {
+      if (box.classList.contains('sent') && !unseenReceipt) {
         box.classList.remove('sent');
         title.textContent = heading;
         intro.textContent = subtitle;
@@ -1896,6 +1897,7 @@ const feedbackPrompt = (() => {
       opener.focus({ preventScroll:true });
       if (box.showModal) box.showModal();
       else box.setAttribute('open', '');
+      unseenReceipt = false;
       box.scrollTop = 0;
     };
   });
@@ -1940,6 +1942,7 @@ const feedbackPrompt = (() => {
         body.oninput();
         kinds.querySelector('input').checked = true;
         kinds.onchange();
+        unseenReceipt = !box.hasAttribute('open');
         box.classList.add('sent');
         title.textContent = '피드백을 받았어요!';
         intro.textContent = '시간 내어 의견을 남겨 주셔서 고마워요.';
