@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A99ru154RnnQEXDtl8IuCVmdPzMowSmFQXzYlrvZ/ps='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PW6HJiVqUM27NLGMCoB9ynSUSxWfxbtSvCV0vbVj+gs='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -312,7 +312,7 @@ body.dragging #veil{display:grid}
 .empty-tab{padding:48px 24px;text-align:center;color:var(--ink-2)}
 .empty-tab .btn{margin-top:14px}
 .empty-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.print.fhide{visibility:hidden}
+.print.fhide{display:none}
 .filter-empty{padding:28px 16px;text-align:center;margin:0}
 .seo-ref{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;margin-top:18px}
 .seo-ref .card{padding:24px;min-width:0}
@@ -445,7 +445,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
 .empty-tab .muted{display:block;margin-top:5px;font-size:14px}
 .empty-acts .btn{padding:11px 16px}
 #phones .empty-tab{background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:var(--shadow)}
-#v-look:has(#lookEmpty .mascot) #skin1,#v-themes:has(#phones .mascot) :is(.scene,#skin2){display:none}
+#v-look:has(#lookEmpty .mascot) :is(#skin1,.jump-pairs),#v-themes:has(#phones .mascot) :is(.scene,#skin2,.emo-picker,.gallery-hint){display:none}
 @media(max-width:1180px){
   .back-board{display:inline-flex;align-items:center;gap:4px;color:var(--accent);background:none;border:0;font-weight:700;cursor:pointer;margin-top:14px;padding:8px}
 }
@@ -492,7 +492,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
 }
 
 @media print{
-  .top,.landing,.hero-bg,.pause,.result-actions,.receipt-toggle,.back-board,.tabs,.kinds,footer,#v-themes,.skin-slot,.board-head .toggle,.filter-empty,.seo-ref{display:none !important}
+  .top,.landing,.hero-bg,.pause,.result-actions,.receipt-toggle,.back-board,.tabs,.kinds,footer,#v-themes,.skin-slot,.board-head .toggle,.filter-empty,.seo-ref,.return-look,.jump-pairs,.jump-top,.emo-picker,.gallery-hint,.kind-dialog,.receipt-quick{display:none !important}
   body,html{background:#fff}
   .view{display:block !important}
   #v-look{break-before:page}
@@ -505,7 +505,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
   .rail,.inspector,.panel,.pair,.print{break-inside:avoid}
   .receipt .row{padding:6px 0}
   .prints{--cols:6 !important;display:grid !important}
-  .prints .print.fhide{visibility:visible !important}
+  .prints .print.fhide{display:block !important;visibility:visible !important}
   .board-head,.panel > h2{break-after:avoid}
   /* 결과가 나타나는 중에 인쇄해도 모든 칸이 다 찍히게 해요. 다크모드 띠·말풍선 색은 배경 인쇄가 꺼져 있어도 남겨요 */
   .print.dev .face{animation:none !important}
@@ -849,7 +849,7 @@ html:not(.jsio) .dm .cur{display:none}
   .detail-drawer .title{margin-bottom:10px}
   .detail-drawer .now{padding:10px 12px;margin-bottom:10px}
   .detail-drawer .sheet-row{justify-content:center;padding:8px;gap:8px}
-  .detail-drawer .back-board{display:none}
+  .detail-drawer .back-board,.detail-drawer .return-look{display:none}
   .detail-drawer .facts{margin-top:6px}
   .detail-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .detail-nav button,.gallery-nav button{min-height:44px;min-width:44px;display:inline-flex;gap:4px;align-items:center;justify-content:center;background:#e4f3eb;border:none;color:#175541;border-radius:11px;cursor:pointer;font-weight:700}
@@ -878,7 +878,7 @@ html:not(.jsio) .dm .cur{display:none}
   .gallery-nav select{flex:1;min-width:0;border:1px solid #9cbcaf;border-radius:11px;background:var(--paper);color:var(--ink);padding:8px;font:inherit;font-size:16px;font-weight:650;min-height:44px}
   .gallery-nav output{font-size:14px;font-variant-numeric:tabular-nums}
   #phones:has(.phone){display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:3px 5px 10px;scroll-padding:5px;gap:12px;scrollbar-width:thin;scrollbar-color:#8cb7a7 transparent}
-  .phone{flex:0 0 100%;min-width:0;scroll-snap-align:start;box-shadow:3px 3px 0 var(--ink)}
+  .phone{flex:0 0 92%;min-width:0;scroll-snap-align:start;box-shadow:3px 3px 0 var(--ink)}
   .phone .name{font-size:16px}
   .room{min-height:290px;gap:10px}
   .bub{font-size:14px}
@@ -982,6 +982,82 @@ html:has(#letter[open]){overflow:hidden}
 body:has(dialog[open]) #afterCheck{display:none}
 @media(max-width:360px){#afterCheck{gap:7px}#afterCheck strong{font-size:14px}}
 @media print{#letter,.letter-call,#afterCheck{display:none!important}}
+/* 검사 편의성 개선: 요약 카드, 수정 전후 비교, 종류 전환 안내, 복귀·바로가기, 대화 이모티콘 선택 */
+.summary-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin:0 0 14px}
+.sum-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--sky-deep);background:var(--sky);color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s var(--ease),border-color .15s,box-shadow .15s}
+.sum-card:hover{transform:translateY(-1px);border-color:var(--accent)}
+.sum-card.pass{background:var(--pass-bg);border-color:#b7dfc7}
+.sum-card.retake{background:var(--retake-bg);border-color:#f2bcb5}
+.sum-card.note{background:var(--note-bg);border-color:#b8d7e8}
+.sum-card.chg{background:var(--changed-bg);border-color:#b5cef5}
+.sum-card.muted-card{background:#f5f8f6;border-color:#dbe6df}
+.sum-card .sum-k{font-size:12px;font-weight:700;color:var(--ink-2)}
+.sum-card .sum-v{font-size:20px;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--navy);line-height:1.2}
+.sum-card.pass .sum-v{color:var(--pass)}
+.sum-card.retake .sum-v{color:var(--retake)}
+.sum-card.note .sum-v{color:var(--note)}
+.sum-card.chg .sum-v{color:var(--changed)}
+.sum-card .sum-s{font-size:11px;color:var(--ink-2)}
+.receipt-quick{display:none;margin:6px 0 0;padding:7px 10px;border-radius:10px;background:var(--sky);font-size:13px;line-height:1.45;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.receipt-quick b{color:var(--navy)}
+.receipt-quick b.bad{color:var(--retake)}
+.receipt-quick b.ok{color:var(--pass)}
+@media screen and (max-width:760px){
+  .rail:has(.receipt-toggle[aria-expanded=false]) .receipt-quick:not([hidden]){display:block}
+  .summary-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+  .sum-card{padding:8px 9px}
+  .sum-card .sum-v{font-size:17px}
+  .sum-card .sum-s{font-size:10.5px}
+}
+.diff-box{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:var(--changed-bg);border:1px solid #bfd4f5;font-size:13px;color:var(--ink)}
+.diff-box h3{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--changed);display:flex;align-items:center;gap:5px}
+.diff-box ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.diff-box li{display:flex;align-items:baseline;gap:6px;line-height:1.45;font-variant-numeric:tabular-nums}
+.diff-tag{flex:none;font-size:11px;font-weight:750;padding:1px 6px;border-radius:6px;background:#fff;color:var(--changed)}
+.diff-tag.ok{background:var(--pass-bg);color:var(--pass)}
+.diff-tag.bad{background:var(--retake-bg);color:var(--retake)}
+.return-look{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:12px;padding:9px 12px;border-radius:11px;border:1.5px solid var(--accent);background:#e3f6ed;color:#0b5d46;font-size:13px;font-weight:750;cursor:pointer}
+.return-look:hover{background:#d0efe1}
+.return-look svg{width:16px;height:16px;transform:rotate(180deg)}
+.detail-nav .return-look-btn{background:#fff0c5;color:#5e4108;border:1px solid #e6c675;flex:1.35;font-size:13px;padding:0 6px}
+.detail-nav .return-look-btn[hidden]{display:none}
+.detail-nav .return-look-btn svg{width:15px;height:15px;transform:rotate(180deg)}
+#pairPanel{scroll-margin-top:112px}
+.jump-pairs{margin-left:auto;gap:5px;white-space:nowrap}
+.jump-pairs svg{width:15px;height:15px;transform:rotate(90deg)}
+.jump-top{margin-left:auto;border:1px solid var(--sky-deep);background:var(--sky);color:var(--navy);border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.jump-top:hover{border-color:var(--accent);color:var(--accent)}
+.pair.pair-flash{animation:pairFlash 1.4s var(--ease)}
+@keyframes pairFlash{0%,35%{box-shadow:0 0 0 3px var(--accent);background:#e3f6ed}100%{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.pair.pair-flash{animation:none;box-shadow:0 0 0 2px var(--accent)}}
+.emo-picker{margin:0 0 19px;padding:14px 18px}
+.emo-picker-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.emo-picker-head strong{font-size:15px;color:var(--ink)}
+.emo-picker-head .muted{font-size:13px}
+.emo-picker-head button{margin-left:auto;border:1px solid var(--sky-deep);background:var(--sky);color:var(--navy);border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.emo-picker-head button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.emo-pick-list{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 6px;scrollbar-width:thin;scrollbar-color:#9bc0b1 transparent}
+.emo-pick{flex:none;position:relative;width:54px;height:54px;padding:5px;border-radius:11px;border:1.5px solid #d5e2db;background:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .12s var(--ease),border-color .12s}
+.emo-pick:hover{border-color:var(--accent);transform:translateY(-1px)}
+.emo-pick[aria-pressed=true]{border-color:var(--accent);background:#e3f6ed;box-shadow:0 0 0 2px var(--accent)}
+.emo-pick img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.emo-pick span{position:absolute;top:2px;left:3px;font-size:10px;font-weight:750;color:var(--ink-2);background:#fffef8e0;border-radius:4px;padding:0 3px;line-height:1.3;font-variant-numeric:tabular-nums}
+.gallery-hint{display:none;margin:0 0 8px;font-size:12.5px;color:var(--sky-ink);text-align:center}
+@media screen and (max-width:760px){
+  .jump-pairs{width:100%;justify-content:center;min-height:42px;margin-top:4px}
+  .emo-picker{padding:12px 13px;margin-bottom:14px}
+  .emo-pick{width:50px;height:50px}
+  #v-themes:has(.phone) .gallery-hint{display:block}
+}
+html:has(#kindDialog[open]){overflow:hidden}
+.kind-dialog{width:min(420px,calc(100% - 28px));max-width:none;padding:22px 22px 18px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);word-break:keep-all}
+.kind-dialog::backdrop{background:#142d28a6}
+.kind-dialog h2{margin:0 0 8px;font-size:20px;letter-spacing:-.04em;color:var(--navy)}
+.kind-dialog p{margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.kind-dialog-acts{display:grid;gap:8px}
+.kind-dialog-acts .btn{width:100%;justify-content:center;min-height:46px}
+.kind-dialog-cancel{border:0;background:none;color:var(--ink-2);font-size:14px;font-weight:700;padding:8px;min-height:42px;cursor:pointer;border-radius:10px}
+.kind-dialog-cancel:hover{background:#eff5ee;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1202,6 +1278,7 @@ body:has(dialog[open]) #afterCheck{display:none}
           <h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 12h6"/></svg>접수증</h2>
           <button class="receipt-toggle" aria-expanded="false" aria-controls="receiptBody" aria-label="접수증 세부 내역"></button>
         </div>
+        <p class="receipt-quick" id="receiptQuick" hidden></p>
         <div class="kinds" id="kinds1" role="group" aria-label="이모티콘 종류"></div>
         <div class="receipt-body" id="receiptBody">
           <details class="guide" id="guide"></details>
@@ -1229,6 +1306,7 @@ body:has(dialog[open]) #afterCheck{display:none}
           <label class="toggle"><input type="checkbox" id="onlyBad"> 표시가 있는 칸만</label>
         </div>
         <p class="board-status" id="boardStatus"></p>
+        <div class="summary-strip" id="summaryStrip" aria-label="검사 결과 요약"></div>
         <p class="muted filter-empty" id="filterEmpty" hidden>표시가 있는 칸이 없어요.</p>
         <div class="prints" id="prints"></div>
         <p class="muted checker-note">바둑판 무늬는 투명한 부분이에요. 흰색이나 다른 색으로 칠한 배경은 무늬를 가려서 바로 보여요.</p>
@@ -1241,8 +1319,19 @@ body:has(dialog[open]) #afterCheck{display:none}
     <dialog id="detailDrawer" class="detail-drawer" aria-label="칸 상세 보기">
       <div class="detail-nav">
         <button id="prevCell" class="dir-prev"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>이전</button>
+        <button id="backLookDrawer" class="return-look-btn" hidden><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span>비슷한 짝</span></button>
         <button id="closeCell" class="back-board" autofocus>목록으로</button>
         <button id="nextCell">다음<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </dialog>
+
+    <dialog id="kindDialog" class="kind-dialog" aria-labelledby="kindDialogTitle">
+      <h2 id="kindDialogTitle">이모티콘 종류를 바꿀까요?</h2>
+      <p id="kindDialogDesc"></p>
+      <div class="kind-dialog-acts">
+        <button type="button" class="btn btn-main" id="kindRecheck"></button>
+        <button type="button" class="btn btn-line" id="kindToIntake">첫 화면에서 새로 올리기</button>
+        <button type="button" class="kind-dialog-cancel" id="kindCancel">지금 결과 계속 보기</button>
       </div>
     </dialog>
     <div class="landing" id="landing">
@@ -1474,7 +1563,11 @@ body:has(dialog[open]) #afterCheck{display:none}
 
   <!-- 실제 크기·비슷한 짝 -->
   <section class="view" id="v-look">
-    <div class="page-head"><h2><svg aria-hidden="true"><use href="#face-kitten"/></svg><span>실제 크기</span></h2><p>그림을 누르면 해당 칸의 검사 결과를 볼 수 있어요.</p></div>
+    <div class="page-head">
+      <h2><svg aria-hidden="true"><use href="#face-kitten"/></svg><span>실제 크기</span></h2>
+      <p>그림을 누르면 해당 칸의 검사 결과를 볼 수 있어요.</p>
+      <button type="button" class="btn btn-line btn-s jump-pairs" id="jumpPairs" hidden>비슷한 짝 TOP 8 바로가기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
     <div class="card panel strip-wrap">
       <div id="skin1" class="skin-slot"></div>
       <div id="lookEmpty"></div>
@@ -1485,7 +1578,7 @@ body:has(dialog[open]) #afterCheck{display:none}
       </div>
     </div>
     <div class="card panel" id="pairPanel">
-      <h2>작게 볼 때 비슷한 그림 TOP 8 <span class="chip note">참고</span></h2>
+      <h2 tabindex="-1">작게 볼 때 비슷한 그림 TOP 8 <span class="chip note">참고</span><button type="button" class="jump-top" id="jumpTop">↑ 실제 크기</button></h2>
       <p class="muted" id="pairDesc"></p>
       <div class="pairs" id="pairs"></div>
     </div>
@@ -1498,6 +1591,14 @@ body:has(dialog[open]) #afterCheck{display:none}
       <strong>대화 상황</strong>
       <div class="kinds" id="scenes" role="group" aria-label="대화 상황"></div>
     </div>
+    <div class="card emo-picker" id="emoPicker" hidden>
+      <div class="emo-picker-head">
+        <strong>대화에 넣을 이모티콘</strong>
+        <span class="muted" id="emoPickStatus">자동 선택</span>
+        <button type="button" id="emoPickAuto" aria-pressed="true">자동 선택</button>
+      </div>
+      <div class="emo-pick-list" id="emoPickList" role="group" aria-label="대화에 넣을 이모티콘 선택"></div>
+    </div>
     <div id="skin2" class="skin-slot"></div>
     <div class="gallery-nav">
       <button id="prevRoom" class="dir-prev" aria-label="이전 테마"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -1505,6 +1606,7 @@ body:has(dialog[open]) #afterCheck{display:none}
       <output id="galleryCount" aria-live="off"></output>
       <button id="nextRoom" aria-label="다음 테마"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
+    <p class="gallery-hint" id="galleryHint">좌우로 밀거나 화살표로 테마를 넘겨 보세요. 카드를 누르면 내 대화방에 적용돼요.</p>
     <div class="phones" id="phones"></div>
   </section>
 </main>
@@ -1604,13 +1706,16 @@ let requestId = 0;
 function beginRequest() {
   feedbackPrompt.reset();
   if (drawer.open) drawer.close();
+  if ($('#kindDialog')?.open) $('#kindDialog').close();
   loading = false;
   refreshTab();
   return ++requestId;
 }
 let kind = 'mini';
 const K = () => KINDS[kind];
-let items = [], itemsVer = 0, selected = 0, isSample = false, isSheet = false, lastHashes = null;
+let items = [], itemsVer = 0, selected = 0, isSample = false, isSheet = false, lastSnapshots = null, customEmo = null;
+const tabScroll = { check: 0, look: 0, themes: 0 };
+let activeTab = 'check', lookReturn = null, returningToLook = false, pendingKind = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const kbText = kb => kb >= 1024 ? (kb / 1024).toFixed(2) + 'MB' : kb.toFixed(1) + 'KB';
@@ -1679,13 +1784,19 @@ $('.tabs').onkeydown = e => {
   const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabBtns.length - 1 }[e.key]; if (n === undefined) return;
   e.preventDefault(); const b = tabBtns[(n + tabBtns.length) % tabBtns.length]; go(b.dataset.view); b.focus();
 };
-function go(v) {
+function go(v, opts = {}) {
+  if (v !== activeTab) tabScroll[activeTab] = window.scrollY;
+  activeTab = v;
+  if (v === 'look') lookReturn = null;
   tabBtns.forEach(x => { x.setAttribute('aria-selected', x.dataset.view === v); x.tabIndex = x.dataset.view === v ? 0 : -1; });
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  if (v === 'check' && items.length && !lookReturn && $('#inspector .return-look')) drawInspector();
   if (v === 'look') drawLook();
   if (v === 'themes') drawThemes();
   if (v === 'look' || v === 'themes') trackOnce('tab:' + v, 'tab', { tab: v });
-  scrollTo({ top: 0 });
+  if (opts.top) scrollTo({ top: 0 });
+  else if (opts.scrollY !== undefined) scrollTo({ top: opts.scrollY });
+  else if (!opts.keepScroll) scrollTo({ top: tabScroll[v] || 0 });
 }
 
 /* ===== 종류 ===== */
@@ -1726,11 +1837,77 @@ function refreshTab() {
   if (on === 'v-look') drawLook();
   if (on === 'v-themes') drawThemes();
 }
+const kindDialog = $('#kindDialog');
+function closeKindDialog() {
+  pendingKind = null;
+  if (kindDialog.close) kindDialog.close();
+  else kindDialog.removeAttribute('open');
+}
+function askKindSwitch(nextKind) {
+  pendingKind = nextKind;
+  const next = KINDS[nextKind], cur = K();
+  $('#kindDialogTitle').textContent = `「${next.name}」으로 바꿀까요?`;
+  if (isSample) {
+    $('#kindDialogDesc').textContent = `지금 보고 있는 ${cur.name} 예시 결과(${items.length}칸)가 열려 있어요. 새 종류의 예시를 바로 보거나 첫 화면으로 이동할 수 있어요.`;
+    $('#kindRecheck').textContent = `${next.name} 예시 바로 보기`;
+  } else {
+    $('#kindDialogDesc').textContent = `지금 올려 둔 ${cur.name} 검사 결과(${items.length}칸)가 그대로 있어요. 현재 파일을 ${next.name} 규격으로 다시 검사하거나, 첫 화면에서 새로 올릴 수 있어요.`;
+    $('#kindRecheck').textContent = `현재 파일로 ${next.name} 다시 검사`;
+  }
+  if (kindDialog.showModal) kindDialog.showModal();
+  else kindDialog.setAttribute('open', '');
+}
+function recheckAsKind(nextKind) {
+  if (!items.length || !Object.hasOwn(KINDS, nextKind)) return;
+  kind = nextKind;
+  lastSnapshots = null;
+  customEmo = null;
+  lookReturn = null;
+  tabScroll.check = tabScroll.look = tabScroll.themes = 0;
+  drawKinds(false);
+  itemsVer++;
+  items.forEach((it, i) => {
+    it.no = i + 1;
+    it.problems = inspect(it);
+    it.bad = VIOLATION.filter(k => it.problems[k]);
+    it.note = NOTE.filter(k => it.problems[k]);
+    it.changed = false;
+    it.diff = null;
+  });
+  switchNote = `올려 둔 ${items.length}칸을 「${K().name}」 규격으로 다시 검사했어요.`;
+  const firstBad = items.findIndex(it => it.bad.length), firstNote = items.findIndex(it => it.note.length);
+  selected = firstBad >= 0 ? firstBad : firstNote >= 0 ? firstNote : 0;
+  $('.receipt-toggle').setAttribute('aria-expanded', 'false');
+  $('#kindNote').hidden = !switchNote; $('#kindNote').textContent = switchNote;
+  drawReceipt(); drawPrints(false); drawInspector(); refreshTab();
+  scrollTo({ top: 0 });
+}
+$('#kindRecheck').onclick = () => {
+  const next = pendingKind;
+  closeKindDialog();
+  if (!next) return;
+  if (isSample) { kind = next; lastSnapshots = null; drawKinds(false); loadSample(); }
+  else recheckAsKind(next);
+};
+$('#kindToIntake').onclick = () => {
+  const next = pendingKind;
+  closeKindDialog();
+  if (!next) return;
+  kind = next; lastSnapshots = null; drawKinds(); showIntake();
+  scrollTo({ top: 0 });
+  $('#kinds0 [aria-pressed="true"]')?.focus({ preventScroll: true });
+};
+$('#kindCancel').onclick = closeKindDialog;
+kindDialog.addEventListener('click', e => { if (e.target === kindDialog) closeKindDialog(); });
 document.addEventListener('click', e => {
   const kb = e.target.closest('[data-k]');
   if (kb && kb.dataset.k !== kind) {
     const fromReceipt = kb.closest('#kinds1');
-    kind = kb.dataset.k; lastHashes = null; drawKinds(); showIntake();
+    if (fromReceipt && items.length) {
+      askKindSwitch(kb.dataset.k);
+      return;
+    }
+    kind = kb.dataset.k; lastSnapshots = null; drawKinds(); showIntake();
     if (fromReceipt) {
       scrollTo({ top: 0 });
       $('#kinds0 [aria-pressed="true"]').focus({ preventScroll: true });
@@ -1758,6 +1935,10 @@ $('.receipt-toggle').onclick = e => {
   b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
 };
 $('#inspector').addEventListener('click', e => {
+  if (e.target.closest('[data-return-look]')) {
+    returnToLook();
+    return;
+  }
   if (e.target.closest('.back-board')) {
     const target = $('#prints .print[aria-pressed="true"]:not(.fhide)') || $('#onlyBad');
     target.focus({ preventScroll: true });
@@ -1973,6 +2154,8 @@ function showIntake() {
   ++requestId; loading = false; itemsVer++;
   items.forEach(it => it.src?.startsWith('blob:') && URL.revokeObjectURL(it.src));
   items = []; isSample = false; isSheet = false; switchNote = '';
+  customEmo = null; lookReturn = null;
+  tabScroll.check = tabScroll.look = tabScroll.themes = 0;
   $('#intake').hidden = false; $('#desk').hidden = true; $('#zipBtn').hidden = true; showErr('');
   if (!$('#demo').hasChildNodes()) drawDemo();
   refreshTab();
@@ -1982,7 +2165,7 @@ function showErr(m) {
   const deskOn = !$('#desk').hidden;
   $('#err').textContent = m || ''; $('#err').hidden = !m || deskOn;
   $('#errDesk').textContent = m || ''; $('#errDesk').hidden = !m || !deskOn;
-  if (m && !$('#v-check').classList.contains('on')) go('check');
+  if (m && !$('#v-check').classList.contains('on')) go('check', { top: true });
 }
 
 /* ===== 불러오기 ===== */
@@ -2100,7 +2283,7 @@ ${kindLabel(K())}은 ${specText(K())}이어야 해요.`;
     if (!complete)
       pending.forEach(it => it.src && URL.revokeObjectURL(it.src));
   }
-  if (target !== kind) { kind = target; lastHashes = null; drawKinds(); }
+  if (target !== kind) { kind = target; lastSnapshots = null; drawKinds(); }
   const prev = items;
   items = pending; isSample = sample; isSheet = !!(sh && !sample); switchNote = note;
   done(prev, up);
@@ -2335,20 +2518,57 @@ function thumbOf(it) {
 }
 const hashOf = it => { const v = thumbOf(it); let h = 0; for (let i = 0; i < v.length; i += 3) h = (h * 31 + (v[i] >> 3)) | 0; return h; };
 
+const snapOf = (it, hash) => ({ hash, label: it.label, w: it.w, h: it.h, kb: it.kb, type: it.type, frames: it.frames || 1, animated: !!it.animated, bad: [...it.bad], note: [...it.note] });
+function diffOf(it, hash, prev) {
+  if (!prev) return null;
+  const pixelChanged = hash !== prev.hash;
+  const fixedBad = prev.bad.filter(k => !it.bad.includes(k));
+  const newBad = it.bad.filter(k => !prev.bad.includes(k));
+  const fixedNote = prev.note.filter(k => !it.note.includes(k));
+  const newNote = it.note.filter(k => !prev.note.includes(k));
+  const kbChanged = Math.abs(it.kb - prev.kb) >= 0.1;
+  const sizeChanged = prev.w !== it.w || prev.h !== it.h;
+  const framesChanged = (prev.frames || 1) !== (it.frames || 1);
+  if (!pixelChanged && !fixedBad.length && !newBad.length && !fixedNote.length && !newNote.length && !kbChanged && !sizeChanged && !framesChanged) return null;
+  return {
+    pixelChanged, fixedBad, newBad, fixedNote, newNote,
+    kb: kbChanged ? [prev.kb, it.kb] : null,
+    size: sizeChanged ? [`${prev.w}×${prev.h}px`, `${it.w}×${it.h}px`] : null,
+    frames: framesChanged ? [prev.frames || 1, it.frames || 1] : null,
+  };
+}
+
 function done(prev, up) {
   loading = false; itemsVer++;
+  customEmo = null; lookReturn = null;
+  tabScroll.check = tabScroll.look = tabScroll.themes = 0;
   if (up) track('upload', { kind, files: fileBand(up.n), sheet: up.sheet, switched: !!switchNote });
   items.forEach((it, i) => { it.no = i + 1; it.problems = inspect(it); it.bad = VIOLATION.filter(k => it.problems[k]); it.note = NOTE.filter(k => it.problems[k]); });
-  // 같은 종류·같은 개수를 다시 맡기면, 바뀐 칸에 표시를 남겨요
+  // 같은 종류로 다시 맡기면(같은 개수 또는 같은 파일명), 바뀐 칸과 개선 내용을 비교해요
   const hashes = items.map(hashOf);
-  if (lastHashes && lastHashes.length === items.length && !isSample) items.forEach((it, i) => it.changed = hashes[i] !== lastHashes[i]);
-  lastHashes = isSample ? null : hashes;
+  if (lastSnapshots && !isSample) {
+    let byLabel = null;
+    if (lastSnapshots.length !== items.length && !isSheet) {
+      byLabel = new Map();
+      const dup = new Set();
+      for (const s of lastSnapshots) {
+        if (byLabel.has(s.label)) { byLabel.delete(s.label); dup.add(s.label); }
+        else if (!dup.has(s.label)) byLabel.set(s.label, s);
+      }
+    }
+    items.forEach((it, i) => {
+      const prevSnap = lastSnapshots.length === items.length ? lastSnapshots[i] : byLabel?.get(it.label);
+      it.diff = diffOf(it, hashes[i], prevSnap);
+      it.changed = !!it.diff;
+    });
+  }
+  lastSnapshots = isSample ? null : items.map((it, i) => snapOf(it, hashes[i]));
   // 처음 선택: 첫 위반 칸 → 없으면 첫 참고 칸 → 없으면 1번
   const firstBad = items.findIndex(it => it.bad.length), firstNote = items.findIndex(it => it.note.length);
   selected = firstBad >= 0 ? firstBad : firstNote >= 0 ? firstNote : 0;
   $('#intake').hidden = true; $('#desk').hidden = false;
   $('#sampleNote').hidden = !isSample;
-  $('.receipt-toggle').setAttribute('aria-expanded', setIssues().length > 0);
+  $('.receipt-toggle').setAttribute('aria-expanded', 'false');
   $('#kindNote').hidden = !switchNote; $('#kindNote').textContent = switchNote;
   $('#zipBtn').hidden = !(isSheet && items.some(it => it.blob));
   drawReceipt(); drawPrints(true); drawInspector(); refreshTab();
@@ -2393,6 +2613,21 @@ function drawReceipt() {
   ];
   $('#receipt').innerHTML = `<div class="rgroup"><h3>규격</h3>${rules.map(([t, ok, v, sub]) => row(t, ok ? 'ok' : 'no', v, sub)).join('')}</div>`
     + `<div class="rgroup"><h3>보기 점검(참고)</h3>${notes.map(([t, c, v, sub]) => row(t, c ? 'note' : 'ok', v, sub)).join('')}</div>`;
+  const quick = $('#receiptQuick');
+  if (quick) {
+    const badCells = items.filter(it => it.bad.length).length;
+    const noteCells = items.filter(it => it.note.length).length;
+    const issues = setIssues();
+    const parts = [];
+    if (badCells) parts.push(`<b class="bad">수정 필요 ${badCells}칸</b>`);
+    else if (!issues.length) parts.push(`<b class="ok">안내서 규격 통과</b>`);
+    else parts.push(`<b class="ok">칸 규격 통과</b>`);
+    if (noteCells) parts.push(`참고 ${noteCells}칸`);
+    if (issues.length) parts.push(`<b class="bad">${esc(issues[0])}</b>`);
+    else parts.push(`${items.length}/${k.need}칸`);
+    quick.innerHTML = parts.join(' · ');
+    quick.hidden = false;
+  }
 }
 
 function printMarks(it) {
@@ -2422,6 +2657,8 @@ function drawPrints(develop) {
   box.classList.toggle('night', $('#night').checked);
   const only = $('#onlyBad').checked;
   const bad = items.filter(it => it.bad.length).length, noted = items.filter(it => it.note.length).length;
+  const pass = items.length - bad, diffed = items.filter(it => it.diff).length;
+  const fixedTotal = items.reduce((sum, it) => sum + (it.diff?.fixedBad.length || 0), 0);
   $('#boardTitle').textContent = `전체 ${items.length}칸`;
   // 요약 칩: 칸 위반이 있으면 「손볼 칸」, 칸은 괜찮고 세트가 모자라면 세트 문제(개수 먼저), 둘 다 없을 때만 초록 「안내서 규격 통과」
   const issues = setIssues();
@@ -2433,8 +2670,14 @@ function drawPrints(develop) {
     ? '빨간 표시가 붙은 칸을 고쳐 주세요. 하나라도 있으면 통과가 아니에요' + (issues.length ? ` (그 밖에 ${issues.join(', ')})` : '')
     : issues.length ? `${items.length}칸이에요. ${issues.join(', ')}. 칸마다 규격은 지켰지만 이 조건까지 맞아야 통과예요`
     : `${items.length}칸 모두 안내서 규격(크기·용량·형식·투명 배경 등)을 지켰어요` + (noted ? ' · 하늘색 참고 표시는 규격 위반이 아니에요' : '');
+  $('#summaryStrip').innerHTML = [
+    `<button type="button" class="sum-card pass" data-sum="all"><span class="sum-k">규격 통과</span><strong class="sum-v">${pass}칸</strong><span class="sum-s">전체 ${items.length}칸 중</span></button>`,
+    `<button type="button" class="sum-card ${bad ? 'retake' : 'muted-card'}" data-sum="bad"><span class="sum-k">수정 필요</span><strong class="sum-v">${bad}칸</strong><span class="sum-s">${bad ? '누르면 바로 보기' : '위반 없음'}</span></button>`,
+    `<button type="button" class="sum-card ${noted ? 'note' : 'muted-card'}" data-sum="note"><span class="sum-k">참고</span><strong class="sum-v">${noted}칸</strong><span class="sum-s">다크·여백 보기 점검</span></button>`,
+    ...(diffed ? [`<button type="button" class="sum-card chg" data-sum="diff"><span class="sum-k">이전 대비 바뀜</span><strong class="sum-v">${diffed}칸</strong><span class="sum-s">${fixedTotal ? `위반 ${fixedTotal}건 해결` : '수정 전후 비교'}</span></button>`] : [])
+  ].join('');
   box.innerHTML = items.map((it, i) => {
-    // 「표시가 있는 칸만」: 위반·참고·바뀜이 있는 칸은 남기고 나머지는 자리만 남겨요 (인쇄에서는 CSS로 전부 보여요)
+    // 「표시가 있는 칸만」: 위반·참고·바뀜이 있는 칸만 모아서 보여 줘요 (인쇄에서는 CSS로 전부 보여요)
     const hide = only && !it.bad.length && !it.note.length && !it.changed;
     // 전체 목록은 aria-label에 있어요
     const detail = (it.bad.length ? `, 손볼 것: ${it.bad.map(b => SHORT[b]).join(', ')}` : '')
@@ -2459,7 +2702,26 @@ function moveDetail(direction) {
 function syncDrawer() {
   $('#prevCell').disabled = moveDetail(-1) < 0;
   $('#nextCell').disabled = moveDetail(1) < 0;
+  const bl = $('#backLookDrawer');
+  bl.hidden = !lookReturn;
+  if (lookReturn) bl.querySelector('span').textContent = lookReturn.source === 'pair' ? `짝 ${lookReturn.pairIndex + 1}위` : '실제 크기';
   $('#inspector').scrollTop = 0;
+}
+function returnToLook() {
+  const ret = lookReturn;
+  if (!ret) return;
+  lookReturn = null;
+  if (drawer.open) { returningToLook = true; drawer.close(); }
+  go('look', { scrollY: ret.scrollY });
+  if (ret.pairIndex >= 0) {
+    const card = $('#pairs')?.children[ret.pairIndex];
+    if (card) {
+      card.classList.remove('pair-flash');
+      void card.offsetWidth;
+      card.classList.add('pair-flash');
+      card.querySelector('button')?.focus({ preventScroll: true });
+    }
+  }
 }
 function stepDetail(direction) {
   const idx = moveDetail(direction);
@@ -2475,6 +2737,7 @@ function openDetail() {
 drawer.addEventListener('close', () => {
   if (drawer.open) return;
   $('#desk').append($('#inspector'));
+  if (returningToLook) { returningToLook = false; return; }
   if ($('#desk').hidden || !$('#v-check').classList.contains('on')) return;
   const cell = $('#prints .print[aria-pressed=true]:not(.fhide)') || $('#onlyBad');
   cell.focus({ preventScroll:true });
@@ -2485,6 +2748,7 @@ drawer.addEventListener('close', () => {
 $('#prevCell').onclick = () => stepDetail(-1);
 $('#nextCell').onclick = () => stepDetail(1);
 $('#closeCell').onclick = () => drawer.close();
+$('#backLookDrawer').onclick = returnToLook;
 drawer.addEventListener('keydown', e => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   e.preventDefault(); stepDetail(e.key === 'ArrowLeft' ? -1 : 1);
@@ -2543,6 +2807,28 @@ $('#onlyBad').onchange = () => {
   syncFilterEmpty();
   if (only) trackOnce('filter:only_bad', 'filter', { filter: 'only_bad' });
 };
+$('#summaryStrip').onclick = e => {
+  const b = e.target.closest('[data-sum]'); if (!b) return;
+  const mode = b.dataset.sum;
+  if (mode === 'all') {
+    if ($('#onlyBad').checked) { $('#onlyBad').checked = false; $('#onlyBad').onchange(); }
+    return;
+  }
+  const idx = mode === 'bad' ? items.findIndex(it => it.bad.length)
+    : mode === 'note' ? items.findIndex(it => it.note.length)
+    : items.findIndex(it => it.diff);
+  if (idx < 0) return;
+  if (mode === 'diff' && $('#onlyBad').checked && !items[idx].bad.length && !items[idx].note.length && !items[idx].changed) {
+    $('#onlyBad').checked = false; $('#onlyBad').onchange();
+  } else if ((mode === 'bad' || mode === 'note') && !$('#onlyBad').checked) {
+    $('#onlyBad').checked = true; $('#onlyBad').onchange();
+  }
+  selectTile(idx, false, true);
+  if (!compactView.matches) {
+    const cell = $('#prints').children[idx];
+    if (cell && !cell.classList.contains('fhide')) cell.scrollIntoView({ block: 'center' });
+  }
+};
 
 // 출력 시트 안에서만 원본(축소)을 더 작게 그려요. 접수 미리보기와 실제 크기 탭은 VIEW를 그대로 써요
 const SHEET_ORIG = { large: 100 };
@@ -2556,6 +2842,18 @@ function sheetRow(it, dark) {
   const bubble = !dark && K().inline ? `<span class="bubble">${esc(caption)} <img src="${it.src}" width="18" height="18" decoding="async" alt=""></span>` : '';
   return cells + bubble;
 }
+function diffBoxHTML(d) {
+  if (!d) return '';
+  const rows = [];
+  if (d.fixedBad.length) rows.push(`<li><span class="diff-tag ok">해결됨</span><span>${esc(d.fixedBad.map(k => SHORT[k]).join(', '))} 규격 위반이 사라졌어요</span></li>`);
+  if (d.fixedNote.length) rows.push(`<li><span class="diff-tag ok">개선됨</span><span>${esc(d.fixedNote.map(k => SHORT[k]).join(', '))} 참고 표시가 사라졌어요</span></li>`);
+  if (d.newBad.length) rows.push(`<li><span class="diff-tag bad">새 위반</span><span>${esc(d.newBad.map(k => SHORT[k]).join(', '))} 표시가 새로 생겼어요</span></li>`);
+  if (d.size) rows.push(`<li><span class="diff-tag">크기</span><span>${esc(d.size[0])} → ${esc(d.size[1])}</span></li>`);
+  if (d.kb) rows.push(`<li><span class="diff-tag">용량</span><span>${esc(kbText(d.kb[0]))} → ${esc(kbText(d.kb[1]))}</span></li>`);
+  if (d.frames) rows.push(`<li><span class="diff-tag">프레임</span><span>${d.frames[0]} → ${d.frames[1]}프레임</span></li>`);
+  if (!rows.length && d.pixelChanged) rows.push(`<li><span class="diff-tag">그림</span><span>이전 검사보다 그림 내용이 바뀌었어요</span></li>`);
+  return rows.length ? `<div class="diff-box"><h3>이전 검사와 비교</h3><ul>${rows.join('')}</ul></div>` : '';
+}
 function drawInspector() {
   const it = items[selected]; if (!it) return;
   // 맨 위 상자: 위반이 있으면 빨강 「지금 고칠 것」, 참고만 있으면 중립 「참고」, 없으면 초록
@@ -2568,9 +2866,12 @@ function drawInspector() {
     : ['손볼 곳이 없어요', '규격과 표시 모두 통과했어요.'];
   const rest = all.slice(1).map(b => `<div class="row"><span>그리고</span><span class="${it.bad.includes(b) ? 'bad' : 'note'}">${esc(sayProblem(b, it)[0])}</span></div>`).join('');
   const format = it.broken ? '' : it.type === 'webp' ? (it.animated ? ` · 움직임 · ${it.frames}프레임` : ' · 정지') : it.type === 'png' ? ' · 정지' : '';
+  const backLook = lookReturn ? `<button type="button" class="return-look" data-return-look><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>${esc(lookReturn.label)}</button>` : '';
   $('#inspector').innerHTML = `
+    ${backLook}
     <div class="title"><h2><svg class="i" aria-hidden="true"><use href="#i-focus"/></svg>${it.no}번</h2><span class="muted">${esc(it.label)}</span></div>
     <div class="now ${isBad ? 'retake' : isNote ? 'note' : 'pass'}"><svg class="i"><use href="#i-${isBad ? 'no' : isNote ? 'info' : 'ok'}"/></svg><div>${isBad ? '<em class="kick">지금 고칠 것</em>' : isNote ? '<em class="kick">참고</em>' : ''}${esc(head)}<small>${esc(sub)}</small></div></div>
+    ${diffBoxHTML(it.diff)}
     ${it.src ? `<div class="sheet-row">${sheetRow(it, false)}</div><div class="sheet-row dark">${sheetRow(it, true)}</div>` : ''}
     <div class="facts">
       <div class="row"><span>크기</span><span class="${it.problems.size ? 'bad' : ''}">${it.broken ? '알 수 없음' : `${it.w}×${it.h}px`}</span></div>
@@ -3094,7 +3395,7 @@ function drawLook() {
   lookKey = key;
   if (loading) {
     $('#lookEmpty').innerHTML = '<div class="empty-tab">파일을 불러오는 중이에요.</div>';
-    $('#strips').hidden = true; $('#pairPanel').hidden = true;
+    $('#strips').hidden = true; $('#pairPanel').hidden = true; $('#jumpPairs').hidden = true;
     return;
   }
   const usable = items.filter(it => it.canvas && !it.problems.blank);
@@ -3106,7 +3407,7 @@ function drawLook() {
   ['#t1', '#t2', '#t3'].forEach((id, i) => $(id).textContent = T[i]);
   if (!usable.length) {
     noFile($('#lookEmpty'));
-    $('#strips').hidden = true; $('#pairPanel').hidden = true;
+    $('#strips').hidden = true; $('#pairPanel').hidden = true; $('#jumpPairs').hidden = true;
     return;
   }
   $('#lookEmpty').innerHTML = '';
@@ -3122,18 +3423,40 @@ function drawLook() {
   }
   pairs.sort((x, y) => x[0] - y[0]);
   $('#pairPanel').hidden = !pairs.length;
+  $('#jumpPairs').hidden = !pairs.length;
   $('#pairs').innerHTML = pairs.slice(0, 8).map(([, a, b], i) => `<div class="pair">
       <div class="two"><button type="button" class="pair-go" data-go-i="${a.no - 1}" title="${a.no}번 칸 자세히 보기"><img src="${a.src}" decoding="async" alt=""><span>${a.no}번</span></button><button type="button" class="pair-go" data-go-i="${b.no - 1}" title="${b.no}번 칸 자세히 보기"><img src="${b.src}" decoding="async" alt=""><span>${b.no}번</span></button></div>
       <div><div class="rank">${i + 1}위</div><span class="tiny"><img src="${a.src}" width="22" height="22" decoding="async" alt=""><img src="${b.src}" width="22" height="22" decoding="async" alt=""></span><small class="tiny-cap">작게 볼 때</small></div></div>`).join('');
 }
+$('#jumpPairs').onclick = () => {
+  const p = $('#pairPanel');
+  p.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  p.querySelector('h2')?.focus({ preventScroll: true });
+};
+$('#jumpTop').onclick = () => {
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
 $('#v-look').onclick = e => {
   const b = e.target.closest('[data-go-i]'); if (!b) return;
   const idx = +b.dataset.goI;
+  const pair = b.closest('.pair');
+  const pairIndex = pair ? [...$('#pairs').children].indexOf(pair) : -1;
+  tabScroll.look = window.scrollY;
+  lookReturn = {
+    scrollY: window.scrollY,
+    source: pair ? 'pair' : 'strip',
+    pairIndex,
+    label: pairIndex >= 0 ? `비슷한 짝 ${pairIndex + 1}위로 돌아가기` : '실제 크기로 돌아가기'
+  };
   if ($('#onlyBad').checked && !items[idx]?.bad.length && !items[idx]?.note.length && !items[idx]?.changed) {
     $('#onlyBad').checked = false; $('#onlyBad').onchange();
   }
-  go('check');
+  go('check', { keepScroll: true });
   selectTile(idx, false, true);
+  if (!compactView.matches) {
+    const cell = $('#prints').children[idx];
+    if (cell && !cell.classList.contains('fhide')) cell.scrollIntoView({ block: 'center' });
+  }
 };
 
 /* ===== 테마 갤러리 ===== */
@@ -3253,7 +3576,7 @@ const SCENE_CODE = { '연인': 'couple', '친구 단톡': 'group', '회사': 'wo
 let scene = '연인';
 $('#scenes').innerHTML = Object.keys(SCENES).map(s => `<button data-s="${s}" aria-pressed="${s === scene}">${s}</button>`).join('');
 $('#scenes').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; if (b.dataset.s !== scene) trackOnce('scene:' + SCENE_CODE[b.dataset.s], 'scene', { scene: SCENE_CODE[b.dataset.s] }); scene = b.dataset.s; $('#scenes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawThemes(); };
-let themesKey = '', themesLines = null;
+let themesKey = '', themesLines = null, emoPickerKey = '';
 // 스와이프, 방향 버튼, 목록이 같은 테마를 가리켜요.
 const gallery = $('#phones'), gallerySelect = $('#gallerySelect');
 ['내 대화방', ...PRESETS.map(p => p.name)].forEach((name, i) => gallerySelect.add(new Option(name, i)));
@@ -3261,16 +3584,20 @@ function syncGallery() {
   if (!compactView.matches || !gallery.clientWidth || !gallery.querySelector('.phone')) return;
   const cards = gallery.children;
   const step = cards[1].offsetLeft - cards[0].offsetLeft;
-  const index = Math.min(cards.length - 1, Math.max(0, Math.round(gallery.scrollLeft / step)));
+  const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 4;
+  const index = atEnd ? cards.length - 1 : Math.min(cards.length - 1, Math.max(0, Math.round(gallery.scrollLeft / step)));
   gallerySelect.selectedIndex = index;
   $('#galleryCount').textContent = `${index + 1} / ${cards.length}`;
   $('#prevRoom').disabled = index === 0;
   $('#nextRoom').disabled = index === cards.length - 1;
 }
-function viewRoom(index) {
+function viewRoom(index, smooth = false) {
   if (!compactView.matches) return;
   const room = gallery.children[index];
-  if (room) gallery.scrollLeft = room.offsetLeft - gallery.firstElementChild.offsetLeft;
+  if (room) {
+    const left = room.offsetLeft - gallery.firstElementChild.offsetLeft;
+    gallery.scrollTo({ left, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  }
   syncGallery();
 }
 function markPreset() {
@@ -3283,14 +3610,37 @@ function markPreset() {
 }
 gallery.addEventListener('scroll', syncGallery, { passive:true });
 window.addEventListener('resize', syncGallery);
-gallerySelect.onchange = () => viewRoom(gallerySelect.selectedIndex);
-$('#prevRoom').onclick = () => viewRoom(gallerySelect.selectedIndex - 1);
-$('#nextRoom').onclick = () => viewRoom(gallerySelect.selectedIndex + 1);
+gallerySelect.onchange = () => viewRoom(gallerySelect.selectedIndex, true);
+$('#prevRoom').onclick = () => viewRoom(gallerySelect.selectedIndex - 1, true);
+$('#nextRoom').onclick = () => viewRoom(gallerySelect.selectedIndex + 1, true);
+function drawEmoPicker(usable) {
+  const wrap = $('#emoPicker'), list = $('#emoPickList');
+  if (!usable.length) { wrap.hidden = true; emoPickerKey = ''; return; }
+  wrap.hidden = false;
+  if (customEmo !== null && !usable.some(it => it.no - 1 === customEmo)) customEmo = null;
+  const pKey = `${itemsVer}:${kind}`;
+  if (emoPickerKey !== pKey) {
+    emoPickerKey = pKey;
+    list.innerHTML = usable.map(it => `<button type="button" class="emo-pick" data-emo-i="${it.no - 1}" aria-pressed="false" aria-label="${it.no}번 이모티콘 대화에 넣기" title="${it.no}번 이모티콘"><img src="${it.src}" decoding="async" alt=""><span>${it.no}</span></button>`).join('');
+  }
+  $('#emoPickAuto').setAttribute('aria-pressed', customEmo === null);
+  $('#emoPickStatus').textContent = customEmo === null ? '자동 선택' : `${customEmo + 1}번 이모티콘으로 보는 중`;
+  list.querySelectorAll('[data-emo-i]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.emoI === customEmo));
+}
+$('#emoPickAuto').onclick = () => { if (customEmo === null) return; customEmo = null; drawThemes(); };
+$('#emoPickList').onclick = e => {
+  const b = e.target.closest('[data-emo-i]'); if (!b) return;
+  const idx = +b.dataset.emoI;
+  customEmo = customEmo === idx ? null : idx;
+  drawThemes();
+};
 function drawThemes() {
   const box = $('#phones');
-  if (loading) { themesKey = ''; box.innerHTML = '<div class="empty-tab">파일을 불러오는 중이에요.</div>'; return; }
-  if (!items.length) { themesKey = ''; noFile(box); return; }
-  const key = `${itemsVer}:${kind}:${scene}`;
+  if (loading) { themesKey = ''; $('#emoPicker').hidden = true; box.innerHTML = '<div class="empty-tab">파일을 불러오는 중이에요.</div>'; return; }
+  if (!items.length) { themesKey = ''; $('#emoPicker').hidden = true; noFile(box); return; }
+  const usable = items.filter(it => it.src && !it.problems.blank);
+  drawEmoPicker(usable);
+  const key = `${itemsVer}:${kind}:${scene}:${customEmo ?? 'auto'}`;
   if (key === themesKey && themesLines && box.firstElementChild?.classList.contains('phone')) {
     const room = box.firstElementChild.querySelector('.room');
     room.style.backgroundColor = skin.bg;
@@ -3299,14 +3649,18 @@ function drawThemes() {
     return;
   }
   themesKey = key;
-  const usable = items.filter(it => it.src && !it.problems.blank);
+  const picked = customEmo !== null ? items[customEmo] : null;
   themesLines = SCENES[scene].map(([who, text, pose], i) => {
     let emos = [];
-    if (isSample) {
-      const item = items[K().inline ? pose : sampleOrder[kind].indexOf(pose)];
-      if (item?.src) emos = [item];
-    } else if (usable.length) {
-      emos = K().inline && !text ? usable.slice(-3) : [usable[(i * 7 + 3) % usable.length]];
+    if (pose !== undefined) {
+      if (picked?.src && !picked.problems.blank) {
+        emos = [picked];
+      } else if (isSample) {
+        const item = items[K().inline ? pose : sampleOrder[kind].indexOf(pose)];
+        if (item?.src) emos = [item];
+      } else if (usable.length) {
+        emos = K().inline && !text ? usable.slice(-3) : [usable[(i * 7 + 3) % usable.length]];
+      }
     }
     return { who, text, emos };
   });
