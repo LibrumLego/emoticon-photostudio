@@ -1,6 +1,6 @@
 # 피드백 메일 알림
 
-Cloudflare Worker `photo-feedback-alerts`는 운영용 KV를 5분마다 확인해요. 메일 안내가 있는 화면에서 접수한 새 의견만 주제, 접수 시각(한국 시간), 글을 일반 텍스트로 묶어 운영자에게 보내요. 한 번에 50건까지 처리하고 남은 건은 다음 주기에 확인해요. 이전 화면에서 접수된 글은 읽지 않고 보관함 링크와 시각만 알려요. 미리보기는 제외해요.
+Cloudflare Worker `photo-feedback-alerts`는 운영용 KV를 10분마다 확인해요. 메일 안내가 있는 화면에서 접수한 새 의견만 주제, 접수 시각(한국 시간), 글을 일반 텍스트로 묶어 운영자에게 보내요. 한 번에 50건까지 처리하고 남은 건은 다음 주기에 확인해요. 이전 화면에서 접수된 글은 읽지 않고 보관함 링크와 시각만 알려요. 미리보기는 제외해요.
 
 전송 안내 버전은 `X-Feedback-Notice` 헤더를 확인해 KV 메타데이터에 표시해요. 본문이나 수신 주소를 제목, 발송 기록, 로그에 넣지 않아요. Gmail 사본은 운영자가 직접 관리하며 KV의 90일 자동 삭제와 별개예요.
 
@@ -9,6 +9,7 @@ Cloudflare Worker `photo-feedback-alerts`는 운영용 KV를 5분마다 확인�
 ## 운영
 
 - 홈페이지와 별도로 배포해요. 공개 URL이나 웹 요청 처리기가 없어요.
+- 매번 UTC 기준 오늘과 어제의 접수 목록을 확인해요. 각 목록이 한 페이지면 하루 288회 조회해요.
 - Cloudflare에서 수신 주소를 확인한 뒤 Worker의 `OWNER_EMAIL` 비밀값으로 설정해요. 개인 메일 주소를 공개 저장소나 사이트 코드에 넣지 않아요.
 - 처음 배포할 때는 저장소 밖에 둔 `OWNER_EMAIL` 전용 JSON 파일을 `--secrets-file`로 지정해요. 이후에는 저장소 루트에서 `npx wrangler deploy -c .github/feedback-alerts/wrangler.jsonc`로 갱신해요.
 - 변경 후 `node --test tests/feedback-alerts.test.mjs`로 중복 방지, 날짜 전환, 전송 실패 후 재시도와 환경 분리를 확인해요.
