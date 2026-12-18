@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import worker from '../.github/feedback-alerts/worker.js';
 
 const now = Date.parse('2026-12-13T00:05:00Z');
-test('공개 주소 없이 운영 보관함만 5분마다 확인하고 알림 기록은 분리해요', () => {
+test('공개 주소 없이 운영 보관함만 10분마다 확인하고 알림 기록은 분리해요', () => {
   const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
   const site = read('../wrangler.jsonc');
   const config = read('../.github/feedback-alerts/wrangler.jsonc');
@@ -14,7 +14,7 @@ test('공개 주소 없이 운영 보관함만 5분마다 확인하고 알림 �
   assert.notEqual(id(config, 'ALERTS'), id(site.env.preview, 'FEEDBACK'));
   assert.equal(config.workers_dev, false);
   assert.equal(config.preview_urls, false);
-  assert.deepEqual(config.triggers.crons, ['*/5 * * * *']);
+  assert.deepEqual(config.triggers.crons, ['*/10 * * * *']);
 });
 
 const key = (offset, id) => 'feedback:' + new Date(now + offset).toISOString() + ':00000000-0000-4000-a000-' + String(id).padStart(12, '0');
