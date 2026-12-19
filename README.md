@@ -46,7 +46,7 @@
 
 ## 개발 메모
 - **보안:** CSP의 `connect-src`는 익명 통계용 `https://gateway.umami.is`와 공개 예시 `https://emoticonphoto.com/assets/motion/v3/`, 피드백 `https://emoticonphoto.com/api/feedback`만 허용해요. 예시 요청은 동일 출처에서만 실행하고 쿠키·리퍼러를 보내지 않아요. 로컬에서 움직이는 예시를 테스트할 때는 정식 호스트를 로컬 테스트 서버로 매핑하거나 테스트 응답의 예시 허용 경로를 로컬 서버로 지정해요. 올린 파일과 검사 결과는 기기 안에서만 처리해요. 서비스 워커(`sw.js`)의 요청은 서비스 워커 자체의 CSP(`_headers`)를 따르고, 같은 출처의 GET만 다뤄요.
-- **글꼴:** Pretendard Variable v1.3.9의 dynamic-subset CSS를 `index.html`에 그대로 넣었어요(원본 SRI `sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j`). 글꼴 파일은 필요한 조각만 `cdn.jsdelivr.net`에서 받아요(`font-src`). 버전을 올리면 새 CSS의 SRI를 확인하고, `url(../../../`를 `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@<버전>/`로 바꿔 다시 넣어요.
+- **글꼴:** 모두 이 사이트에서 받아요(외부 CDN 요청 없음, CSP `font-src 'self'`). 첫 화면은 `assets/fonts/sajingwan-sans-<해시>.woff2` 하나(약 140KB)만 받아요. Pretendard Variable v1.3.9에서 홈에 나오는 글자만 남긴 OFL 수정본이라 예약 이름 때문에 이름을 Sajingwan Sans로 바꿨어요. 거기 없는 글자(올린 파일 이름 등)는 고치지 않은 원본 dynamic-subset 조각(`assets/fonts/pretendard-1.3.9/`, 원본 SRI `sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j` CSS와 같은 규칙)이 필요한 것만 받아 그려요. 홈 문구를 많이 바꾸면 `python tools/font-subset.py <PretendardVariable.woff2>`로 다시 만들어요(파일 이름과 `index.html` 주소가 바뀌어요, 인라인 스크립트는 그대로). 라이선스는 `assets/fonts/OFL.txt`, 바꾼 내용은 `assets/fonts/FONTLOG.txt`.
 - **예시 그림 글자**는 웹폰트가 받아진 뒤 그려요. 폰트가 막혀도 2초 뒤 시스템 글꼴로 그려요.
 - **움직이는 예시 WebP**를 다시 만들 때는 각 예시를 8장면 PNG로 렌더링하고, 공유 128색 팔레트 + 무손실 VP8L로 묶어 `assets/motion/v3/종류-번호.webp`로 넣어요(로컬 `qa/encode-motion.py` 방식).
 - **인라인 스크립트를 고치면** `index.html`의 CSP `script-src` 해시를 다시 맞춰요. 아래 명령의 결과를 `'sha256-…'` 자리에 넣어요.
@@ -54,7 +54,7 @@
   node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match(/<script>([\s\S]*?)<\/script>/);console.log('sha256-'+require('crypto').createHash('sha256').update(m[1].replace(/\r\n/g,'\n')).digest('base64'))"
   ```
   HTML은 줄바꿈을 LF로 바꿔서 읽으니, 해시도 CRLF를 LF로 바꾼 글자로 계산해야 해요(`replace(/\r\n/g,'\n')`).
-- **오프라인·설치(PWA):** `sw.js`가 사이트 자체의 공개 파일(홈·가이드·약관·방침·404·CSS·아이콘)만 브라우저 Cache Storage에 담아요. 올린 파일·파일 이름·검사 결과·배경 사진은 캐시하지 않고, 다른 출처(통계·글꼴)와 GET이 아닌 요청은 건드리지 않아요. 페이지 탐색은 네트워크 우선이라 온라인이면 항상 최신 규격으로 검사하고, 끊겼을 때만 캐시를 써요. 움직이는 예시 WebP(`assets/motion/v3/`)는 처음 볼 때 받아 두는 런타임 캐시예요.
+- **오프라인·설치(PWA):** `sw.js`가 사이트 자체의 공개 파일(홈·가이드·약관·방침·404·CSS·아이콘)만 브라우저 Cache Storage에 담아요. 올린 파일·파일 이름·검사 결과·배경 사진은 캐시하지 않고, 다른 출처(통계)와 GET이 아닌 요청은 건드리지 않아요. 페이지 탐색은 네트워크 우선이라 온라인이면 항상 최신 규격으로 검사하고, 끊겼을 때만 캐시를 써요. 움직이는 예시 WebP(`assets/motion/v3/`)와 글꼴(`assets/fonts/`)은 처음 받을 때 담아 두는 런타임 캐시예요.
   - **VERSION 올리기:** `index.html`, `mini/`·`animated/`·`guide/`·`margin/`·`terms/`·`privacy/`의 HTML, `404.html`, `assets/guide.css`, 아이콘, `manifest.webmanifest`, `favicon.svg`, `apple-touch-icon.png`, 또는 `sw.js`의 `PRECACHE` 목록을 바꾸면 VERSION을 올려요. 계산은 `node tests/pwa-version.mjs`(값 출력), `node tests/pwa-version.mjs --write`(sw.js에 반영)이고, 어긋나면 `npm test`가 실패해요.
   - **서비스 워커 끄기(킬 스위치):** 문제가 생기면 `sw.js`를 아래 내용으로 바꿔 배포해요. 브라우저가 새 `sw.js`를 받으면 캐시를 모두 지우고 등록을 해제해요(`sw.js`는 `no-cache`라 바로 반영돼요). 그 뒤 `index.html`의 등록 코드도 지워요.
     ```js

@@ -1,9 +1,10 @@
 // 오프라인에서도 사이트를 열기 위한 서비스 워커예요.
 // 사이트 자체의 공개 파일만 캐시해요. 올린 파일·파일 이름·검사 결과·배경 사진은 이 파일을 거치지 않아요.
 // 캐시 목록 파일을 바꾸면 VERSION을 올려요: node tests/pwa-version.mjs --write
-const VERSION = '8c7b76da';
+const VERSION = '03dbd035';
 const CACHE = `photostudio-${VERSION}`;
-const RUNTIME_PREFIX = '/assets/motion/v3/';
+// 주소에 버전·해시가 있어 내용이 바뀌지 않는 파일(예시 WebP, 글꼴)은 처음 받을 때 담아 두고 캐시에서 꺼내요
+const RUNTIME_PREFIXES = ['/assets/motion/v3/', '/assets/fonts/'];
 const PRECACHE = [
   '/',
   '/mini/',
@@ -100,9 +101,9 @@ self.addEventListener('fetch', event => {
   let url;
   try { url = new URL(request.url); } catch { return; }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return; // blob:·data: 등은 그대로 통과
-  if (url.origin !== self.location.origin) return; // 다른 출처(통계·글꼴)도 그대로 통과
+  if (url.origin !== self.location.origin) return; // 다른 출처(통계)도 그대로 통과
   if (request.headers.has('range')) return;
   if (request.mode === 'navigate') event.respondWith(navigate(request, url));
-  else if (url.pathname.startsWith(RUNTIME_PREFIX)) event.respondWith(runtimeFirst(request));
+  else if (RUNTIME_PREFIXES.some(p => url.pathname.startsWith(p))) event.respondWith(runtimeFirst(request));
   else event.respondWith(revalidate(request).catch(() => Response.error()));
 });

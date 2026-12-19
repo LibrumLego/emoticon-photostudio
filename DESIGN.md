@@ -21,7 +21,7 @@
 | 움직임 | `cubic-bezier(.16,1,.3,1)` | |
 
 ## Type
-- **글꼴:** Pretendard Variable (jsDelivr). 대체 글꼴은 Apple SD Gothic Neo, 맑은 고딕이에요.
+- **글꼴:** Pretendard Variable 기반, 사이트에서 직접 받아요(홈 글자만 남긴 Sajingwan Sans + 원본 조각). 대체 글꼴은 Apple SD Gothic Neo, 맑은 고딕이에요.
 - **크기:** 본문은 15px 하나만 써요. 보조 글자는 13px이에요.
 - **제목:** 16px → 20~22px → 접수 화면 제목 27–69px 순서예요. 자간은 -0.03em이에요.
 - **숫자:** 표에 나오는 숫자는 `tabular-nums`로 자릿수를 맞춰요.
