@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PW6HJiVqUM27NLGMCoB9ynSUSxWfxbtSvCV0vbVj+gs='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uTfAHoW9od+P0szYu+pw9ICphZ9YsGbIh6fS2+e+1Ig='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -617,6 +617,11 @@ body:has(#v-check.on .hero:not([hidden])) .cta-on .top-cta{display:inline-flex}
 
 /* 소개 섹션 */
 .band{position:relative;padding:clamp(56px,9vw,104px) 0}
+/* 첫 화면 밖 소개·규격표는 화면 가까이 왔을 때 그려요(첫 화면이 빨리 떠요). auto는 한 번 그린 높이를 기억해요.
+   이렇게 하면 안쪽 그림자가 경계에서 잘려서, 띠는 좌우를 8px 넓혀(같은 만큼 바깥 여백을 줄여) 카드 그림자 자리를 둬요. 규격표는 카드 자체에 걸어요(자기 그림자는 안 잘려요) */
+.landing .band{content-visibility:auto;contain-intrinsic-size:auto 700px;padding-inline:8px;margin-inline:-8px}#f-size{contain-intrinsic-size:auto 880px}
+.seo-ref>.card{content-visibility:auto;contain-intrinsic-size:auto 550px}
+@media (max-width:760px){.landing .band{contain-intrinsic-size:auto 820px}#f-size{contain-intrinsic-size:auto 1270px}.seo-ref>.card{contain-intrinsic-size:auto 940px}.seo-ref>.card+.card{contain-intrinsic-size:auto 580px}}
 .band.w{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
 .band.s{background:var(--sky);box-shadow:0 0 0 100vmax var(--sky);clip-path:inset(0 -100vmax)}
 .feat-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
@@ -3520,7 +3525,7 @@ function skinPanelHTML(open) {
   </details>`;
 }
 function drawSkinPanels() {
-  const open = innerWidth > 760 ? ' open' : '';
+  const open = compactView.matches ? '' : ' open'; // innerWidth를 읽으면 첫 화면 전에 레이아웃을 한 번 더 계산해요
   ['#skin1', '#skin2'].forEach(id => { $(id).innerHTML = skinPanelHTML(open); });
 }
 function applySkin() {
@@ -3581,7 +3586,7 @@ let themesKey = '', themesLines = null, emoPickerKey = '';
 const gallery = $('#phones'), gallerySelect = $('#gallerySelect');
 ['내 대화방', ...PRESETS.map(p => p.name)].forEach((name, i) => gallerySelect.add(new Option(name, i)));
 function syncGallery() {
-  if (!compactView.matches || !gallery.clientWidth || !gallery.querySelector('.phone')) return;
+  if (!compactView.matches || !gallery.querySelector('.phone') || !gallery.clientWidth) return; // 크기를 읽는 건 맨 뒤에(레이아웃 계산을 부르지 않게)
   const cards = gallery.children;
   const step = cards[1].offsetLeft - cards[0].offsetLeft;
   const atEnd = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 4;
@@ -3689,7 +3694,12 @@ drawSkinPanels(); applySkin();
 // ?demo 로 열면 예시 시트를 바로 보여 줘요 (공유·소개용 링크)
 track();
 if (isDemoInit) loadSample();
-else requestAnimationFrame(() => { if (!$('#intake').hidden && !$('#demo').hasChildNodes()) drawDemo(); });
+// 채팅 예시는 소개 중간에 있어서, 그 근처까지 내려왔을 때 처음 그려요(첫 화면을 그리기 전에 하지 않아요)
+else new IntersectionObserver((es, io) => {
+  if (!es.some(e => e.isIntersecting)) return;
+  if (!$('#demo').hasChildNodes()) { if ($('#intake').hidden) return; drawDemo(); }
+  io.disconnect();
+}, { rootMargin: '600px 0px' }).observe($('#demo').closest('.band')); // 띠 자체를 봐요(안쪽은 그리기 전엔 크기가 없어요)
 
 /* ===== 소개 화면: 움직임 (장식이에요. 파일·검사와 관계없고, 아무것도 저장하거나 보내지 않아요) ===== */
 const motion = (() => {
