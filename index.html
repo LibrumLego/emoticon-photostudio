@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eiL6R7QD+DA812qg22GbkgmhLlQzaB0O9umHbU3WgRY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UPit3JsFWQseiemU0U+xnECAz7t04E4IecpeezNEm0w='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -3135,8 +3135,10 @@ function drawFriend(c, { id, t = 0, motion }) {
   c.restore();
 }
 // 얇은 흰 테두리를 둘러요. 안내서는 글자에만 흰 테두리를 권해서, 일부 칸(sp.bare)은 그림에는 테두리를 두지 않고 글자에만 둬요
+// soft(cv): 이 캔버스가 CPU 캔버스면(willReadFrequently) 임시 캔버스도 CPU로 만들어서, 그림 파일로 바꿀 때 GPU에서 다시 읽어 오지 않게 해요
+const soft = cv => ({ willReadFrequently: !!cv.getContext('2d').getContextAttributes?.().willReadFrequently });
 function stickerOut(cv, src, r) {
-  const W = cv.width, H = cv.height, w = Object.assign(document.createElement('canvas'), { width: W, height: H }), wx = w.getContext('2d');
+  const W = cv.width, H = cv.height, w = Object.assign(document.createElement('canvas'), { width: W, height: H }), wx = w.getContext('2d', soft(cv));
   wx.drawImage(src, 0, 0); wx.globalCompositeOperation = 'source-in'; wx.fillStyle = '#fff'; wx.fillRect(0, 0, W, H);
   const x = cv.getContext('2d');
   for (const k of [1, .55]) for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; x.drawImage(w, Math.cos(a) * r * k, Math.sin(a) * r * k); }
@@ -3162,7 +3164,7 @@ function friendBounds(sp) {
 function renderSample(cv, sp, t) {
   const W = sp.w, H = sp.h, u = Math.min(W, H) / 360, text = sp.text, x0 = cv.getContext("2d"), m = 24 * u;
   x0.clearRect(0, 0, W, H);
-  const tmp = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = tmp.getContext('2d');
+  const tmp = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = tmp.getContext('2d', soft(cv));
   let area = [m, m, W - m, H - m], tx, ty, ts;
   if (text && W > H) { area = [m, m, W * .56, H - m]; tx = W * .78; ty = H * .52; ts = 100 * u; }
   else if (text && H > W) { area = [m, m, W - m, H * .64]; tx = W / 2; ty = H * .83; ts = 110 * u; }
@@ -3179,7 +3181,7 @@ function renderSample(cv, sp, t) {
   if (sp.bare) {
     x0.drawImage(tmp, 0, 0);
     if (text) {
-      const tt = Object.assign(document.createElement('canvas'), { width: W, height: H }), tx2 = tt.getContext('2d');
+      const tt = Object.assign(document.createElement('canvas'), { width: W, height: H }), tx2 = tt.getContext('2d', soft(cv));
       tx2.translate(tx, ty); tx2.rotate(-.07); tx2.translate(-tx, -ty); hGlyph(tx2, text, tx, ty, ts, '#372d32');
       stickerOut(cv, tt, r);
     }
@@ -3188,8 +3190,10 @@ function renderSample(cv, sp, t) {
   if (text) { x.save(); x.translate(tx, ty); x.rotate(-.07); x.translate(-tx, -ty); hGlyph(x, text, tx, ty, ts, '#372d32'); x.restore(); }
   stickerOut(cv, tmp, r);
 }
+// 소개 얼굴은 바로 그림 파일(data URL)로 바꿔서 CPU 캔버스에 그려요. GPU 캔버스는 처음 읽어 올 때 오래 걸려요
 const faceCanvas = n => {
   const c = Object.assign(document.createElement('canvas'), { width: 180, height: 180 });
+  c.getContext('2d', { willReadFrequently: true });
   renderSample(c, miniSpecs()[n % reactions.length]); return c;
 };
 // 각 세트는 같은 친구들의 다른 순간을 담아요. 움직임이 있는 번호는 공개 WebP와 일치해요.
@@ -3289,7 +3293,7 @@ const demoCache = {};
 function scaleUrl(src, px) {
   const r = Math.min(1, px / Math.max(src.width, src.height)), w = Math.max(1, Math.round(src.width * r)), h = Math.max(1, Math.round(src.height * r));
   const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
-  c.getContext('2d').drawImage(src, 0, 0, w, h);
+  c.getContext('2d', { willReadFrequently: true }).drawImage(src, 0, 0, w, h); // 곧바로 data URL로 읽으니 CPU 캔버스로
   return c.toDataURL();
 }
 const sampleUrl = (sp, t, px) => { const cv = Object.assign(document.createElement('canvas'), { width: sp.w, height: sp.h }); renderSample(cv, sp, t); return scaleUrl(cv, px); };
