@@ -24,8 +24,17 @@ FAMILY, PS = "Sajingwan Sans", "SajingwanSans"
 RENAME_IDS = {1, 3, 4, 6, 16, 17, 21, 22, 25}
 
 
+def strip_comments(text):
+    """화면에 안 나오는 주석(HTML·CSS·JS)은 빼요. 'image/*'나 'https://'처럼 주석이 아닌 건 남겨요.
+    혹시 화면 글자를 잘못 빼도 그 글자는 원본 조각으로 같은 모양으로 그려져요."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = re.sub(r"(?:^|(?<=[\s;{}(),]))/\*.*?\*/", "", text, flags=re.S | re.M)
+    return re.sub(r"(?m)(?:^|(?<=[\s;{}(),]))//[^\n]*", "", text)
+
+
 def site_chars(text):
-    """index.html에서 화면에 나올 수 있는 글자를 모아요 (HTML 엔티티와 JS의 \\uXXXX도 풀어서)."""
+    """index.html에서 화면에 나올 수 있는 글자를 모아요 (주석은 빼고, HTML 엔티티와 JS의 \\uXXXX도 풀어서)."""
+    text = strip_comments(text)
     chars = set(html.unescape(text))
     for m in re.finditer(r"\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})", text):
         chars.add(chr(int(m.group(1) or m.group(2), 16)))
