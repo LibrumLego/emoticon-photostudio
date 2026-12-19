@@ -13,3 +13,4 @@ _test/
 .claude/
 .wrangler/
 .dev.vars*
+__pycache__/
