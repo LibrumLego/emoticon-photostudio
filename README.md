@@ -37,7 +37,7 @@
 - `assets/motion/v3/`에는 사진관 친구들 8프레임 WebP 예시가 있어요(움직이는 9개, 큰 5개). 정지 그림과 동작의 원화는 `index.html`의 `drawFriend`와 `renderSample`에서 만들어요. 긴 캐시 때문에 그림을 교체할 때는 새 파일명을 `motionId`에 반영해요. 큰 1번은 `large-01-wag.webp`예요. 폴더 버전이 바뀌면 CSP 허용 경로도 같이 바꿔요.
 - `.well-known/security.txt`는 보안 문의 연락처예요. `Expires`(2027-11-30)가 지나기 전에 날짜를 새로 바꿔요.
 - `sw.js`, `manifest.webmanifest`, `assets/icons/`는 설치·오프라인 지원(PWA)이에요. 아이콘은 `favicon.svg`를 렌더링해서 만든 PNG예요.
-- `7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt`는 IndexNow(네이버·Bing 등에 새 주소를 바로 알리는 방식) 소유 확인 키예요. 지우지 마세요. 페이지를 추가·크게 바꾸면 배포 뒤 아래처럼 알려요(구글은 IndexNow를 쓰지 않아 서치콘솔 sitemap으로 알려요).
+- `7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt`는 IndexNow(네이버·Bing 등에 새 주소를 바로 알리는 방식) 소유 확인 키예요. 지우지 마세요. 페이지를 추가·크게 바꾸면 `sitemap.xml`의 lastmod를 그날로 고치고, 배포 뒤 아래처럼 알려요(구글은 IndexNow를 쓰지 않아 서치콘솔 sitemap으로 알려요).
   ```bash
   for ep in https://searchadvisor.naver.com/indexnow https://api.indexnow.org/indexnow; do curl -s -o /dev/null -w "%{http_code} $ep
 " -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/","https://emoticonphoto.com/animated/","https://emoticonphoto.com/guide/","https://emoticonphoto.com/margin/"]}'; done
@@ -46,7 +46,7 @@
 
 ## 개발 메모
 - **보안:** CSP의 `connect-src`는 익명 통계용 `https://gateway.umami.is`와 공개 예시 `https://emoticonphoto.com/assets/motion/v3/`, 피드백 `https://emoticonphoto.com/api/feedback`만 허용해요. 예시 요청은 동일 출처에서만 실행하고 쿠키·리퍼러를 보내지 않아요. 로컬에서 움직이는 예시를 테스트할 때는 정식 호스트를 로컬 테스트 서버로 매핑하거나 테스트 응답의 예시 허용 경로를 로컬 서버로 지정해요. 올린 파일과 검사 결과는 기기 안에서만 처리해요. 서비스 워커(`sw.js`)의 요청은 서비스 워커 자체의 CSP(`_headers`)를 따르고, 같은 출처의 GET만 다뤄요.
-- **글꼴:** 모두 이 사이트에서 받아요(외부 CDN 요청 없음, CSP `font-src 'self'`). 첫 화면은 `assets/fonts/sajingwan-sans-<해시>.woff2` 하나(약 140KB)만 받아요. Pretendard Variable v1.3.9에서 홈에 나오는 글자만 남긴 OFL 수정본이라 예약 이름 때문에 이름을 Sajingwan Sans로 바꿨어요. 거기 없는 글자(올린 파일 이름 등)는 고치지 않은 원본 dynamic-subset 조각(`assets/fonts/pretendard-1.3.9/`, 원본 SRI `sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j` CSS와 같은 규칙)이 필요한 것만 받아 그려요. 홈 문구를 많이 바꾸면 `python tools/font-subset.py <PretendardVariable.woff2>`로 다시 만들어요(파일 이름과 `index.html` 주소가 바뀌어요, 인라인 스크립트는 그대로). 라이선스는 `assets/fonts/OFL.txt`, 바꾼 내용은 `assets/fonts/FONTLOG.txt`.
+- **글꼴:** 모두 이 사이트에서 받아요(외부 CDN 요청 없음, CSP `font-src 'self'`). 첫 화면은 `assets/fonts/sajingwan-sans-<해시>.woff2` 하나(약 125KB)만 받아요. Pretendard Variable v1.3.9에서 홈에 나오는 글자만 남긴 OFL 수정본이라 예약 이름 때문에 이름을 Sajingwan Sans로 바꿨어요. 거기 없는 글자(올린 파일 이름 등)는 고치지 않은 원본 dynamic-subset 조각(`assets/fonts/pretendard-1.3.9/`, 원본 SRI `sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j` CSS와 같은 규칙)이 필요한 것만 받아 그려요. 홈 문구를 많이 바꾸면 `python tools/font-subset.py <PretendardVariable.woff2>`로 다시 만들어요(파일 이름과 `index.html` 주소가 바뀌어요, 인라인 스크립트는 그대로). 라이선스는 `assets/fonts/OFL.txt`, 바꾼 내용은 `assets/fonts/FONTLOG.txt`.
 - **예시 그림 글자**는 웹폰트가 받아진 뒤 그려요. 폰트가 막혀도 2초 뒤 시스템 글꼴로 그려요.
 - **움직이는 예시 WebP**를 다시 만들 때는 각 예시를 8장면 PNG로 렌더링하고, 공유 128색 팔레트 + 무손실 VP8L로 묶어 `assets/motion/v3/종류-번호.webp`로 넣어요(로컬 `qa/encode-motion.py` 방식).
 - **인라인 스크립트를 고치면** `index.html`의 CSP `script-src` 해시를 다시 맞춰요. 아래 명령의 결과를 `'sha256-…'` 자리에 넣어요.
