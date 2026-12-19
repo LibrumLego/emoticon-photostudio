@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gWwiZeDIaCv7IZpf9JS9aPJ+qTwoyc8MJbo6CSF5Mks='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eiL6R7QD+DA812qg22GbkgmhLlQzaB0O9umHbU3WgRY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -3712,8 +3712,18 @@ const motion = (() => {
     btn.title = calm ? '움직임 재생' : '움직임 멈추기';
   };
   updateButton();
-  // 얼굴 그림은 화면 가까이 왔을 때 한 번만 그려요
-  const fill = el => el.querySelectorAll('[data-f]:not([data-done])').forEach(e => { e.dataset.done = 1; e.innerHTML = DEMO_BUILD.face(+e.dataset.f, +e.dataset.px || 48); });
+  // 얼굴 그림은 화면 가까이 왔을 때 한 번만 그려요. 한 구역(최대 42개)을 몰아 그리면 그동안 터치·스크롤이 멈춰서, 8ms씩 나눠 그려요
+  const faceQueue = [];
+  const pumpFaces = () => {
+    const end = performance.now() + 8;
+    do { const e = faceQueue.shift(); e.innerHTML = DEMO_BUILD.face(+e.dataset.f, +e.dataset.px || 48); } while (faceQueue.length && performance.now() < end);
+    if (faceQueue.length) setTimeout(pumpFaces);
+  };
+  const fill = el => {
+    const idle = !faceQueue.length;
+    el.querySelectorAll('[data-f]:not([data-done])').forEach(e => { e.dataset.done = 1; faceQueue.push(e); });
+    if (idle && faceQueue.length) setTimeout(pumpFaces);
+  };
   // 기능 소개 데모: 단계(s1, s2, …)를 하나씩 켰다가 잠깐 보여 준 뒤 처음부터 다시 해요. 화면에 보일 때만 움직여요
   const demos = [...document.querySelectorAll('.landing [data-n]')].map(el => ({ el, n: +el.dataset.n, gap: +el.dataset.gap || 1000, hold: 3800, i: 0, t: 0, vis: false }));
   // 홈의 색상 버튼은 여기의 예시만 바꿔요. 사용자가 고른 뒤에는 자동 전환을 멈춰요.
