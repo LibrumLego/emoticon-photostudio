@@ -21,7 +21,7 @@ export function expectedVersion(sw = readSw()) {
   const h = createHash('sha256');
   for (const path of precacheList(sw)) {
     let buf = readFileSync(fileOf(path));
-    if (/\.(html|css|svg|webmanifest)$/.test(fileOf(path))) buf = Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'));
+    if (/\.(html|css|svg|webmanifest|js)$/.test(fileOf(path))) buf = Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'));
     h.update(path + '\0').update(buf).update('\0');
   }
   return h.digest('hex').slice(0, 8);
