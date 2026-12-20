@@ -1,10 +1,10 @@
-// 안내 페이지(/guide/, /mini/, /animated/) 익명 통계. 규칙은 index.html의 통계 코드와 같아요.
+// 안내 페이지(/guide/, /mini/, /animated/, /margin/, /still/, /large/) 익명 통계. 규칙은 index.html의 통계 코드와 같아요.
 // 보내는 것: 방문 1회, go(page) 1회. 경로·출처 도메인·정해진 from 값만 가고 쿠키는 보내지 않아요.
 (() => {
   const UMAMI = { website: 'c2701a57-300d-43ba-8bb2-024a4d6f359f', endpoint: 'https://gateway.umami.is/api/send', hosts: ['emoticonphoto.com'] };
   const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|scrap|preview|facebookexternalhit|yeti|daumoa/i;
   const FROM_OK = ['threads', 'blog', 'cafe', 'insta', 'x', 'kakao', 'band', 'qr'];
-  const PAGES = ['guide', 'mini', 'animated', 'margin'];
+  const PAGES = ['guide', 'mini', 'animated', 'margin', 'still', 'large'];
   function trackOn() {
     try {
       if (!UMAMI.hosts.includes(location.hostname)) return false;

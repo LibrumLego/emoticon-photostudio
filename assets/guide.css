@@ -94,3 +94,41 @@ table.info.wide td[data-label="개수"] { white-space: nowrap; }
   table.info.wide td { grid-template-columns: 5.4em 1fr; padding-inline: 6px; }
   table.info.wide th[scope="row"] { color: var(--accent); padding: 4px 6px 6px; }
 }
+
+/* 멈춰있는 이모티콘의 표시 크기와 큰 이모티콘의 캔버스 비율 비교 */
+.sizes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  break-inside: avoid;
+}
+.sizes-still { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sizes-large { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sizes li {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #44665d;
+  font-variant-numeric: tabular-nums;
+}
+.sizes strong { display: block; margin-top: 7px; font-size: 15px; color: var(--ink); }
+.size-preview { display: grid; place-items: center; height: 148px; border-radius: 12px; }
+.size-preview img { border: 0; background: transparent; border-radius: 0; }
+.size-chat { background: #d9efe6; }
+.size-keyboard { background: #f0f2f4; }
+.size-night { background: #1e272c; print-color-adjust: exact; }
+.size-transparent, .size-canvas img {
+  background: #fff repeating-conic-gradient(#eaf0ec 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+  outline: 1px dashed #82a598;
+  outline-offset: -1px;
+}
+.size-canvas { width: min(100%, 180px); height: auto; aspect-ratio: 1; margin: auto; }
+.size-canvas img { width: 100%; border-radius: 7px; }
+.size-canvas img[width="100"] { width: calc(100% * 300 / 540); }
+@media (max-width: 700px) {
+  .sizes-still { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sizes-large { gap: 6px; }
+}
