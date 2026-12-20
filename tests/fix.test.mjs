@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
 import { html, readme, declSource, fnSource, canvasOf } from './harness.mjs';
 
 const ctx = vm.createContext({ TextEncoder, Blob, Uint8Array, Uint32Array, DataView });
@@ -130,8 +131,17 @@ test('ZIP 안의 한글 이름에는 UTF-8 표시를 켜고, 영문 이름은 �
   assert.deepEqual(await flags('01.png'), [0, 0]);
 });
 
-test('크기 맞춰 받기는 통계를 보내지 않고 화면·README에 안내가 있어요', () => {
-  assert.doesNotMatch(fnSource('fixDownload'), /track/);
+test('크기 맞춰 받기는 받은 뒤에만 종류·파일 개수 구간을 세고 화면·README·방침에 안내가 있어요', () => {
+  const src = fnSource('fixDownload');
+  const calls = [...src.matchAll(/\btrack(Once)?\(/g)];
+  assert.equal(calls.length, 1, 'fix 통계는 한 곳에서만');
+  assert.match(src, /trackOnce\('fix:' \+ kind \+ ':' \+ band, 'fix', \{ kind, files: band \}\)/);
+  assert.match(src, /const band = fileBand\(list\.length\)/);
+  // 만들기에 실패하거나 도중에 새 파일을 올리면 세지 않아요: 저장한 뒤, catch 앞에서만
+  const at = calls[0].index;
+  assert.ok(src.indexOf('if (ver !== itemsVer) return;') < at && src.indexOf('saveBlob(') < at && at < src.indexOf('} catch'));
+  assert.match(readme, /`fix`\(크기 맞춘 PNG 내려받기, 종류와 파일 개수 구간/);
+  assert.match(readFileSync(new URL('../privacy/index.html', import.meta.url), 'utf8'), /fix\(종류, 파일 개수 구간\)/);
   assert.match(html, /id="fixBtn"[^>]*hidden/);
   assert.match(html, /id="fixNote" role="status" hidden/);
   assert.match(html, /파일 검수, 시트 분할, 크기 맞추기, ZIP 만들기/);

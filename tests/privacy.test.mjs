@@ -19,7 +19,7 @@ test('브라우저 저장소와 콘솔에 아무것도 남기지 않아요', () 
 });
 
 test('통계 이벤트 값은 README에 적힌 항목만 보내요', () => {
-  const allowed = { upload: ['files', 'kind', 'sheet', 'switched'], sample: ['kind'], tab: ['tab'], zip: ['kind'], guide: ['part'],
+  const allowed = { upload: ['files', 'kind', 'sheet', 'switched'], sample: ['kind'], tab: ['tab'], zip: ['kind'], fix: ['files', 'kind'], guide: ['part'],
     filter: ['filter'], skin: ['mode'], scene: ['scene'], print: [], share: [], contact: [] };
   const calls = [...script.matchAll(/\b(track|trackOnce)\(([^;]*?)\)\s*[;}]/g)];
   assert.ok(calls.length >= 10, `track 호출 ${calls.length}개`);
