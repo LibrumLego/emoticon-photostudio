@@ -47,7 +47,7 @@ export function declSource(name) {
 // 판정 로직만 담은 샌드박스. DOM은 없고, 종류(kind)는 setKind로 바꿔요
 export function loadCore() {
   const consts = ['KINDS', 'dimOk', 'fitsKind', 'MAX_FILES', 'DARK_L', '_hist', '_q', '_rowMin', 'fileBand', 'VIOLATION', 'NOTE'];
-  const fns = ['sheetOf', 'imageDims', 'matchesFileType', 'webpInfo', 'plateOf', 'inspect'];
+  const fns = ['sheetOf', 'kindFor', 'imageDims', 'matchesFileType', 'webpInfo', 'plateOf', 'inspect'];
   const code = [
     "let kind = 'mini';",
     'const K = () => KINDS[kind];',

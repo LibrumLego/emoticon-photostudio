@@ -5,7 +5,7 @@ import { loadCore, readme } from './harness.mjs';
 
 const { KINDS } = loadCore();
 const rows = Object.fromEntries(readme.split('\n')
-  .filter(l => /^\| (미니|멈춰있는|움직이는|큰 이모티콘) \|/.test(l))
+  .filter(l => /^\| (미니|움직이는 미니|멈춰있는|움직이는|큰 이모티콘) \|/.test(l))
   .map(l => l.split('|').slice(1, -1).map(s => s.trim()))
   .map(([name, need, dims, cap, type]) => [name, { need: +need, dims, cap, type }]));
 
@@ -24,8 +24,8 @@ for (const [key, k] of Object.entries(KINDS)) {
   });
 }
 
-test('예시 개수는 42·32·24·16이에요', () => {
-  assert.deepEqual(Object.values(KINDS).map(k => k.need), [42, 32, 24, 16]);
+test('예시 개수는 42·35·32·24·16이에요', () => {
+  assert.deepEqual(Object.values(KINDS).map(k => k.need), [42, 35, 32, 24, 16]);
 });
 
 test('미니 시트는 6×7칸이 180px 낱장 42개와 맞아요', () => {

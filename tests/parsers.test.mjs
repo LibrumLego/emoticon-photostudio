@@ -85,3 +85,24 @@ test('fitsKind: 크기만으로 종류를 맞혀요 (자동 전환의 근거)', 
   assert.equal(core.fitsKind('mini', 1080, 1260, true), true);
   assert.equal(core.fitsKind('mini', 1080, 1260, false), false);
 });
+
+test('kindFor: 크기가 같은 두 종류는 WebP가 있는지로 골라요', () => {
+  const png = n => Array(n).fill('png'), webp = n => Array(n).fill('webp');
+  const cases = [
+    ['mini', 180, 180, png(42), 'mini', '맞는 종류는 그대로'],
+    ['mini', 180, 180, [...png(32), ...webp(3)], 'animmini', '제안 최소 개수만큼 WebP가 있어요'],
+    ['mini', 180, 180, [...png(40), ...webp(2)], 'mini', '한두 개 섞인 WebP는 「형식」으로 알려 줘요'],
+    ['mini', 180, 180, ['webp'], 'animmini', '한 장만 올린 WebP'],
+    ['still', 360, 360, [...png(21), ...webp(3)], 'anim', '첫 파일이 PNG여도 움직이는 종류'],
+    ['still', 360, 360, [...png(31), 'webp'], 'still', '한 개 섞인 WebP'],
+    ['mini', 360, 360, [...png(21), ...webp(3)], 'anim', '크기도 형식도 달라요'],
+    ['still', 180, 180, png(42), 'mini', 'PNG만 있으면 미니'],
+    ['still', 180, 180, [...png(5), ...webp(30)], 'animmini', '첫 파일이 PNG여도 움직이는 미니'],
+    ['animmini', 180, 180, png(42), 'animmini', '움직이는 종류를 골랐으면 그대로'],
+    ['animmini', 1080, 1260, ['png'], 'mini', '시트는 미니만 받아요'],
+    ['mini', 540, 300, ['webp'], 'large', '큰 이모티콘 가로형'],
+    ['mini', 1080, 1260, ['webp'], '', 'WebP 시트는 없어요'],
+    ['mini', 100, 100, ['png'], '', '맞는 종류가 없어요'],
+  ];
+  for (const [cur, w, h, exts, want, why] of cases) assert.equal(core.kindFor(cur, w, h, exts), want, `${cur} ${w}×${h}: ${why}`);
+});

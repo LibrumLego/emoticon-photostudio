@@ -5,14 +5,14 @@
     <link>https://emoticonphoto.com/</link>
     <description>카카오톡 이모티콘 제안 전 점검 가이드(비공식 개인 도구). 종류별 사이즈·개수·용량·프레임 수를 정리해요.</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 20 Dec 2026 10:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 02:30:00 +0900</lastBuildDate>
     <atom:link href="https://emoticonphoto.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>카카오톡 이모티콘 규격 정리: 사이즈·해상도·용량·프레임 수 (비공식)</title>
       <link>https://emoticonphoto.com/guide/</link>
       <guid isPermaLink="true">https://emoticonphoto.com/guide/</guid>
-      <pubDate>Sat, 12 Dec 2026 15:00:00 +0900</pubDate>
-      <description>미니·멈춰있는·움직이는·큰 이모티콘의 사이즈(px)·개수·용량·프레임 수를 표 하나로 정리하고 투명 배경·다크모드·제안 전 체크리스트를 담았어요.</description>
+      <pubDate>Wed, 23 Dec 2026 02:30:00 +0900</pubDate>
+      <description>미니·움직이는 미니·멈춰있는·움직이는·큰 이모티콘의 사이즈(px)·개수·용량·프레임 수를 표 하나로 정리하고 투명 배경·다크모드·제안 전 체크리스트를 담았어요.</description>
     </item>
     <item>
       <title>미니 이모티콘 사이즈·규격(180×180·42개)과 시트 검수·분할</title>
@@ -25,8 +25,8 @@
       <title>움직이는 이모티콘 프레임 수·사이즈·용량: WebP 점검</title>
       <link>https://emoticonphoto.com/animated/</link>
       <guid isPermaLink="true">https://emoticonphoto.com/animated/</guid>
-      <pubDate>Sat, 12 Dec 2026 15:00:00 +0900</pubDate>
-      <description>움직이는 이모티콘은 360×360px·650KB·24프레임 이하, 큰 이모티콘은 1MB 이하예요. WebP 개수와 프레임 수를 제안 전에 점검해요.</description>
+      <pubDate>Wed, 23 Dec 2026 02:30:00 +0900</pubDate>
+      <description>움직이는 이모티콘은 360×360px·650KB·24프레임, 움직이는 미니는 180×180px·500KB·18프레임 이하예요. WebP 개수와 프레임 수를 제안 전에 점검해요.</description>
     </item>
     <item>
       <title>이모티콘 글씨 잘림·여백·다크모드 확인법: 작게 봐도 읽히는지 점검</title>

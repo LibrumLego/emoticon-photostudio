@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://gateway.umami.is; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <title>움직이는 이모티콘 프레임 수·사이즈·용량: WebP 점검 | 이모티콘 사진관</title>
-<meta name="description" content="움직이는 이모티콘은 360×360px·650KB·24프레임 이하, 큰 이모티콘은 1MB 이하예요. WebP 개수와 프레임 수를 제안 전에 점검해요.">
+<meta name="description" content="움직이는 이모티콘은 360×360px·650KB·24프레임, 움직이는 미니는 180×180px·500KB·18프레임 이하예요. WebP 개수와 프레임 수를 제안 전에 점검해요.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://emoticonphoto.com/animated/">
 <link rel="alternate" type="application/rss+xml" title="이모티콘 사진관 가이드" href="https://emoticonphoto.com/feed.xml">
@@ -33,10 +33,10 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "움직이는 이모티콘 프레임 수·사이즈·용량: 움직이는·큰 이모티콘 WebP 점검",
+      "headline": "움직이는 이모티콘 프레임 수·사이즈·용량: 움직이는·움직이는 미니·큰 이모티콘 WebP 점검",
       "inLanguage": "ko",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "mainEntityOfPage": "https://emoticonphoto.com/animated/",
       "image": "https://emoticonphoto.com/og.png?v=friends-1",
       "author": { "@type": "Organization", "name": "이모티콘 사진관", "url": "https://emoticonphoto.com/" },
@@ -58,51 +58,49 @@
   <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="">이모티콘 사진관</a>
   <p class="meta">카카오톡 이모티콘 제안 전 점검 · 비공식 개인 도구</p>
   <h1>움직이는 이모티콘 프레임 수·사이즈·용량: WebP 점검</h1>
-  <p>움직이는 이모티콘은 사이즈가 360×360px이고 개수는 24개, 프레임 수는 24프레임 이하, 용량은 한 장에 650KB 이하예요. 큰 이모티콘은 개수 16개에 1MB 이하예요. 움직이는 이모티콘과 큰 이모티콘은 WebP 파일의 겉모습(확장자)이 아니라 안에 든 프레임을 봐야 해요. 확장자만 .webp인 정지 파일은 움직이는 WebP 3개에 들어가지 않거든요. 제안 전에 개수와 프레임 수를 한 번에 세어 보는 방법을 정리했어요.</p>
+  <p>움직이는 이모티콘은 사이즈가 360×360px이고 개수는 24개, 프레임 수는 24프레임 이하, 용량은 한 장에 650KB 이하예요. 움직이는 미니 이모티콘은 180×180px 35개에 18프레임·500KB 이하, 큰 이모티콘은 16개에 24프레임·1MB 이하예요. 움직이는 종류는 WebP 파일의 겉모습(확장자)이 아니라 안에 든 프레임을 봐야 해요. 확장자만 .webp인 정지 파일은 움직이는 WebP 3개에 들어가지 않거든요. 제안 전에 개수와 프레임 수를 한 번에 세어 보는 방법을 정리했어요.</p>
   <nav class="actions" aria-label="검수 도구">
     <a class="primary" href="/">내 WebP 검사하기</a>
     <a href="/?demo=anim">움직이는 예시 보기</a>
+    <a href="/?demo=animmini">움직이는 미니 예시 보기</a>
   </nav>
   <p class="small">큰 이모티콘의 세 가지 크기는 <a href="/large/">큰 이모티콘 규격</a>에 따로 정리했어요. 큰 이모티콘 예시는 <a href="/?demo=large">여기</a>에서 볼 수 있어요. 예시는 직접 그린 그림이에요.</p>
 
   <section aria-labelledby="spec">
     <h2 id="spec">한눈에 보는 규격</h2>
-    <table class="info">
-      <thead><tr><th scope="col">항목</th><th scope="col">움직이는</th><th scope="col">큰 이모티콘</th></tr></thead>
+    <table class="info wide">
+      <thead><tr><th scope="col">종류</th><th scope="col">개수</th><th scope="col">크기(px)</th><th scope="col">용량(1개당)</th><th scope="col">형식</th><th scope="col">프레임</th></tr></thead>
       <tbody>
-        <tr><th scope="row">개수</th><td>24개</td><td>16개</td></tr>
-        <tr><th scope="row">크기</th><td>360×360px</td><td>540×540px, 540×300px, 300×540px 중 하나</td></tr>
-        <tr><th scope="row">용량</th><td>650KB 이하</td><td>1MB 이하</td></tr>
-        <tr><th scope="row">형식</th><td>WebP 또는 PNG</td><td>WebP 또는 PNG</td></tr>
-        <tr><th scope="row">움직이는 WebP</th><td>3개 이상, 나머지는 PNG 가능</td><td>3개 이상, 나머지는 PNG 가능</td></tr>
-        <tr><th scope="row">프레임</th><td>24프레임 이하 *</td><td>24프레임 이하</td></tr>
+        <tr><th scope="row">움직이는</th><td data-label="개수">24개</td><td data-label="크기(px)">360×360px</td><td data-label="용량">650KB 이하</td><td data-label="형식">움직이는 WebP 3개 이상, 나머지는 PNG 가능</td><td data-label="프레임">24프레임 이하</td></tr>
+        <tr><th scope="row">움직이는 미니</th><td data-label="개수">35개</td><td data-label="크기(px)">180×180px</td><td data-label="용량">500KB 이하</td><td data-label="형식">움직이는 WebP 3개 이상, 나머지는 PNG 가능</td><td data-label="프레임">18프레임 이하</td></tr>
+        <tr><th scope="row">큰 이모티콘</th><td data-label="개수">16개</td><td data-label="크기(px)">540×540px, 540×300px, 300×540px 중 하나</td><td data-label="용량">1MB 이하</td><td data-label="형식">움직이는 WebP 3개 이상, 나머지는 PNG 가능</td><td data-label="프레임">24프레임 이하</td></tr>
       </tbody>
     </table>
-    <p class="small">* 움직이는 이모티콘의 24프레임 기준은 움직이는 이모티콘 페이지에서 직접 읽지 못했어요. 큰 이모티콘 페이지의 값을 같이 적용한 것이라서, 제안 전에 안내서에서 한 번 더 확인해 주세요.</p>
-    <p class="small">출처: 카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준). 규격은 바뀔 수 있어요.</p>
+    <p>안내서는 WebP를 만들 때 카카오 WebP Animator만 쓰라고 해요. 그 도구로 저장하면 반복 횟수 4회가 자동으로 들어가요. 마지막 장면은 미리보기 이미지로 쓰이니, 무슨 이모티콘인지 가장 잘 보이는 장면을 끝에 두세요.</p>
+    <p class="small">출처: 카카오 이모티콘 스튜디오가 공개한 안내서(2026년 12월 기준). 규격은 바뀔 수 있어요.</p>
     <figure class="fig">
       <img src="/assets/motion/v3/anim-01.webp" width="360" height="360" alt="이모티콘 사진관이 직접 만든 360×360px 움직이는 WebP 예시. 8장면이 반복돼요.">
       <figcaption class="small">사진관이 직접 만든 움직이는 예시(360×360px, 8프레임)예요.</figcaption>
     </figure>
   </section>
 
-  <p class="small">네 종류의 규격을 한 번에 비교하려면 <a href="/guide/">카카오톡 이모티콘 규격 정리</a>를 보세요.</p>
+  <p class="small">다섯 종류의 규격을 한 번에 비교하려면 <a href="/guide/">카카오톡 이모티콘 규격 정리</a>를 보세요.</p>
 
   <section aria-labelledby="mistakes">
     <h2 id="mistakes">자주 하는 실수</h2>
     <ul>
       <li><strong>정지 WebP를 움직이는 WebP로 센 경우.</strong> 확장자가 .webp여도 프레임이 1개뿐이면 정지 이미지예요. 움직이는 WebP는 프레임이 2개 이상이어야 하고, 3개 이상 필요해요.</li>
-      <li><strong>25프레임 이상.</strong> 프레임이 24개를 넘으면 해당 칸에 ‘프레임’ 표시가 붙어요. 실제 프레임 수를 접수증에서 확인해 주세요.</li>
-      <li><strong>용량 초과.</strong> 움직이는 이모티콘은 한 장에 650KB, 큰 이모티콘은 1MB까지예요. 프레임이 많을수록 커지기 쉬워요.</li>
+      <li><strong>프레임이 많은 경우.</strong> 움직이는·큰 이모티콘은 24프레임, 움직이는 미니는 18프레임까지예요. 넘으면 해당 칸에 ‘프레임’ 표시가 붙어요. 실제 프레임 수는 칸을 눌러 확인해 주세요.</li>
+      <li><strong>용량 초과.</strong> 움직이는 이모티콘은 한 장에 650KB, 움직이는 미니는 500KB, 큰 이모티콘은 1MB까지예요. 프레임이 많을수록 커지기 쉬워요.</li>
       <li><strong>배경을 칠한 경우.</strong> 배경은 투명해야 해요. 칠하면 네모난 판처럼 보여서 ‘배경’ 표시가 붙어요.</li>
-      <li><strong>크기가 어긋난 경우.</strong> 움직이는 이모티콘은 360×360px, 큰 이모티콘은 세 가지 크기 중 하나여야 해요.</li>
+      <li><strong>크기가 어긋난 경우.</strong> 움직이는 이모티콘은 360×360px, 움직이는 미니는 180×180px, 큰 이모티콘은 세 가지 크기 중 하나여야 해요.</li>
     </ul>
   </section>
 
   <section aria-labelledby="howto">
     <h2 id="howto">이 도구로 확인하는 법</h2>
     <ol>
-      <li><strong>종류 고르기.</strong> 홈에서 ‘움직이는’ 또는 ‘큰 이모티콘’을 골라요. 종류가 다르면 개수와 크기 기준이 달라져요.</li>
+      <li><strong>종류 고르기.</strong> 홈에서 ‘움직이는’, ‘움직이는 미니’, ‘큰 이모티콘’ 중 하나를 골라요. 종류가 다르면 개수와 크기, 프레임 기준이 달라져요.</li>
       <li><strong>파일 맡기기.</strong> ‘내 파일 올리기’ 버튼을 누르거나 파일을 화면에 끌어다 놓아요. PNG와 WebP를 섞어서 올려도 돼요.</li>
       <li><strong>접수증 보기.</strong> 접수증의 ‘움직이는 WebP’ 줄에서 움직이는 WebP가 몇 개인지, 3개 이상이면 통과로 나와요. 각 칸에는 ‘움직임 · 8프레임’처럼 프레임 수가 보이고, 정지 파일은 ‘정지’로 나와요.</li>
       <li><strong>빨강 칸 고치기.</strong> 빨강으로 표시된 칸은 원본 작업 도구에서 고쳐 다시 맡겨 주세요.</li>
@@ -118,11 +116,13 @@
   <section aria-labelledby="faq">
     <h2 id="faq">자주 묻는 질문</h2>
     <h3>정지 WebP를 섞어도 되나요?</h3>
-    <p>네. 움직이는 WebP가 3개 이상이면 나머지는 정지 WebP나 PNG여도 돼요. 다만 정지 WebP는 움직이는 WebP 개수에 들어가지 않아요.</p>
+    <p>안내서는 움직이는 WebP가 3개 이상이면 나머지는 PNG로 내도 된다고 해요. 정지 WebP는 움직이는 WebP 개수에 들어가지 않으니, 움직이지 않는 그림은 PNG로 준비하는 게 안전해요.</p>
     <h3>움직이는 이모티콘 프레임 수는 몇 개까지인가요?</h3>
-    <p>24프레임 이하예요. 큰 이모티콘 페이지에서 확인한 값을 움직이는 이모티콘에도 같이 적용했어요(위 표의 * 참고). 움직이는 WebP는 3개 이상 필요해요.</p>
+    <p>움직이는 이모티콘과 큰 이모티콘은 24프레임 이하, 움직이는 미니는 18프레임 이하예요. 움직이는 WebP는 세 종류 모두 3개 이상 필요해요.</p>
+    <h3>움직이는 미니 이모티콘은 무엇이 다른가요?</h3>
+    <p>크기는 미니와 같은 180×180px인데 개수는 42개가 아니라 35개예요. 용량은 한 장에 500KB 이하, 프레임은 18개까지예요. 움직이는 이모티콘(24프레임)에서 쓰던 파일을 줄여 쓸 때는 프레임 수도 같이 줄여야 해요.</p>
     <h3>프레임 수는 어떻게 세나요?</h3>
-    <p>WebP 파일 안의 프레임 정보를 하나씩 세요. 움직임 표시가 있고 프레임이 2개 이상일 때만 움직이는 WebP로 보고, 그 프레임 수가 24개를 넘으면 해당 칸에 표시해요. 프레임이 1개면 정지로 나와요.</p>
+    <p>WebP 파일 안의 프레임 정보를 하나씩 세요. 움직임 표시가 있고 프레임이 2개 이상일 때만 움직이는 WebP로 보고, 그 프레임 수가 종류별 기준(24개, 움직이는 미니는 18개)을 넘으면 해당 칸에 표시해요. 프레임이 1개면 정지로 나와요.</p>
     <h3>WebP 3개를 올렸는데 통과가 안 돼요.</h3>
     <p>접수증에서 3개 모두 ‘움직임’으로 나오는지 보세요. ‘정지’로 나오는 파일이 있으면 움직이는 WebP로 세지 않고, 그만큼 더 필요하다고 알려 줘요. 개수가 모자라거나 많아도 통과가 안 돼요.</p>
     <h3>올린 파일은 어디로 가나요?</h3>
@@ -130,7 +130,7 @@
   </section>
 
   <div class="page-note">
-    <p>카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준)를 바탕으로 했어요. 카카오와 관련 없는 개인 도구이며 공식 검수가 아니에요.</p>
+    <p>카카오 이모티콘 스튜디오가 공개한 안내서(2026년 12월 기준)를 바탕으로 했어요. 카카오와 관련 없는 개인 도구이며 공식 검수가 아니에요.</p>
   </div>
 </main>
 <footer class="site-foot">

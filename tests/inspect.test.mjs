@@ -68,7 +68,7 @@ test('크기: 규격과 같으면 통과, 1px만 달라도 위반이에요', () 
 });
 
 test('용량: 상한과 같으면 통과, 넘으면 위반이에요 (종류별)', () => {
-  const cases = { mini: 100, still: 150, anim: 650, large: 1024 };
+  const cases = { mini: 100, animmini: 500, still: 150, anim: 650, large: 1024 };
   for (const [k, max] of Object.entries(cases)) {
     const [w, h] = core.KINDS[k].dims[0];
     const it = { ...item(ok), w, h };
@@ -77,19 +77,22 @@ test('용량: 상한과 같으면 통과, 넘으면 위반이에요 (종류별)'
   }
 });
 
-test('형식: 미니·멈춰있는은 PNG만, 움직이는·큰은 WebP와 PNG를 받아요', () => {
+test('형식: 미니·멈춰있는은 PNG만, 움직이는 미니·움직이는·큰은 WebP와 PNG를 받아요', () => {
   assert.equal(check(item(ok, { type: 'webp' }), 'mini').type, true);
+  assert.equal(check(item(ok, { type: 'webp' }), 'animmini').type, false);
+  assert.equal(check(item(ok), 'animmini').type, false);
   assert.equal(check(item(ok, { type: 'webp', w: 360, h: 360 }), 'still').type, true);
   assert.equal(check(item(ok, { type: 'webp', w: 360, h: 360 }), 'anim').type, false);
   assert.equal(check(item(ok, { type: 'png', w: 540, h: 540 }), 'large').type, false);
   assert.equal(check(item(ok, { type: 'gif', w: 360, h: 360 }), 'anim').type, true);
 });
 
-test('프레임: 24프레임은 통과, 25프레임은 위반이에요', () => {
-  const anim = f => item(ok, { type: 'webp', w: 360, h: 360, animated: true, frames: f });
-  assert.equal(check(anim(24), 'anim').frames, false);
-  assert.equal(check(anim(25), 'anim').frames, true);
-  assert.equal(check(anim(25), 'large').frames, true);
+test('프레임: 움직이는·큰은 24프레임, 움직이는 미니는 18프레임까지 통과하고 하나만 넘어도 위반이에요', () => {
+  for (const [k, max] of [['anim', 24], ['large', 24], ['animmini', 18]]) {
+    const [w, h] = core.KINDS[k].dims[0], moving = f => item(ok, { type: 'webp', w, h, animated: true, frames: f });
+    assert.equal(check(moving(max), k).frames, false, `${k} ${max}프레임`);
+    assert.equal(check(moving(max + 1), k).frames, true, `${k} ${max + 1}프레임`);
+  }
   assert.equal(check(item(ok, { w: 360, h: 360 }), 'anim').frames, undefined, '정지 이미지는 프레임을 보지 않아요');
 });
 

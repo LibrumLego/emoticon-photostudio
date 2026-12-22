@@ -10,7 +10,7 @@ const { sampleSpecs, motionId, scenes } = vm.runInNewContext([
   fnSource('miniSpecs'), fnSource('sampleSpecs'), fnSource('motionId'), '({ sampleSpecs, motionId, scenes: SCENES })',
 ].join('\n'));
 
-for (const [kind, moving] of Object.entries({ mini: 0, still: 0, anim: 9, large: 5 })) {
+for (const [kind, moving] of Object.entries({ mini: 0, animmini: 9, still: 0, anim: 9, large: 5 })) {
   test(`${kind} 예시의 포즈, 개수, 움직이는 파일과 규격이 일치해요`, () => {
     const specs = sampleSpecs(kind);
     const k = core.KINDS[kind];
@@ -32,7 +32,7 @@ for (const [kind, moving] of Object.entries({ mini: 0, still: 0, anim: 9, large:
   });
 }
 
-test('대화 답장에 쓰는 포즈는 네 종류의 예시에 모두 있어요', () => {
+test('대화 답장에 쓰는 포즈는 모든 종류의 예시에 있어요', () => {
   for (const kind of Object.keys(core.KINDS)) {
     const ids = sampleSpecs(kind).map(s => s.id);
     for (const [, text, pose] of Object.values(scenes).flat()) {

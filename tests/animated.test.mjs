@@ -9,7 +9,7 @@ const page = readFileSync(new URL('../animated/index.html', import.meta.url), 'u
 const kbText = kb => kb >= 1024 ? `${kb / 1024}MB` : `${kb}KB`;
 
 test('가이드의 규격 수치가 KINDS와 같아요', () => {
-  for (const key of ['anim', 'large']) {
+  for (const key of ['anim', 'animmini', 'large']) {
     const k = KINDS[key];
     assert.ok(page.includes(`${k.need}개`), `${k.name} 개수`);
     assert.ok(page.includes(`${kbText(k.maxKB)} 이하`), `${k.name} 용량`);
@@ -19,9 +19,10 @@ test('가이드의 규격 수치가 KINDS와 같아요', () => {
   }
 });
 
-test('24프레임 근거와 출처를 표시해요', () => {
-  assert.ok(page.includes('큰 이모티콘 페이지의 값을 같이 적용'));
-  assert.ok(page.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준)'));
+test('프레임 기준과 출처, 미리보기 장면을 표시해요', () => {
+  assert.ok(page.includes('움직이는 이모티콘과 큰 이모티콘은 24프레임 이하, 움직이는 미니는 18프레임 이하'));
+  assert.ok(page.includes('마지막 장면은 미리보기 이미지로'));
+  assert.ok(page.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 12월 기준)'));
 });
 
 test('title·description 길이, canonical, 스크립트 없음', () => {

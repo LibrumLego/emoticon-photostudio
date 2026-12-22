@@ -31,7 +31,7 @@ test('규격표의 수치가 KINDS와 같아요', () => {
 });
 
 test('종류별 섹션과 FAQ에도 같은 수치가 있어요', () => {
-  for (const id of ['mini', 'still', 'anim', 'large']) {
+  for (const id of ['mini', 'animmini', 'still', 'anim', 'large']) {
     const k = KINDS[id];
     const sec = body.slice(body.indexOf(`<h3 id="${id}">`)).split('<h3')[1];
     assert.ok(sec.includes(`${k.need}개`), `${id} 개수`);
@@ -39,13 +39,14 @@ test('종류별 섹션과 FAQ에도 같은 수치가 있어요', () => {
     for (const [w, h] of k.dims) assert.ok(sec.includes(`${w}×${h}px`), `${id} ${w}×${h}`);
   }
   const faq = body.slice(body.indexOf('id="faq"'));
-  for (const s of ['180×180px', '360×360px', '540×540px', '100KB', '150KB', '650KB', '1MB', '24프레임 이하', '3개 이상']) assert.ok(faq.includes(s), `FAQ ${s}`);
-  assert.ok(!/dpi|ppi/i.test(page), '저장소에 없는 dpi 값을 쓰지 않아요');
+  for (const s of ['180×180px', '360×360px', '540×540px', '100KB', '500KB', '150KB', '650KB', '1MB', '24프레임 이하', '18프레임 이하', '3개 이상']) assert.ok(faq.includes(s), `FAQ ${s}`);
+  assert.deepEqual([...new Set(page.match(/\d*\s?[dp]pi/gi))], ['72dpi'], '안내서에 있는 72dpi만 써요');
 });
 
-test('24프레임 근거와 출처, 비공식 고지를 표시해요', () => {
-  assert.ok(body.includes('큰 이모티콘 페이지의 값을 같이 적용'));
-  assert.ok(body.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준), 바뀔 수 있어요'));
+test('프레임 기준과 출처, 비공식 고지를 표시해요', () => {
+  assert.ok(body.includes('움직이는 이모티콘과 큰 이모티콘은 24프레임 이하, 움직이는 미니는 18프레임 이하'));
+  for (const p of ['guide', 'animated']) assert.ok(!read(p + '/index.html').includes('직접 읽지 못했어요'), p + ': 옛 단서 문구가 없어요');
+  assert.ok(body.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 12월 기준), 바뀔 수 있어요'));
   assert.ok(body.includes('비공식'));
   assert.ok(page.includes('카카오와 관련 없는 개인 도구예요'));
   assert.ok(!/공식 (도구|검수 서비스)입니다|카카오 공식/.test(page));
@@ -150,8 +151,8 @@ test('/margin/ 페이지: 제목·설명 길이, 수치, 고지, 스크립트 �
   assert.ok(m.includes('https://emoticonphoto.com/assets/og/margin.png?v=1'));
   assert.ok(readFileSync(new URL('../assets/og/margin.png', import.meta.url)).length > 1000);
   assert.ok(m.includes('카카오와 관련 없는 개인 도구예요') && mb.includes('비공식') && mb.includes('공식 심사 기준이 아니에요'));
-  assert.ok(mb.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준), 바뀔 수 있어요'));
-  assert.ok(mb.includes('확인일 2026-11-15, 글 작성 2026-12-12'));
+  assert.ok(mb.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 12월 기준), 바뀔 수 있어요'));
+  assert.ok(mb.includes('확인일 2026-12-23, 글 작성 2026-12-12'));
   for (const h of ['왜 끝에 닿으면 문제가 되나요', "사진관의 ‘여백’ 표시 보는 법", '글자는 작게 봐도 읽혀야 해요', '다크모드에서 글자 테두리', '움직이는 이모티콘은 마지막 장면 기준', '제안 전 점검 순서', '자주 묻는 질문']) assert.ok(mb.includes(`>${h}`), h);
   assert.ok(mb.includes('<ol>') && mb.includes('href="/guide/"') && mb.includes('href="/mini/"') && mb.includes('href="/?demo"'));
   // 규격 수치는 KINDS와 같아요
@@ -186,8 +187,8 @@ for (const [dir, id, ogAlt] of [['still', 'still', '멈춰있는'], ['large', 'l
     assert.ok(faq.includes(`${k.need}개`) && faq.includes(`${kbText(k.maxKB)} 이하`), 'FAQ 수치');
     for (const [w, h2] of k.dims) assert.ok(faq.includes(`${w}×${h2}px`), `FAQ ${w}×${h2}`);
     // 출처·확인일·비공식 고지
-    assert.ok(mb.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 11월 기준), 바뀔 수 있어요'));
-    assert.ok(mb.includes('확인일 2026-11-15, 글 작성 2026-12-20'));
+    assert.ok(mb.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 12월 기준), 바뀔 수 있어요'));
+    assert.ok(mb.includes('확인일 2026-12-23, 글 작성 2026-12-20'));
     assert.ok(mb.includes('비공식') && h.includes('카카오와 관련 없는 개인 도구예요'));
     assert.ok(!/공식 (도구|검수 서비스)입니다|카카오 공식|dpi|ppi|FAQPage/i.test(h));
     // head

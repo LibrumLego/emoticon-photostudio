@@ -3,11 +3,11 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nHW6eJXz6AAgFuDr4pr53tjA7jgoMmc16YAmXuolRuQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqHe/eggIS2Pv45vKR4WE9niqkOKiaWeyaIJyz1RC9A='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
-<meta name="description" content="이모티콘 제안 전 무료 규격 검사 도구. 미니(42)·멈춰있는(32)·움직이는(24)·큰 이모티콘(16)의 사이즈·해상도·용량·투명 배경·24프레임 WebP·다크모드를 한 번에 확인하고 시트 낱장 PNG(ZIP) 분할까지 브라우저 안에서 바로 처리해요.">
+<meta name="description" content="이모티콘 제안 전 무료 규격 검사 도구. 미니(42)·움직이는 미니(35)·멈춰있는(32)·움직이는(24)·큰 이모티콘(16)의 사이즈·해상도·용량·투명 배경·WebP 프레임·다크모드를 한 번에 확인하고 시트 낱장 PNG(ZIP) 분할까지 브라우저 안에서 바로 처리해요.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#107456">
 <meta name="google-site-verification" content="4ib_xiH6ci8KLgvzAsVnPD4CcwTak3kaXyYAMGaawig">
@@ -40,14 +40,14 @@
   "applicationCategory": "DesignApplication",
   "operatingSystem": "All",
   "inLanguage": "ko",
-  "description": "이모티콘 제안 전 무료 규격 검사 도구. 미니(42)·멈춰있는(32)·움직이는(24)·큰 이모티콘(16)의 크기·용량·투명 배경·프레임·다크모드·실제 크기를 브라우저 안에서 바로 확인하고 시트 이미지를 낱장 PNG(ZIP)로 분할합니다.",
+  "description": "이모티콘 제안 전 무료 규격 검사 도구. 미니(42)·움직이는 미니(35)·멈춰있는(32)·움직이는(24)·큰 이모티콘(16)의 크기·용량·투명 배경·프레임·다크모드·실제 크기를 브라우저 안에서 바로 확인하고 시트 이미지를 낱장 PNG(ZIP)로 분할합니다.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
   "featureList": [
-    "미니·멈춰있는·움직이는·큰 이모티콘 규격 자동 검사",
+    "미니·움직이는 미니·멈춰있는·움직이는·큰 이모티콘 규격 자동 검사",
     "시트 한 장(1080x1260 등) 낱장 PNG(ZIP) 자동 분할",
     "실제 채팅창·키보드 크기 및 비슷한 그림 TOP 8 참고",
     "다크모드·12가지 대화방 색·내 배경 사진 테마 미리보기",
@@ -1312,9 +1312,9 @@ html:has(#kindDialog[open]){overflow:hidden}
           <details class="guide" id="submitCheck">
             <summary>제안 전 최종 체크리스트</summary>
             <ul class="notes">
-              <li><svg class="i"><use href="#i-ok"/></svg><span>대표·메인·탭 이미지 등 제안 화면에서 추가로 요구하는 시안까지 준비했나요?</span></li>
+              <li><svg class="i"><use href="#i-ok"/></svg><span>작가명·시리즈명과 이모티콘 기본정보까지 준비했나요?</span></li>
               <li><svg class="i"><use href="#i-ok"/></svg><span>배경이 투명하고, 글자·테두리가 다크모드에서도 잘 보이나요?</span></li>
-              <li><svg class="i"><use href="#i-ok"/></svg><span>움직이는/큰 이모티콘은 실제로 움직이는 WebP 3개 이상·24프레임 이하인가요?</span></li>
+              <li><svg class="i"><use href="#i-ok"/></svg><span>움직이는 종류라면 실제로 움직이는 WebP가 3개 이상인가요? 프레임은 24개(움직이는 미니는 18개)까지예요.</span></li>
               <li><svg class="i"><use href="#i-info"/></svg><span>타인 저작권·상표·민감 표현이 없는지 공식 제안 안내서와 한 번 더 대조해 주세요.</span></li>
             </ul>
           </details>
@@ -1516,7 +1516,7 @@ html:has(#kindDialog[open]){overflow:hidden}
     <section class="seo-ref" aria-label="이모티콘 규격표와 자주 묻는 질문">
       <div class="card">
         <h2>이모티콘 종류별 제안 규격 한눈에 보기</h2>
-        <p class="muted sub">카카오 이모티콘 스튜디오 공개 안내서(2026년 11월 기준)로 크기·용량·투명 배경·프레임·다크모드·실제 크기를 무료로 검수하고, 시트 이미지는 낱장 PNG(ZIP)로 자를 수 있어요.</p>
+        <p class="muted sub">카카오 이모티콘 스튜디오 공개 안내서(2026년 12월 기준)로 크기·용량·투명 배경·프레임·다크모드·실제 크기를 무료로 검수하고, 시트 이미지는 낱장 PNG(ZIP)로 자를 수 있어요.</p>
         <div class="tbl-wrap">
           <table class="spec-tbl">
             <thead>
@@ -1524,6 +1524,7 @@ html:has(#kindDialog[open]){overflow:hidden}
             </thead>
             <tbody>
               <tr><td><b class="spec-kind">미니</b> <a class="spec-guide" href="/mini/">시트 가이드 ›</a></td><td data-label="개수">42개</td><td data-label="크기 (px)">180×180 (시트 1080×1260)</td><td data-label="용량">100KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
+              <tr><td><b class="spec-kind">움직이는 미니</b> <a class="spec-guide" href="/animated/">WebP 가이드 ›</a></td><td data-label="개수">35개</td><td data-label="크기 (px)">180×180</td><td data-label="용량">500KB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 18프레임 이하)</td></tr>
               <tr><td><b class="spec-kind">멈춰있는</b> <a class="spec-guide" href="/still/">PNG 가이드 ›</a></td><td data-label="개수">32개</td><td data-label="크기 (px)">360×360 (360px 시트 가능)</td><td data-label="용량">150KB</td><td data-label="형식·움직임">PNG (투명 배경, 시트 분할 ZIP)</td></tr>
               <tr><td><b class="spec-kind">움직이는</b> <a class="spec-guide" href="/animated/">WebP 가이드 ›</a></td><td data-label="개수">24개</td><td data-label="크기 (px)">360×360</td><td data-label="용량">650KB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
               <tr><td><b class="spec-kind">큰 이모티콘</b> <a class="spec-guide" href="/large/">크기 가이드 ›</a></td><td data-label="개수">16개</td><td data-label="크기 (px)">540×540 / 540×300 / 300×540</td><td data-label="용량">1MB</td><td data-label="형식·움직임">PNG·WebP (움직이는 WebP 3개+, 24프레임 이하)</td></tr>
@@ -1557,7 +1558,7 @@ html:has(#kindDialog[open]){overflow:hidden}
             <summary>파일을 저장하지 않는다는 걸 어떻게 믿나요?</summary>
             <p>말만 믿지 않아도 되게, 직접 확인하는 방법이 세 가지 있어요.</p>
             <ol class="trust-steps">
-              <li><b>인터넷을 끊어 보세요.</b> 한 번 연 뒤에는 와이파이를 끄거나 비행기 모드로 바꿔도 앱이 열리고 검사돼요(움직이는·큰 이모티콘 예시는 처음 볼 때 인터넷이 필요해요). 서버로 보내지 않으니까요.</li>
+              <li><b>인터넷을 끊어 보세요.</b> 한 번 연 뒤에는 와이파이를 끄거나 비행기 모드로 바꿔도 앱이 열리고 검사돼요(움직이는 예시는 처음 볼 때 인터넷이 필요해요). 서버로 보내지 않으니까요.</li>
               <li><b>소스 코드를 읽어 보세요.</b> 코드가 공개돼 있어요. <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">GitHub에서 보기</a></li>
               <li><b>네트워크 탭을 열어 보세요.</b> 개발자도구(F12)의 네트워크 탭에서 파일을 올려도 업로드 요청이 없는 걸 볼 수 있어요. 익명 통계에 파일 이름·이미지·검사 결과는 포함되지 않아요. 피드백은 직접 보낼 때만 선택한 주제와 쓴 글이 전송돼요. 자세한 내용은 <a href="/privacy/">개인정보 처리방침</a>에 있어요.</li>
             </ol>
@@ -1568,7 +1569,7 @@ html:has(#kindDialog[open]){overflow:hidden}
           </details>
           <details>
             <summary>움직이는 WebP 3개를 올렸는데 통과가 안 돼요</summary>
-            <p>확장자가 .webp여도 정지 WebP(1프레임)는 움직이는 WebP로 인정되지 않아요. 2~24프레임으로 실제로 움직이는 WebP가 3개 이상 필요해요. 자세한 확인 방법은 <a href="/animated/">움직이는·큰 이모티콘 WebP 가이드</a>에 있어요.</p>
+            <p>확장자가 .webp여도 정지 WebP(1프레임)는 움직이는 WebP로 인정되지 않아요. 실제로 움직이는(2프레임 이상) WebP가 3개 이상 필요해요. 프레임은 24개, 움직이는 미니는 18개까지예요. 자세한 확인 방법은 <a href="/animated/">움직이는 이모티콘 WebP 가이드</a>에 있어요.</p>
           </details>
           <details>
             <summary>이모티콘 사이즈·용량·프레임 수는 어디서 한 번에 보나요?</summary>
@@ -1691,12 +1692,12 @@ html:has(#kindDialog[open]){overflow:hidden}
 
 <script>
 /* ===== 규격 (카카오 이모티콘 스튜디오가 공개한 안내서 기준) ===== */
-// 규격은 카카오 이모티콘 스튜디오가 공개한 안내서를 기준으로 했어요 (2026-11-15 확인).
-// motion: 움직이는 WebP를 min개 이상 내야 하고, 프레임은 maxFrames 이하예요.
-// 프레임 24 기준: 큰 이모티콘 페이지에 적힌 값을 움직이는 이모티콘에도 같이 적용해요.
-// 움직이는 이모티콘 페이지에서 프레임 제한은 이 세션에서 확인하지 못했어요.
+// 규격은 카카오 이모티콘 스튜디오가 공개한 안내서를 기준으로 했어요. 다섯 종류 페이지를 모두 2026-12-23에 확인했어요.
+// emoticonstudio.kakao.com/guide/image/ 아래 still-mini(mini), animated-mini(animmini), still, animated(anim), big(large)
+// motion: 움직이는 WebP를 min개 이상 내야 하고, 프레임은 maxFrames 이하예요 (움직이는·큰 24, 움직이는 미니 18).
 const KINDS = {
   mini:  { name: '미니', need: 42, dims: [[180, 180]], maxKB: 100, types: ['png'], grid: [6, 7], official: true, inline: true },
+  animmini: { name: '움직이는 미니', need: 35, dims: [[180, 180]], maxKB: 500, types: ['webp', 'png'], grid: null, official: true, inline: true, motion: { min: 3, maxFrames: 18 } },
   still: { name: '멈춰있는', need: 32, dims: [[360, 360]], maxKB: 150, types: ['png'], grid: 'free', official: true, inline: false },
   anim:  { name: '움직이는', need: 24, dims: [[360, 360]], maxKB: 650, types: ['webp', 'png'], grid: null, official: true, inline: false, motion: { min: 3, maxFrames: 24 } },
   large: { name: '큰 이모티콘', need: 16, dims: [[540, 540], [540, 300], [300, 540]], maxKB: 1024, types: ['webp', 'png'], grid: null, official: true, inline: false, motion: { min: 3, maxFrames: 24 } },
@@ -1708,22 +1709,26 @@ const VIEW = {
   large: [[132, '원본(축소)'], [110, '채팅창<br>약 110px'], [44, '키보드 목록<br>약 44px']],
 };
 VIEW.anim = VIEW.still;
+VIEW.animmini = VIEW.mini;
 const INTRO = {
   mini: { sheet: true, lead: '글자 사이에 쏙 들어가는 작은 이모티콘이에요. 42개를 시트 한 장(1080×1260px, 6열 7행)으로 올리거나 180×180px 낱장으로 올려 주세요.',
     rules: ['배경은 투명으로 만들어 주세요', '한 장에 100KB까지 돼요'],
     tips: ['글자 크기(약 20px)로 줄어도 표정이 보이는지가 가장 중요해요', '여러 개를 이어 붙이는 연결 칸은 칸 끝에 닿아도 괜찮아요', '채팅방과 말풍선 색 위에서도 잘 보이는지 확인해 주세요'] },
+  animmini: { lead: '글자 사이에 쏙 들어가는 작은 이모티콘이 움직여요. 35개를 180×180px 파일로 올려 주세요. 움직이는 WebP는 3개 이상 필요하고, 나머지는 PNG로 내도 돼요.',
+    rules: ['움직이는 WebP 3개 이상은 실제로 움직여야 해요', '18프레임 이하로 만들어 주세요', '배경은 투명으로 만들어 주세요', '한 장에 500KB까지 돼요'],
+    tips: ['마지막 장면이 미리보기 이미지로 쓰여요', '여러 개를 보내거나 글자와 같이 보내면 더 작게 보여요. 작아져도 표정이 보이는지 확인해 주세요', '여백과 다크모드는 가능하면 마지막 장면 기준으로 봐요. 재생 시간과 움직임의 자연스러움은 검사하지 못해요'] },
   still: { sheet: true, lead: '말풍선 위에 크게 붙는 기본 이모티콘이에요. 32개를 360×360px PNG 낱장으로 올려 주세요. 360px 칸으로 이어 붙인 시트 한 장도 읽을 수 있어요.',
     rules: ['배경은 투명해야 해요. 배경을 칠하면 네모난 판처럼 보여요', '한 장에 150KB까지 돼요'],
     tips: ['키보드 목록에서는 아주 작게 보여요. 글자에는 흰색 아웃라인을 넣으면 다크모드에서도 잘 보여요'] },
   anim: { lead: '움직이는 이모티콘 24개예요. 360×360px 파일로 올려 주세요. 움직이는 WebP는 3개 이상 필요하고, 나머지는 PNG로 내도 돼요.',
     rules: ['움직이는 WebP 3개 이상은 실제로 움직여야 해요', '24프레임 이하로 만들어 주세요', '배경은 투명으로 만들어 주세요', '한 장에 650KB까지 돼요'],
-    tips: ['여백과 다크모드는 가능하면 마지막 장면 기준으로 봐요. 재생 시간과 움직임의 자연스러움은 검사하지 못해요'] },
+    tips: ['마지막 장면이 미리보기 이미지로 쓰여요', '여백과 다크모드는 가능하면 마지막 장면 기준으로 봐요. 재생 시간과 움직임의 자연스러움은 검사하지 못해요'] },
   large: { lead: '채팅창에 크게 보이는 이모티콘 16개예요. 크기는 정사각형(540×540), 가로형(540×300), 세로형(300×540) 중 하나여야 해요. 움직이는 WebP는 3개 이상 필요해요.',
     rules: ['세 가지 크기 중 어느 것과도 다르면 「크기」로 표시해요', '24프레임 이하로 만들어 주세요', '배경은 투명으로 만들어 주세요', '한 장에 1MB까지 돼요'],
-    tips: ['재생이 끝나는 마지막 장면이 이모티콘샵과 키보드 미리보기에 쓰여요'] },
+    tips: ['마지막 장면이 미리보기 이미지로 쓰여요'] },
 };
 // 모든 종류가 같은 출처 안내를 써요
-const SOURCE_HINT = '카카오 이모티콘 스튜디오가 공개한 안내서를 바탕으로 했어요(2026년 11월 기준). 규격은 바뀔 수 있어요.';
+const SOURCE_HINT = '카카오 이모티콘 스튜디오가 공개한 안내서를 바탕으로 했어요(2026년 12월 기준). 규격은 바뀔 수 있어요.';
 Object.values(INTRO).forEach(v => v.hint = SOURCE_HINT);
 let switchNote = '';
 // 파일을 불러오는 동안은 true예요. 이때 탭은 반쯤 만들어진 목록을 그리지 않고 「불러오는 중」을 보여 줘요
@@ -1826,6 +1831,7 @@ function go(v, opts = {}) {
 }
 
 /* ===== 종류 ===== */
+const ro = name => { const end = (name.charCodeAt(name.length - 1) - 0xac00) % 28; return end && end !== 8 ? '으로' : '로'; }; // 미니로, 멈춰있는으로
 const kindLabel = k => k.name.endsWith('이모티콘') ? k.name : k.name + ' 이모티콘';
 const specText = k => (Array.isArray(k.grid) ? `시트 ${k.dims[0][0] * k.grid[0]}×${k.dims[0][1] * k.grid[1]}px 또는 ` : '') + `낱장 ${k.dims.map(d => d.join('×')).join(' / ')}px`;
 // 첫 화면 입력 요약 한 줄: 규격 값(KINDS)에서 만들어 값이 어긋나지 않아요
@@ -1841,7 +1847,7 @@ function specGroupsHTML(intro) {
 }
 // 버튼을 교체하지 않고 눌림 상태만 바꿔 키보드 초점을 유지해요.
 function buildKindButtons() {
-  const faces = { mini: 'chick', still: 'pup', anim: 'pink', large: 'frog' };
+  const faces = { mini: 'chick', animmini: 'kitten', still: 'pup', anim: 'pink', large: 'frog' };
   const buttons = Object.entries(KINDS).map(([k, v]) => {
     const face = `<svg aria-hidden="true"><use href="#face-${faces[k]}"/></svg>`;
     return `<button data-k="${k}">${face}${v.name}</button>`;
@@ -1872,7 +1878,7 @@ function closeKindDialog() {
 function askKindSwitch(nextKind) {
   pendingKind = nextKind;
   const next = KINDS[nextKind], cur = K();
-  $('#kindDialogTitle').textContent = `「${next.name}」으로 바꿀까요?`;
+  $('#kindDialogTitle').textContent = `「${next.name}」${ro(next.name)} 바꿀까요?`;
   if (isSample) {
     $('#kindDialogDesc').textContent = `지금 보고 있는 ${cur.name} 예시 결과(${items.length}칸)가 열려 있어요. 새 종류의 예시를 바로 보거나 첫 화면으로 이동할 수 있어요.`;
     $('#kindRecheck').textContent = `${next.name} 예시 바로 보기`;
@@ -2374,6 +2380,18 @@ function sheetOf(k, w, h) {
   const cols = Array.isArray(k.grid) ? k.grid[0] : w / cw, rows = Array.isArray(k.grid) ? k.grid[1] : h / ch;
   return Number.isInteger(cols) && Number.isInteger(rows) && cols * rows > 1 && w === cw * cols && h === ch * rows ? [cols, rows] : null;
 }
+// 올린 파일에 맞는 종류예요. 지금 종류가 맞으면 그대로, 맞는 종류가 없으면 ''
+// 크기가 같은 종류가 둘씩 있어서(미니·움직이는 미니, 멈춰있는·움직이는) 파일 형식도 봐요. 지금 종류가 PNG만 받는데
+// WebP가 제안에 필요한 최소 개수만큼 있거나 한 장만 올린 파일이 WebP면 WebP를 받는 쪽이에요. 한두 개만 섞였으면 「형식」으로 알려 줘요
+function kindFor(cur, w, h, exts) {
+  const single = exts.length === 1, webps = exts.filter(e => e === 'webp').length;
+  const fit = key => fitsKind(key, w, h, single && exts[0] === 'png'), takesWebp = key => KINDS[key].types.includes('webp');
+  const moving = webps >= (single ? 1 : 3);
+  if (fit(cur) && (takesWebp(cur) || !moving)) return cur;
+  const others = Object.keys(KINDS).filter(key => key !== cur && fit(key));
+  if (fit(cur)) return others.find(takesWebp) || cur;
+  return others.find(key => KINDS[key].types.includes(moving ? 'webp' : exts[0])) || others[0] || '';
+}
 const fitsKind = (key, w, h, canSheet) => KINDS[key].dims.some(([a, b]) => a === w && b === h) || (canSheet && !!sheetOf(KINDS[key], w, h));
 
 // 안전 상한: 한 번에 맡기는 파일 수, 파일 크기, 가로·세로(디코딩 전에 헤더에서 읽어요)
@@ -2424,17 +2442,16 @@ async function ingest(files, sample = false, id = beginRequest()) {
   if (singleUpload && !bmp) return showErr(huge ? '이미지 크기나 파일 용량이 불러오기 한도를 넘었어요.' : '이미지를 열지 못했어요. 파일을 확인해 주세요.');
   let note = '', target = kind;
   if (bmp && !sample) {
-    const fit = key => fitsKind(key, bmp.width, bmp.height, single && ext === 'png');
-    if (!fit(kind)) {
-      // 지금 종류에는 안 맞지만 다른 종류와 맞으면 그 종류로 바꿔서 검사해요 (파일 형식까지 맞는 종류 우선)
-      const others = Object.keys(KINDS).filter(key => key !== kind && fit(key));
-      const pick = others.find(key => KINDS[key].types.includes(ext)) || others[0];
-      if (pick) { target = pick; note = `파일 크기가 「${KINDS[pick].name}」 규격이라 종류를 바꿔서 검사했어요.`; }
-      else if (single) {
-        const m = `${bmp.width}×${bmp.height}px 이미지는 어느 종류의 규격과도 맞지 않아요.
+    // 지금 종류에는 안 맞지만 다른 종류와 맞으면 그 종류로 바꿔서 검사해요
+    const pick = kindFor(kind, bmp.width, bmp.height, files.map(typeOf));
+    if (pick && pick !== kind) {
+      target = pick;
+      const name = KINDS[pick].name;
+      note = fitsKind(kind, bmp.width, bmp.height) ? `WebP 파일이 있어서 「${name}」${ro(name)} 바꿔서 검사했어요.` : `파일 크기가 「${name}」 규격이라 종류를 바꿔서 검사했어요.`;
+    } else if (!pick && single) {
+      const m = `${bmp.width}×${bmp.height}px 이미지는 어느 종류의 규격과도 맞지 않아요.
 ${kindLabel(K())}은 ${specText(K())}이어야 해요.`;
-        bmp.close(); return showErr(m);
-      }
+      bmp.close(); return showErr(m);
     }
   }
   if (singleUpload && !KINDS[target].types.includes(ext)) {
@@ -2687,7 +2704,7 @@ const VIOLATION = ['open', 'type', 'size', 'weight', 'blank', 'frames', 'square'
 const NOTE = ['dark', 'margin'];
 const SHORT = { open: '열기 실패', type: '형식', size: '크기', weight: '용량', blank: '빈칸', frames: '프레임', square: '배경', dark: '다크', margin: '여백' };
 function sayProblem(key, it) {
-  const k = K(), mini = kind === 'mini';
+  const k = K(), mini = k.inline;
   return ({
     open: it.huge ? ['너무 큰 파일이라 열지 않았어요', '가로·세로 4096px, 20MB 이하로 줄여 주세요.'] : ['열 수 없는 파일이에요', '이미지 파일이 맞는지, 손상되지 않았는지 확인해 주세요.'],
     type: [`${it.type.toUpperCase() || '이 형식'} 파일은 받지 않아요`, `${k.types.join('/').toUpperCase()}로 저장해 주세요.`],
@@ -2807,7 +2824,7 @@ function drawReceipt() {
   // 참고: 안내서의 규격이 아닌 보기 점검이라 빨강을 쓰지 않아요
   const notes = [
     ['다크모드', n('dark'), n('dark') ? `${n('dark')}칸 참고` : '통과', n('dark') ? '테마 갤러리에서 확인해 보세요' : ''],
-    ['여백', n('margin'), n('margin') ? `${n('margin')}칸 참고` : '통과', n('margin') && kind === 'mini' ? '연결 칸이면 괜찮아요' : ''],
+    ['여백', n('margin'), n('margin') ? `${n('margin')}칸 참고` : '통과', n('margin') && k.inline ? '연결 칸이면 괜찮아요' : ''],
   ];
   $('#receipt').innerHTML = `<div class="rgroup"><h3>규격</h3>${rules.map(([t, ok, v, sub]) => row(t, ok ? 'ok' : 'no', v, sub)).join('')}</div>`
     + `<div class="rgroup"><h3>보기 점검(참고)</h3>${notes.map(([t, c, v, sub]) => row(t, c ? 'note' : 'ok', v, sub)).join('')}</div>`;
@@ -2850,7 +2867,7 @@ function syncFilterEmpty() {
 }
 function drawPrints(develop) {
   const box = $('#prints');
-  // 데스크톱은 네 종류 모두 한 줄 6칸이에요 (760px 이하는 CSS에서 3칸)
+  // 데스크톱은 모든 종류가 한 줄 6칸이에요 (760px 이하는 CSS에서 3칸)
   box.style.setProperty('--cols', 6);
   box.classList.toggle('night', $('#night').checked);
   const only = $('#onlyBad').checked;
@@ -3036,7 +3053,7 @@ function sizes(it) {
 }
 function sheetRow(it, dark) {
   const cells = sizes(it).map(([w, h, cap]) => `<div class="sz"><img class="ph" src="${it.src}" width="${w}" height="${h}" decoding="async" alt="">${cap}</div>`).join('');
-  const caption = isSample && K().inline ? reactions[selected][3] : '알겠어';
+  const caption = isSample && K().inline ? reactions[sampleOrder[kind]?.[selected] ?? selected][3] : '알겠어';
   const bubble = !dark && K().inline ? `<span class="bubble">${esc(caption)} <img src="${it.src}" width="18" height="18" decoding="async" alt=""></span>` : '';
   return cells + bubble;
 }
@@ -3403,11 +3420,13 @@ const faceCanvas = n => {
 };
 // 각 세트는 같은 친구들의 다른 순간을 담아요. 움직임이 있는 번호는 공개 WebP와 일치해요.
 const sampleOrder = {
+  animmini: [34,1,5,12,2,20,16,39,6,38,13,0,28,36,11,18,41,35,3,24,37,10,23,8,32,19,40,29,15,31,21,27,4,33,17],
   still: [5,0,1,3,6,8,12,11,32,17,13,7,9,15,4,24,2,36,34,20,19,16,25,31,38,26,40,39,37,28,27,33],
   anim: [0,1,9,18,7,3,27,24,5,11,6,14,15,21,17,2,19,12,33,38,40,32,39,4],
   large: [34,26,23,20,1,8,2,4,13,16,10,36,19,11,6,5]
 };
 const sampleMotion = {
+  animmini: { 0:'wag', 3:'wave', 5:'heart', 7:'jump', 9:'nod', 13:'shake', 17:'drop', 22:'jump', 26:'heart' },
   anim: { 0:'wave', 2:'nod', 5:'heart', 8:'jump', 11:'shake', 14:'drop', 17:'wave', 20:'heart', 22:'jump' },
   large: { 0:'wag', 1:'nod', 2:'jump', 3:'heart', 15:'jump' }
 };
@@ -3421,8 +3440,10 @@ function miniSpecs() {
 }
 function sampleSpecs(key) {
   if (key === 'mini') return miniSpecs();
+  const minis = miniSpecs();
   return sampleOrder[key].map((id,i) => {
     const large = key === 'large', motion = sampleMotion[key]?.[i];
+    if (key === 'animmini') return { ...minis[id], ...(motion && { motion, text:'', bare:false }), frames:motion ? 8 : 1 }; // 정지 칸은 미니와 같은 그림이에요
     const w = large ? (i%4===2 ? 300 : 540) : 360;
     const h = large ? (i%4===1 ? 300 : 540) : 360;
     return { id, w, h, motion, frames:motion ? 8 : 1,
@@ -3529,9 +3550,9 @@ const DEMO_BUILD = (() => {
     face,
     // 소개 섹션의 실제 크기 줄: 종류별 크기로 줄인 그림과 비슷한 짝 예시
     sizes: key => {
-      const sp = key === 'mini' ? null : sampleSpecs(key);
+      const sp = KINDS[key].inline ? null : sampleSpecs(key);
       const th = (i, px) => sp ? pic(sp[i], px) : face(i, px);
-      const [first, second] = { mini:[4,27], still:[0,17], anim:[3,4], large:[2,15] }[key];
+      const [first, second] = { mini:[4,27], animmini:[14,36], still:[0,17], anim:[3,4], large:[2,15] }[key];
       const pair = `<div class="pairx"><span class="chip note">비슷한 짝 · 참고</span>${th(first, 40)}<b>≈</b>${th(second, 40)}<span>작게 줄이면 헷갈릴 수 있어요</span></div>`;
       if (!sp) return `<div class="szrow"><span class="szl">20px</span>${[1, 3, 5, 8, 11, 14, 17, 19].map(i => face(i, 20)).join('')}</div><div class="szrow"><span class="szl">40px</span>${[2, 4, 6, 9, 12].map(i => face(i, 40)).join('')}</div>` + pair;
       return `<div class="szcols">${VIEW[key].map(([px, label]) => `<span>${th(0, px)}${label.replace('<br>', ' ')}</span>`).join('')}</div>` + pair;
@@ -3546,6 +3567,10 @@ const DEMO_BUILD = (() => {
       me(`최고다 진짜 ${face(11, 24)}`) +
       `<div class="ph-row me">${face(4, 40)}</div>`,
       '', '<b>글자 옆 약 24px · 단독 약 40px</b><br>글자 사이에 붙으면 이만큼 작게 보여요'),
+    animmini: () => scene(
+      you('나 방금 도착했어!') + `<div class="ph-row me"><span class="dm-tag">움직이는 예시</span>${pic(sampleSpecs('animmini')[0], 40)}</div>` +
+      me(`간식 사 놨어 ${face(16, 24)}`) + you(`진짜 최고다 ${face(23, 24)}`),
+      '', '<b>글자 옆 약 24px · 단독 약 40px</b><br>움직이는 WebP 3개 이상이 필요해요'),
     still: () => {
       const sp = sampleSpecs('still');
       const cv0 = Object.assign(document.createElement('canvas'), { width: sp[0].w, height: sp[0].h });
@@ -3602,7 +3627,7 @@ $('#motionRetry').onclick = drawDemo;
 function noFile(box) { box.innerHTML = `<div class="empty-tab"><svg class="mascot" aria-hidden="true"><use href="#face-pup"/></svg><strong>아직 올린 그림이 없어요</strong><span class="muted">내 파일을 올리거나 예시로 먼저 살펴보세요.</span><div class="empty-acts"><button class="btn btn-main btn-s" data-act="pick"><svg class="i"><use href="#i-up"/></svg>내 파일 올리기</button><button class="btn btn-line btn-s" data-act="sample"><svg class="i"><use href="#i-play"/></svg>예시로 검사해 보기</button></div></div>`; }
 let lookKey = '';
 function drawLook() {
-  const mini = kind === 'mini';
+  const mini = K().inline;
   $('#s1').style.background = mini ? skin.mine : skin.other; $('#s3').style.backgroundColor = skin.bg;
   const key = `${itemsVer}:${kind}:${loading}`;
   if (key === lookKey) return;
@@ -3870,7 +3895,7 @@ function drawThemes() {
       if (picked?.src && !picked.problems.blank) {
         emos = [picked];
       } else if (isSample) {
-        const item = items[K().inline ? pose : sampleOrder[kind].indexOf(pose)];
+        const item = items[sampleOrder[kind] ? sampleOrder[kind].indexOf(pose) : pose]; // 미니 시트는 포즈 번호가 곧 칸 순서예요
         if (item?.src) emos = [item];
       } else if (usable.length) {
         emos = K().inline && !text ? usable.slice(-3) : [usable[(i * 7 + 3) % usable.length]];
@@ -3894,7 +3919,7 @@ function line({ who, text, emos }, sk) {
 }
 
 const isDemoInit = new URLSearchParams(location.search).has('demo');
-// ?demo=still·anim·large 로 열면 그 종류의 예시를 보여 줘요 (값이 없거나 모르는 값이면 미니). 통계에는 값 없이 ?demo만 가요
+// ?demo=animmini·still·anim·large 로 열면 그 종류의 예시를 보여 줘요 (값이 없거나 모르는 값이면 미니). 통계에는 값 없이 ?demo만 가요
 const demoKind = new URLSearchParams(location.search).get('demo');
 if (isDemoInit && Object.hasOwn(KINDS, demoKind)) kind = demoKind;
 buildKindButtons();
