@@ -58,7 +58,7 @@
   node -e "const s=require('fs').readFileSync('index.html','utf8');const m=s.match(/<script>([\s\S]*?)<\/script>/);console.log('sha256-'+require('crypto').createHash('sha256').update(m[1].replace(/\r\n/g,'\n')).digest('base64'))"
   ```
   HTML은 줄바꿈을 LF로 바꿔서 읽으니, 해시도 CRLF를 LF로 바꾼 글자로 계산해야 해요(`replace(/\r\n/g,'\n')`).
-- **오프라인·설치(PWA):** `sw.js`가 사이트 자체의 공개 파일(홈·가이드·약관·방침·404·CSS·아이콘)만 브라우저 Cache Storage에 담아요. 올린 파일·파일 이름·검사 결과·배경 사진은 캐시하지 않고, 다른 출처(통계)와 GET이 아닌 요청은 건드리지 않아요. 페이지 탐색은 네트워크 우선이라 온라인이면 항상 최신 규격으로 검사하고, 끊겼을 때만 캐시를 써요. 움직이는 예시 WebP(`assets/motion/v3/`)와 글꼴(`assets/fonts/`)은 처음 받을 때 담아 두는 런타임 캐시예요.
+- **오프라인·설치(PWA):** `sw.js`가 사이트 자체의 공개 파일(홈·가이드·약관·방침·404·CSS·아이콘)만 브라우저 Cache Storage에 담아요. 올린 파일·파일 이름·검사 결과·배경 사진은 캐시하지 않고, 다른 출처(통계)와 GET이 아닌 요청은 건드리지 않아요. 페이지 탐색은 네트워크 우선이라 온라인이면 항상 최신 규격으로 검사하고, 끊겼을 때만 캐시를 써요. 새 버전의 워커는 열린 탭이 모두 닫힌 뒤에 바뀌어요(`skipWaiting`을 쓰면 배포 직후 다시 여는 화면이 가끔 멈춰서 뺐어요). 움직이는 예시 WebP(`assets/motion/v3/`)와 글꼴(`assets/fonts/`)은 처음 받을 때 담아 두는 런타임 캐시예요.
   - **VERSION 올리기:** `index.html`, `mini/`·`animated/`·`guide/`·`margin/`·`still/`·`large/`·`terms/`·`privacy/`의 HTML, `404.html`, `assets/guide.css`, 아이콘, `manifest.webmanifest`, `favicon.svg`, `apple-touch-icon.png`, 또는 `sw.js`의 `PRECACHE` 목록을 바꾸면 VERSION을 올려요. 계산은 `node tests/pwa-version.mjs`(값 출력), `node tests/pwa-version.mjs --write`(sw.js에 반영)이고, 어긋나면 `npm test`가 실패해요.
   - **서비스 워커 끄기(킬 스위치):** 문제가 생기면 `sw.js`를 아래 내용으로 바꿔 배포해요. 브라우저가 새 `sw.js`를 받으면 캐시를 모두 지우고 등록을 해제해요(`sw.js`는 `no-cache`라 바로 반영돼요). 그 뒤 `index.html`의 등록 코드도 지워요.
     ```js

@@ -47,6 +47,8 @@ async function put(key, res) {
   }
 }
 
+// skipWaiting을 쓰지 않아요. 바로 끼어들면, 그 순간 페이지를 다시 여는 사람의 요청이 끝나는 워커에 걸려서 화면이 멈춰요(크롬에서 재현).
+// 새 워커는 열린 탭이 없을 때 바뀌어요. 페이지는 늘 네트워크에서 먼저 받아서, 기다리는 동안에도 최신 화면이 보여요
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const c = await caches.open(CACHE);
@@ -55,7 +57,6 @@ self.addEventListener('install', event => {
       if (!res.ok || res.type !== 'basic') throw new Error(`precache ${path}`);
       await c.put(new Request(self.location.origin + path), await clean(res));
     }));
-    await self.skipWaiting();
   })());
 });
 

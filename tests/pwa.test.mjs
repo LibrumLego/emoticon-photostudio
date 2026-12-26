@@ -9,9 +9,12 @@ import { precacheList, expectedVersion, readSw } from './pwa-version.mjs';
 const origin = 'https://emoticonphoto.com';
 const PAGES = ['index.html', 'mini/index.html', 'animated/index.html', 'guide/index.html', 'margin/index.html', 'still/index.html', 'large/index.html', 'terms/index.html', 'privacy/index.html', '404.html'];
 
+// 워커 안에서는 '/mini/'처럼 줄인 주소도 되니, 가짜 Request도 사이트 주소를 붙여요
+class SwRequest extends Request { constructor(u, o) { super(new URL(u.url || u, origin), o); } }
 // 가짜 self·caches·fetch로 sw.js를 실행해요
 function loadSw({ network }) {
   const listeners = {};
+  let skipped = 0;
   const store = new Map();
   const keyOf = r => (typeof r === 'string' ? r : r.url);
   const cache = {
@@ -19,15 +22,16 @@ function loadSw({ network }) {
     put: async (req, res) => { store.set(keyOf(req), res); },
   };
   const caches = { open: async () => cache, keys: async () => [], delete: async () => true };
-  const self = { location: { origin }, addEventListener: (t, f) => { listeners[t] = f; }, skipWaiting: async () => {}, clients: { claim: async () => {} } };
-  const ctx = vm.createContext({ self, caches, fetch: async req => network(req), Request, Response, URL, Promise, Error, TypeError });
+  const self = { location: { origin }, addEventListener: (t, f) => { listeners[t] = f; }, skipWaiting: async () => { skipped++; }, clients: { claim: async () => {} } };
+  const ctx = vm.createContext({ self, caches, fetch: async req => network(req), Request: SwRequest, Response, URL, Promise, Error, TypeError });
   vm.runInContext(readSw(), ctx, { filename: 'sw.js' });
   const run = (url, { method = 'GET', mode = 'cors' } = {}) => {
     let responded;
     listeners.fetch({ request: { url, method, mode, headers: new Headers() }, respondWith: p => { responded = Promise.resolve(p); } });
     return responded;
   };
-  return { run, store };
+  const install = () => { let done; listeners.install({ waitUntil: p => { done = p; } }); return done; };
+  return { run, store, install, skipped: () => skipped };
 }
 // sw.js는 ok이고 type === 'basic'일 때만 캐시하므로, 그렇게 보이는 가짜 응답을 써요
 const basic = (body, status = 200) => ({
@@ -63,6 +67,13 @@ test('온라인이면 캐시가 아니라 항상 새 네트워크 응답을 써�
   const sw = loadSw({ network: async () => basic('v' + ++n) });
   assert.equal(await (await sw.run(origin + '/', { mode: 'navigate' })).text(), 'v1');
   assert.equal(await (await sw.run(origin + '/', { mode: 'navigate' })).text(), 'v2');
+});
+
+test('새 워커는 바로 끼어들지 않아요: 페이지를 다시 여는 순간에 바뀌면 그 요청이 멈춰요', async () => {
+  const sw = loadSw({ network: async () => basic('x') });
+  await sw.install();
+  assert.equal(sw.skipped(), 0, 'install에서 skipWaiting을 부르지 않아요');
+  assert.deepEqual([...sw.store.keys()], precacheList().map(p => origin + p), '설치할 때 목록을 모두 담아요');
 });
 
 test('ok가 아닌 응답은 캐시하지 않아요', async () => {
