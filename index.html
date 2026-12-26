@@ -389,7 +389,7 @@ footer a{color:var(--navy);text-underline-offset:3px}
 /* 그림 한 장만 올렸을 때: 대화방 모습이 먼저 나와요 */
 .one-note{font-size:14px;color:#557166}
 .one-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.one-rooms .room{min-height:0;justify-content:center;padding:16px 10px}
+.one-rooms .room{min-height:0;justify-content:center;padding:16px;gap:12px}
 .one-rooms .msg{max-width:100%}
 .one-chat .btn{margin-top:12px;width:100%;min-height:44px;justify-content:center}
 .desk.one .summary-strip{display:none}
@@ -408,10 +408,24 @@ footer a{color:var(--navy);text-underline-offset:3px}
   .desk.one > .inspector{grid-row:7}
 }
 @media screen and (min-width:1181px){.desk.one > .inspector{grid-column:3;grid-row:5/7}}
+@media screen and (min-width:761px) and (max-width:1180px){
+  .desk.one .rail{padding:16px}
+  .desk.one .receipt{margin-top:12px;padding-top:6px}
+  .desk.one .receipt .row{padding-block:5px}
+}
 @media screen and (max-width:760px){
   #fixBtn{flex-basis:100%}
   .fix-note,.fix-box{padding:10px 12px}
   #kindNote .linkbtn{display:block;min-height:44px;margin-bottom:-6px}
+  .desk.one > #kindNote{display:flex;align-items:center;gap:10px;padding:6px 10px;line-height:1.45}
+  .desk.one > #kindNote .linkbtn{flex:none;margin:0}
+  .desk.one .one-chat .board-head::after{content:none}
+  .one-rooms .room{padding:10px;gap:8px}
+  .one-rooms .bub{padding:5px 8px}
+}
+@media screen and (max-width:360px){
+  .one-rooms .room{padding:8px 6px}
+  .one-rooms .bub{padding-inline:6px;font-size:13px}
 }
 .rail-title{display:flex;align-items:center;gap:8px}
 .rail-title h2,.board h2,.inspector .title h2{display:flex;align-items:center;gap:7px;font-weight:810;font-size:20px;letter-spacing:-.04em}
