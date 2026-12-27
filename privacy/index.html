@@ -33,6 +33,7 @@
   <ul>
     <li>업로드한 이미지, 파일 이름, 이미지에서 얻은 픽셀 정보, 검사 결과, 대화방 배경 사진은 수집하지 않아요.</li>
     <li>이 정보는 브라우저 메모리에서만 처리하고, 서버로 보내거나 저장하지 않아요. 탭을 닫으면 사라져요.</li>
+    <li>세트를 모은 그림 한 장도 브라우저 메모리에서만 만들고, 창을 닫으면 지워요. 공유하기를 누르면 기기의 공유 창이 열리고, 직접 고른 앱으로만 그림이 전달돼요.</li>
     <li>쿠키와 localStorage는 쓰지 않아요. 오프라인에서도 열리도록 사이트 자체의 공개 파일(HTML·CSS·아이콘·예시 그림)만 브라우저 캐시(Cache Storage)에 보관해요. 올린 파일, 파일 이름, 검사 결과, 배경 사진은 캐시하지 않아요. 브라우저 설정의 사이트 데이터 삭제로 지울 수 있어요.</li>
   </ul>
   <h2>2. 익명 사용 통계 (Umami Cloud)</h2>
@@ -42,7 +43,7 @@
     <li>사용법·규격 안내 페이지(/guide/, /make/, /mini/, /animated/, /margin/, /still/, /large/)의 방문도 세요. 안내 페이지에서 검사 화면으로 넘어갈 때는 go(어느 안내 페이지였는지) 한 가지만 더 보내요.</li>
     <li>어느 사이트에서 들어왔는지는 그 사이트의 도메인만 받아요. 페이지 경로와 검색어는 받지 않아요.</li>
     <li>홍보 링크에는 from=threads처럼 정해진 출처 표시만 붙을 수 있어요. 정해진 값이 아니면 버려요.</li>
-    <li>이벤트 종류와 고정 코드값: upload(종류, 파일 개수 구간, 시트 여부, 종류 자동 전환 여부), sample(종류), tab, print, zip(종류), fix(종류, 파일 개수 구간), share, guide, contact, filter, skin, scene, go. 값은 mini·animmini·still·anim·large처럼 정해진 영어 코드만 보내요.</li>
+    <li>이벤트 종류와 고정 코드값: upload(종류, 파일 개수 구간, 시트 여부, 종류 자동 전환 여부), sample(종류), tab, print, zip(종류), fix(종류, 파일 개수 구간), collage(종류), share, guide, contact, filter, skin, scene, go. 값은 mini·animmini·still·anim·large처럼 정해진 영어 코드만 보내요.</li>
     <li>파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요.</li>
     <li>다음 경우에는 통계를 보내지 않아요: 로컬이나 파일로 연 경우, 브라우저의 Do Not Track 또는 Global Privacy Control이 켜진 경우, 주소에 ?notrack이 있는 경우, 검색 엔진·링크 미리보기 같은 자동 프로그램이 연 경우.</li>
   </ul>

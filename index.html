@@ -3,7 +3,7 @@
 <head>
 <!-- 콘텐츠 보안 정책: connect-src는 익명 통계, 공개 움직이는 예시, 피드백 접수 경로만 허용해요. 올린 파일은 브라우저 안에서만 열려요.
      frame-ancestors는 메타 태그로 지정할 수 없어서 Cloudflare Pages의 _headers에 함께 넣었어요. script-src 해시는 README의 개발 메모에 계산 방법이 있어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ngo0hL3A6FYWPve0Gy3q2kVAakJ52bOpomvBpzfcY58='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5nMDMSHnUE6tsTyaRAv/7KdJfLqv/+Ygpgt9OhpERBs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src https://gateway.umami.is https://emoticonphoto.com/assets/motion/v3/ https://emoticonphoto.com/api/feedback; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이모티콘 규격 검사 | 이모티콘 사진관</title>
@@ -49,6 +49,7 @@
   "featureList": [
     "미니·움직이는 미니·멈춰있는·움직이는·큰 이모티콘 규격 자동 검사",
     "시트 한 장(1080x1260 등) 낱장 PNG(ZIP) 자동 분할",
+    "이모티콘 세트를 모은 그림 한 장(PNG) 만들기",
     "실제 채팅창·키보드 크기 및 비슷한 그림 TOP 8 참고",
     "다크모드·12가지 대화방 색·내 배경 사진 테마 미리보기",
     "이미지 검사와 미리보기는 브라우저 안에서만 처리"
@@ -1118,7 +1119,7 @@ body:has(dialog[open]) #afterCheck{display:none}
   .emo-pick{width:50px;height:50px}
   #v-themes:has(.phone) .gallery-hint{display:block}
 }
-html:has(#kindDialog[open]){overflow:hidden}
+html:has(#kindDialog[open],#collage[open]){overflow:hidden}
 .kind-dialog{width:min(420px,calc(100% - 28px));max-width:none;padding:22px 22px 18px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);word-break:keep-all}
 .kind-dialog::backdrop{background:#142d28a6}
 .kind-dialog h2{margin:0 0 8px;font-size:20px;letter-spacing:-.04em;color:var(--navy)}
@@ -1127,6 +1128,50 @@ html:has(#kindDialog[open]){overflow:hidden}
 .kind-dialog-acts .btn{width:100%;justify-content:center;min-height:46px}
 .kind-dialog-cancel{border:0;background:none;color:var(--ink-2);font-size:14px;font-weight:700;padding:8px;min-height:42px;cursor:pointer;border-radius:10px}
 .kind-dialog-cancel:hover{background:#eff5ee;color:var(--ink)}
+/* 한 장으로 모으기 */
+.result-actions .btn{min-height:44px}
+#collageBtn{color:#165c47;background:#edf8f3;box-shadow:inset 0 0 0 1.5px #91bda9}
+#collageBtn:hover{background:#d9efe6;box-shadow:inset 0 0 0 1.5px var(--accent)}
+@media (min-width:761px) and (max-width:1000px){
+  .result-actions:has(#collageBtn:not([hidden])){gap:6px}
+  .result-actions:has(#collageBtn:not([hidden])) .btn{padding-inline:9px;gap:5px;letter-spacing:-.025em}
+}
+@media (max-width:760px){
+  .result-actions:has(#collageBtn:not([hidden])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-actions:has(#zipBtn[hidden] + #fixBtn[hidden]) #collageBtn,
+  .result-actions:has(#zipBtn:not([hidden]) + #fixBtn:not([hidden]) + #collageBtn:not([hidden])) .reload{grid-column:1/-1}
+  .result-actions:has(#collageBtn:not([hidden])) .btn{letter-spacing:-.035em;line-height:1.35}
+}
+@media (min-width:390px) and (max-width:760px){
+  .result-actions:has(#zipBtn[hidden] + #fixBtn[hidden] + #collageBtn:not([hidden])){grid-template-columns:auto auto auto}
+  .result-actions:has(#zipBtn[hidden] + #fixBtn[hidden]) #collageBtn{grid-column:auto}
+}
+@media (max-width:374px){
+  .result-actions:has(#collageBtn:not([hidden])) .btn{font-size:13px;padding-inline:3px;gap:3px}
+}
+.collage{width:min(520px,calc(100% - 24px));padding:18px 18px 8px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}
+.collage h2{outline:none;position:relative;isolation:isolate;width:fit-content;margin:0 auto 14px;font-size:clamp(17px,5vw,21px);line-height:1.4;text-align:center;text-wrap:balance}
+.collage h2::after{content:"";position:absolute;z-index:-1;inset:auto 0 1px;height:8px;background:#ffcf62;transform:rotate(-1deg);border-radius:50% 30%}
+.collage img{max-width:100%;max-height: min(560px,calc(100vh - 285px));max-height:clamp(140px,100dvh - 285px,560px);margin:auto;border-radius:12px}
+#collageSay{margin:12px 0 0;text-wrap:pretty;line-height:1.5}
+.collage .in-app{margin:12px 0 0}
+.collage:has(.in-app:not([hidden])) img{max-height:clamp(150px,100dvh - 450px,480px)}
+.collage:has(.in-app:not([hidden])){scroll-padding-bottom:130px}
+.collage .in-app p{font-size:13px;line-height:1.55;margin:0;color:var(--ink)}
+.collage .kind-dialog-acts{position:sticky;bottom:-8px;background:var(--paper);padding-top:12px;gap:4px 9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.collage .kind-dialog-acts .btn{padding:10px 4px;gap:6px}
+#collageShare[hidden] + #collageSave,.collage .collage-note,#collageClose{grid-column:1/-1}
+#collageShare:not([hidden]) + #collageSave{background:var(--paper);color:var(--navy);box-shadow:inset 0 0 0 1.5px #91bda9}
+#collageShare:not([hidden]) + #collageSave:hover{background:var(--sky)}
+.collage .collage-note{margin:4px 0 0;text-align:center;font-size:13px}
+.collage .collage-note:empty{display:none}
+#collageClose{min-height:44px}
+@media (max-width:480px){
+  .collage{padding:14px 12px 6px}
+  .collage h2{margin-bottom:10px}
+  .collage .kind-dialog-acts{bottom:-6px}
+  #collageSay{font-size:13px;margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -1212,6 +1257,7 @@ html:has(#kindDialog[open]){overflow:hidden}
   <symbol id="i-resume" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10-6.5z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 3c1 0 1.6 1 1.6 2.4V9l7.4 4.6v2L13.6 13v4.4l2 1.6v1.4L12 19.4 8.4 20.4V19l2-1.6V13L3 15.6v-2L10.4 9V5.4C10.4 4 11 3 12 3z"/></symbol>
+  <symbol id="i-collage" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 14h18M13 3v11M8 14v7M13 9h8"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
@@ -1341,6 +1387,7 @@ html:has(#kindDialog[open]){overflow:hidden}
         <div class="result-actions">
           <button class="btn btn-line" id="zipBtn" hidden><svg class="i"><use href="#i-down"/></svg>낱장 PNG 받기 (ZIP)</button>
           <button class="btn btn-line" id="fixBtn" hidden><svg class="i"><use href="#i-down"/></svg><span>크기 맞춘 PNG 받기</span></button>
+          <button class="btn btn-line" id="collageBtn" aria-haspopup="dialog" hidden><svg class="i" aria-hidden="true"><use href="#i-collage"/></svg><span>한 장으로 모으기</span></button>
           <button class="btn btn-line" id="printBtn"><svg class="i"><use href="#i-print"/></svg>인쇄·PDF</button>
           <button class="btn btn-main reload" data-act="pick"><svg class="i"><use href="#i-up"/></svg>다른 파일 올리기</button>
         </div>
@@ -1416,6 +1463,18 @@ html:has(#kindDialog[open]){overflow:hidden}
         <button type="button" class="kind-dialog-cancel" id="kindCancel">지금 결과 계속 보기</button>
       </div>
     </dialog>
+
+    <dialog id="collage" class="kind-dialog collage" aria-labelledby="collageTitle">
+      <h2 id="collageTitle" tabindex="-1" autofocus></h2>
+      <p id="collageSay"></p>
+      <div class="fix-box in-app" id="inAppCollage" hidden></div>
+      <div class="kind-dialog-acts">
+        <button type="button" class="btn btn-main" id="collageShare" hidden><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>공유하기</button>
+        <button type="button" class="btn btn-main" id="collageSave"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>그림 받기</button>
+        <p class="collage-note" id="collageNote" role="status"></p>
+        <button type="button" class="kind-dialog-cancel" id="collageClose">닫기</button>
+      </div>
+    </dialog>
     <div class="landing" id="landing">
       <div class="tour">
       <p class="explore">사진관 이용 안내</p>
@@ -1455,6 +1514,7 @@ html:has(#kindDialog[open]){overflow:hidden}
             <ul class="pts">
               <li><b>01.png부터 42.png까지</b>순서대로 이름 붙인 낱장이 ZIP 파일 하나로 나와요.</li>
               <li><b>멈춰있는 시트도 돼요</b>360px 칸으로 이어 붙인 시트는 인식한 칸 수만큼 나눠요.</li>
+              <li><b>거꾸로 한 장으로도 모아요</b>검사한 이모티콘을 하늘색 배경에 모은 그림 한 장으로 받거나 공유해요.</li>
             </ul>
             <a class="btn btn-line" href="/mini/">미니 시트 가이드 보기 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
@@ -1541,7 +1601,7 @@ html:has(#kindDialog[open]){overflow:hidden}
           <div class="feat-copy">
             <span class="feat-ic" aria-hidden="true"><svg class="i"><use href="#i-lock"/></svg></span>
             <h2 id="f5-t">파일은 기기 밖으로 <br>나가지 않아요</h2>
-            <p>검사⁠·⁠시트 분할⁠·⁠크기 맞추기⁠·⁠ZIP 만들기⁠·⁠배경 사진 미리보기는 모두 이 브라우저 안에서만 처리해요. 인터넷을 끊은 상태에서도 검사가 끝나요.</p>
+            <p>검사⁠·⁠시트 분할⁠·⁠크기 맞추기⁠·⁠ZIP 만들기⁠·⁠한 장으로 모으기⁠·⁠배경 사진 미리보기는 모두 이 브라우저 안에서만 처리해요. 인터넷을 끊은 상태에서도 검사가 끝나요.</p>
             <ul class="pts">
               <li><b>한 번 열면 앱처럼 설치⁠·⁠오프라인 검사</b>설치해도 올린 파일은 저장되지 않아요. 움직이는⁠·⁠큰 이모티콘 예시는 처음 볼 때 인터넷이 필요해요.</li>
               <li><b>소스 공개</b>코드를 읽고, 네트워크 탭에서 업로드 요청이 없는 것도 직접 볼 수 있어요.</li>
@@ -1611,8 +1671,12 @@ html:has(#kindDialog[open]){overflow:hidden}
             <p>네. 시트 한 장을 올리면 자동으로 칸별 검수를 해요. 미니(1080×1260px, 6열 7행)나 360px 칸으로 이어 붙인 멈춰있는 시트가 대상이에요. 검수가 끝나면 검사 결과 위쪽 「낱장 PNG 받기 (ZIP)」 버튼으로 내려받을 수 있어요. 미니는 01.png부터 42.png까지, 멈춰있는 시트는 인식된 칸 수만큼 순서대로 나와요. 시트는 한 장만 따로 올려야 나눠져요. 낱장 여러 개는 한 번에 100개까지 함께 올릴 수 있어요.</p>
           </details>
           <details>
+            <summary>이모티콘 세트를 그림 한 장으로 모을 수 있나요?</summary>
+            <p>네. 두 개 이상 올려서 검사한 다음 결과 위쪽 「한 장으로 모으기」를 누르면, 하늘색 대화방 배경에 이모티콘을 모두 모은 그림 한 장이 나와요. PNG로 받거나 휴대폰에서 바로 공유할 수 있어서 스레드나 인스타그램에 올리기 좋아요. 움직이는 이모티콘은 한 장면만 들어가고, 그림 아래에는 사진관 이름이 작게 들어가요.</p>
+          </details>
+          <details>
             <summary>올린 이미지나 배경 사진이 서버에 저장되나요?</summary>
-            <p>아니요. 파일 검수, 시트 분할, 크기 맞추기, ZIP 만들기, 대화방 배경 미리보기는 모두 이 브라우저 메모리 안에서만 처리해요. 서버로 보내거나 저장하지 않아요. 탭을 닫으면 바로 사라져요.</p>
+            <p>아니요. 파일 검수, 시트 분할, 크기 맞추기, ZIP 만들기, 한 장으로 모으기, 대화방 배경 미리보기는 모두 이 브라우저 메모리 안에서만 처리해요. 서버로 보내거나 저장하지 않아요. 탭을 닫으면 바로 사라져요.</p>
           </details>
           <details id="faq-trust">
             <summary>파일을 저장하지 않는다는 걸 어떻게 믿나요?</summary>
@@ -1799,6 +1863,7 @@ function beginRequest() {
   feedbackPrompt.reset();
   if (drawer.open) drawer.close();
   if ($('#kindDialog')?.open) $('#kindDialog').close();
+  if ($('#collage')?.open) $('#collage').close();
   loading = false;
   refreshTab();
   return ++requestId;
@@ -1981,7 +2046,7 @@ function recheckAsKind(nextKind) {
   selected = firstBad >= 0 ? firstBad : firstNote >= 0 ? firstNote : 0;
   $('.receipt-toggle').setAttribute('aria-expanded', 'false');
   drawNote();
-  $('#fixNote').hidden = true; syncFix();
+  $('#fixNote').hidden = true; syncFix(); syncCollage();
   drawReceipt(); drawPrints(false); drawInspector(); drawOne(); refreshTab();
   scrollTo({ top: 0 });
 }
@@ -2135,8 +2200,8 @@ function drawInApp() {
     btn.onclick = async () => { btn.textContent = await copyText(url) ? '복사했어요. 크롬이나 사파리에 붙여 넣어 주세요' : '주소 복사 실패'; };
   };
   fill($('#inAppIntake'), '검사는 여기서도 돼요. PNG나 ZIP을 받으려면 크롬이나 사파리로 열어 주세요.');
-  fill($('#inAppDesk'), '크롬이나 사파리로 열고 파일을 다시 올려 주세요. 올린 파일은 저장하지 않아서 따라가지 않아요.');
-  $('#inAppIntake').hidden = false;
+  for (const id of ['#inAppDesk', '#inAppCollage']) fill($(id), '크롬이나 사파리로 열고 파일을 다시 올려 주세요. 올린 파일은 저장하지 않아서 따라가지 않아요.');
+  $('#inAppIntake').hidden = $('#inAppCollage').hidden = false;
 }
 
 /* ===== 크기 맞춰 받기 ===== */
@@ -2183,23 +2248,24 @@ function planOf(it) {
   if (it.fit?.kind !== kind) it.fit = { kind, plan: fitPlan(K().dims, it.w, it.h, inkBox(it.canvas)), done: null };
   return it.fit.plan;
 }
+// 절반 아래로 줄일 때는 반씩 나눠 줄여서 선이 덜 거칠어요
+function drawSmooth(x, src, dx, dy, dw, dh) {
+  while (src.width / 2 >= dw && src.height / 2 >= dh) {
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(src.width / 2), height: Math.round(src.height / 2) });
+    const cx = c.getContext('2d');
+    cx.imageSmoothingQuality = 'high';
+    cx.drawImage(src, 0, 0, c.width, c.height);
+    src = c;
+  }
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(src, dx, dy, dw, dh);
+}
 async function fitBlob(it) {
   const p = planOf(it);
   const out = Object.assign(document.createElement('canvas'), { width: p.tw, height: p.th });
   const x = out.getContext('2d');
-  if (p.mode === 'scale') {
-    // 절반 아래로 줄일 때는 반씩 나눠 줄여서 선이 덜 거칠어요
-    let src = it.canvas;
-    while (src.width / 2 >= p.dw && src.height / 2 >= p.dh) {
-      const c = Object.assign(document.createElement('canvas'), { width: Math.round(src.width / 2), height: Math.round(src.height / 2) });
-      const cx = c.getContext('2d');
-      cx.imageSmoothingQuality = 'high';
-      cx.drawImage(src, 0, 0, c.width, c.height);
-      src = c;
-    }
-    x.imageSmoothingQuality = 'high';
-    x.drawImage(src, p.dx, p.dy, p.dw, p.dh);
-  } else {
+  if (p.mode === 'scale') drawSmooth(x, it.canvas, p.dx, p.dy, p.dw, p.dh);
+  else {
     x.imageSmoothingEnabled = false;
     x.drawImage(it.canvas, p.dx, p.dy);
   }
@@ -2257,6 +2323,118 @@ async function fixDownload(list) {
   }
 }
 $('#fixBtn').onclick = () => fixDownload(items.filter(canFix));
+
+/* ===== 한 장으로 모으기 =====
+   올린 이모티콘을 하늘색 대화방 배경에 모두 모은 PNG 한 장을 만들어요. 스레드나 인스타그램에 바로 올릴 그림이에요.
+   그림은 이 탭의 메모리에서만 만들고, 창을 닫으면 지워요. 공유하기는 기기의 공유 창에 넘기기만 하고 받을 앱은 직접 골라요 */
+// 폭 1080px, 비율은 인스타그램 글이 받는 1.91:1부터 4:5까지. grow: 작은 원본이 흐려지지 않게 키우는 한도
+const COLLAGE = { w: 1080, minH: 566, maxH: 1350, pad: 54, gap: 16, foot: 100, grow: 1.6, bg: '#bacee0', name: '이모티콘 사진관' };
+// 모을 칸: 열렸고 그림이 있는 칸이에요. 여러 장에 섞인 시트 크기 파일은 빼요
+const canCollage = it => !!(it.canvas && !it.broken && !it.problems.blank && !sheetOf(K(), it.w, it.h));
+// 가로와 세로 한도를 함께 보고, 칸 크기가 비슷하면 빈자리가 적은 배열을 골라요.
+function collagePlan(n, side) {
+  const { w, minH, maxH, pad, gap, foot, grow } = COLLAGE;
+  const fit = (space, count) => Math.floor((space + gap) / count - gap);
+  let rows, cell, best = 0;
+  for (let cols = 2; cols <= n; cols++) {
+    const lines = Math.ceil(n / cols);
+    const size = Math.min(fit(w - pad * 2, cols), fit(maxH - pad - foot, lines));
+    const score = size * Math.sqrt(n / (cols * lines));
+    if (score > best) { best = score; rows = lines; cell = size; }
+  }
+  cell = Math.min(cell, Math.floor(side * grow));
+  const height = rows * cell + (rows - 1) * gap;
+  const h = Math.max(minH, pad + height + foot), top = Math.round((pad + h - foot - height) / 2);
+  const spots = [];
+  for (let r = 0; r < rows; r++) {
+    const count = Math.round((r + 1) * n / rows) - Math.round(r * n / rows);
+    const left = Math.round((w - count * cell - (count - 1) * gap) / 2);
+    for (let i = 0; i < count; i++) spots.push([left + i * (cell + gap), top + r * (cell + gap)]);
+  }
+  return { w, h, cell, spots };
+}
+async function collageBlob(list) {
+  const long = it => Math.max(it.w, it.h), p = collagePlan(list.length, Math.max(...list.map(long)));
+  const cv = Object.assign(document.createElement('canvas'), { width: p.w, height: p.h }), x = cv.getContext('2d');
+  // 글꼴이 막혀 있거나 늦으면 기다리지 않고 시스템 글꼴로 써요
+  await Promise.race([document.fonts.load(`700 32px ${FONT}`, COLLAGE.name), new Promise(ok => setTimeout(ok, 2000))]).catch(() => {});
+  x.fillStyle = COLLAGE.bg;
+  x.fillRect(0, 0, p.w, p.h);
+  // 규격 크기는 종류마다 가장 긴 변이 같아서, 그림마다 칸에 맞추면 세트 안의 크기 비율이 그대로예요.
+  // 크기가 틀린 큰 그림이 하나 섞여도 나머지가 작아지지 않아요
+  list.forEach((it, i) => {
+    const s = Math.min(p.cell / long(it), COLLAGE.grow), w = Math.max(1, Math.round(it.w * s)), h = Math.max(1, Math.round(it.h * s));
+    drawSmooth(x, it.canvas, p.spots[i][0] + Math.round((p.cell - w) / 2), p.spots[i][1] + Math.round((p.cell - h) / 2), w, h);
+  });
+  x.font = `700 32px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#4b6478';
+  x.fillText(COLLAGE.name, p.w / 2, p.h - COLLAGE.foot / 2);
+  return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('toBlob')), 'image/png'));
+}
+const collageBox = $('#collage');
+let collageFile = null, gathering = false;
+const syncCollage = () => { $('#collageBtn').hidden = items.filter(canCollage).length < 2; };
+async function openCollage() {
+  const list = items.filter(canCollage), ver = itemsVer, n = list.length, out = items.length - n;
+  if (gathering || n < 2) return;
+  gathering = true;
+  $('#collageBtn').setAttribute('aria-disabled', 'true');
+  try {
+    const blob = await collageBlob(list);
+    const img = Object.assign(new Image(), { id: 'collageImg', alt: `하늘색 배경에 이모티콘 ${n}개를 모은 그림`, src: URL.createObjectURL(blob) });
+    await img.decode().catch(() => {}); // 다 읽은 다음 창을 띄워서 높이가 튀지 않아요
+    if (ver !== itemsVer) return URL.revokeObjectURL(img.src); // 만드는 사이에 결과가 바뀌었으면 옛 그림은 버려요
+    collageFile = new File([blob], `emoticon-${kind}-set-${n}.png`, { type: 'image/png' });
+    $('#collageTitle').textContent = `이모티콘 ${n}개를 한 장에 모았어요`;
+    $('#collageSay').before(img);
+    // 공유하기는 휴대폰·태블릿에서만 보여 줘요. 컴퓨터에서는 받아서 올리는 쪽이 익숙해요
+    const share = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [collageFile] });
+    $('#collageShare').hidden = !share;
+    // 아이폰은 받은 파일이 사진 앱이 아니라 파일 앱에 들어가서 길을 알려 줘요
+    $('#collageSay').textContent = '스레드나 인스타그램에 올리기 좋은 그림이에요. 이\u00a0기기에서 만들고 서버로 보내지 않아요.'
+      + (list.some(it => it.animated) ? ' 움직이는 이모티콘은 한 장면만 들어가요.' : '')
+      + (out ? ` 빈칸이나 열 수 없는 파일 등 ${out}개는 뺐어요.` : '')
+      + (share && /iPhone|iPad|iPod/.test(navigator.userAgent) ? ' 사진 앱에 넣으려면 공유하기에서 이미지 저장을 눌러 주세요.' : '');
+    $('#collageNote').textContent = '';
+    if (collageBox.showModal) collageBox.showModal();
+    else collageBox.setAttribute('open', '');
+  } catch {
+    if (ver === itemsVer) showErr('그림을 만들지 못했어요. 다시 시도해 주세요.');
+  } finally {
+    gathering = false;
+    $('#collageBtn').removeAttribute('aria-disabled');
+  }
+}
+// 받거나 공유한 횟수만 세요: 종류뿐이에요. 페이지마다 종류별 첫 1회이고, 예시로 눌러 본 것은 세지 않아요
+function collageUsed() {
+  if (!isSample) trackOnce('collage:' + kind, 'collage', { kind });
+  feedbackPrompt.schedule(900);
+}
+function closeCollage() {
+  if (collageBox.close) collageBox.close();
+  else { collageBox.removeAttribute('open'); collageBox.dispatchEvent(new Event('close')); }
+}
+$('#collageBtn').onclick = openCollage;
+$('#collageSave').onclick = () => {
+  saveBlob(collageFile, collageFile.name);
+  collageUsed();
+  $('#collageNote').textContent = inApp ? `그림을 만들었어요. ${maybeSaved()}` : '그림을 받았어요.';
+};
+$('#collageShare').onclick = async () => {
+  try { await navigator.share({ files: [collageFile] }); collageUsed(); }
+  catch (e) { if (e.name !== 'AbortError') $('#collageNote').textContent = '공유 창을 열지 못했어요. 그림 받기를 눌러 주세요.'; }
+};
+$('#collageClose').onclick = closeCollage;
+// 창 바깥을 눌렀을 때만 닫아요(테두리 안쪽 여백도 e.target은 창이라서 자리를 봐요)
+collageBox.addEventListener('click', e => {
+  const b = collageBox.getBoundingClientRect();
+  if (e.target === collageBox && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) closeCollage();
+});
+collageBox.addEventListener('close', () => {
+  const img = $('#collageImg');
+  URL.revokeObjectURL(img.src);
+  img.remove();
+  collageFile = null;
+});
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch {}
   try {
@@ -2931,7 +3109,7 @@ function done(prev, up) {
   $('.receipt-toggle').setAttribute('aria-expanded', 'false');
   drawNote();
   $('#zipBtn').hidden = !(isSheet && items.some(it => it.blob));
-  $('#fixNote').hidden = true; syncFix();
+  $('#fixNote').hidden = true; syncFix(); syncCollage();
   drawReceipt(); drawPrints(true); drawInspector(); drawOne(); refreshTab();
   feedbackPrompt.schedule(15000);
   if (prev) dropUrls(prev);
