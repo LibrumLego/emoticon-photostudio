@@ -41,7 +41,7 @@ a:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 3px; border-radius
   body { font-size: 15px; }
   .card { border-radius: 18px; box-shadow: 4px 5px 0 #263f37; padding: 20px 16px; }
   .actions a { padding: 8px 12px; font-size: 14px; }
-  .card table.info th { white-space: normal; }
+  .card table.info th { white-space: normal; overflow-wrap: break-word; } /* 띄어쓰기에서만 줄을 바꿔요(사이/즈 방지) */
 }
 @media print {
   :root { background: white; }
@@ -131,4 +131,136 @@ table.info.wide td[data-label="개수"] { white-space: nowrap; }
 @media (max-width: 700px) {
   .sizes-still { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sizes-large { gap: 6px; }
+}
+
+/* 만들기 순서 */
+.make h1::after { display: none; }
+.make .seven { color: var(--accent); background: linear-gradient(transparent 73%, #ffcc63 73% 92%, transparent 92%); }
+.make .flow ol, .make .after { list-style: none; margin: 0; padding: 0; }
+.make .flow ol { border: 1px solid #a6caba; border-radius: 14px; background: #edf8f3; }
+.make .flow li { margin: 0; }
+.make .flow li + li { border-top: 1px dashed #b6d2c6; }
+.make .flow a {
+  display: grid;
+  grid-template-columns: 26px 11em 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  min-height: 46px;
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.4;
+  letter-spacing: -.03em;
+}
+.make .flow a::before {
+  content: counter(list-item);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+}
+.make .flow span { color: #44665d; font-size: 13px; }
+.make .flow a::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 3px 4px;
+}
+.make .flow a:is(:hover, :focus-visible) { background: #d6eee3; }
+.make .flow a:is(:hover, :focus-visible)::before { color: var(--ink); background: #ffcc63; }
+.make .before { margin-top: 24px; padding: 18px; border-radius: 14px; background: #fff5d9; border: 1px solid #eed599; }
+.make .before h2 { margin: 0; border: 0; padding: 0; color: var(--ink); font-size: 18px; }
+.make .before ul { margin-bottom: 0; padding-left: 19px; }
+.make .step h2 { display: flex; align-items: baseline; gap: 10px; color: var(--ink); text-wrap: balance; }
+.make .no {
+  flex: none;
+  border-radius: 8px;
+  background: #ffcc63;
+  padding: 4px 9px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.make .step h2:target .no { background: var(--accent); color: white; }
+.make .fig { break-inside: avoid; }
+.make .fig img { background: none; border: none; border-radius: 0; }
+.make .rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.make .room {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 14px 6px;
+  background: #bacee0;
+  print-color-adjust: exact;
+}
+.make .night { background: #111418; }
+.make .room span { padding: 3px 10px; font-size: 13px; font-weight: bold; border-radius: 11px 11px 11px 2px; background: white; }
+.make .night span { color: white; background: #2c2f36; }
+
+.make .frames {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) 36px minmax(64px, 20%);
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px;
+  background: #edf8f3;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #165c47;
+}
+.make .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.make .strip img, .make picture { border: 1px solid #b5d5c6; background: var(--paper); border-radius: 9px; }
+.make picture { max-width: 100%; border: 2px solid var(--accent); background: #fff5d9; }
+.make .frames strong:last-child { grid-column: 3; }
+.make .arrow { width: 18px; border-top: 2px solid; position: relative; }
+.make .arrow::after { content: ""; position: absolute; right: 0; top: -6px; width: 8px; height: 8px; border: solid; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+.make .after { margin: 18px 0; }
+.make .after li { margin: 0; position: relative; display: grid; grid-template-columns: 2.5em 1fr; gap: 8px; padding-left: 24px; }
+.make .after strong { color: #165c47; }
+.make .after li:not(:last-child) { padding-bottom: 14px; }
+.make .after li:not(:last-child)::before { content: ""; position: absolute; left: 6px; top: .875em; height: 100%; border-left: 2px solid #a6caba; }
+.make .after li::after { content: ""; position: absolute; left: 0; top: calc(.875em - 7px); width: 10px; height: 10px; background: var(--paper); border: 2px solid var(--accent); border-radius: 50%; }
+.make .after li:last-child::after { background: #ffcc63; }
+
+@media (max-width: 600px) {
+  .make .meta { font-size: 13px; letter-spacing: -.035em; text-wrap: balance; }
+  .make h1 { margin: 14px 0; font-size: clamp(22px, 6.7vw, 26px); }
+  .make .actions { margin: 16px 0; gap: 6px; }
+  .make .actions a { padding-inline: 8px; letter-spacing: -.03em; }
+  .make .flow a { grid-template-columns: 26px 1fr auto auto; gap: 6px; padding-inline: 8px; min-height: 44px; }
+  .make .before { padding: 14px; }
+  .make .step h2 { font-size: 20px; }
+  .make .frames { grid-template-columns: 1fr 22px 24%; gap: 4px; padding: 10px 6px; }
+  .make .strip { gap: 2px; }
+}
+@media (max-width: 359px) {
+  .make .actions a { font-size: 13px; padding-inline: 6px; }
+  .make .flow a { grid-template-columns: 26px 1fr auto; row-gap: 1px; }
+  .make .flow span { grid-column: 2; }
+  .make .flow a::before, .make .flow a::after { grid-row: 1 / 3; }
+  .make .flow a::after { grid-column: 3; }
+}
+@media print {
+  .make { font-size: 15px; line-height: 1.6; }
+  .make h2 { margin-top: 24px; padding-top: 16px; }
+  .make .flow, .make .before, .make table, .make .step[aria-labelledby="review"] { break-inside: avoid; }
+  .make h3 { margin-top: 10px; }
+  .make p { margin: 5px 0; }
+  .make .page-note { margin-top: 12px; }
+  .make .after { line-height: 1.6; }
+  .make .after li::after { top: calc(.8em - 7px); }
+  .make .after li:not(:last-child)::before { top: .8em; }
+  .make .flow a::before, .make .no, .make .room span, .make .after li::after { print-color-adjust: exact; }
 }

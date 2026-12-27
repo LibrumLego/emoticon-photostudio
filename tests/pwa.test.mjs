@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { root, html } from './harness.mjs';
-import { precacheList, expectedVersion, readSw } from './pwa-version.mjs';
+import { precacheList, expectedVersion, readSw, fileOf, htmlPages, sharedUrl, SHARED } from './pwa-version.mjs';
 
 const origin = 'https://emoticonphoto.com';
-const PAGES = ['index.html', 'mini/index.html', 'animated/index.html', 'guide/index.html', 'margin/index.html', 'still/index.html', 'large/index.html', 'terms/index.html', 'privacy/index.html', '404.html'];
+const PAGES = ['index.html', 'mini/index.html', 'animated/index.html', 'guide/index.html', 'margin/index.html', 'still/index.html', 'large/index.html', 'make/index.html', 'terms/index.html', 'privacy/index.html', '404.html'];
 
 // 워커 안에서는 '/mini/'처럼 줄인 주소도 되니, 가짜 Request도 사이트 주소를 붙여요
 class SwRequest extends Request { constructor(u, o) { super(new URL(u.url || u, origin), o); } }
@@ -83,11 +83,24 @@ test('ok가 아닌 응답은 캐시하지 않아요', async () => {
 });
 
 test('precache 목록은 같은 출처 공개 파일뿐이에요', () => {
-  const expected = ['/', '/mini/', '/animated/', '/guide/', '/margin/', '/still/', '/large/', '/terms/', '/privacy/', '/404.html', '/assets/guide.css', '/assets/track.js', '/favicon.svg', '/apple-touch-icon.png',
+  const expected = ['/', '/mini/', '/animated/', '/guide/', '/margin/', '/still/', '/large/', '/make/', '/terms/', '/privacy/', '/404.html', ...SHARED.map(sharedUrl), '/favicon.svg', '/apple-touch-icon.png',
     '/manifest.webmanifest', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png', '/assets/icons/icon-maskable-512.png'];
   assert.deepEqual(precacheList(), expected);
   for (const p of precacheList()) assert.ok(p.startsWith('/') && !p.startsWith('//') && !p.includes('://'), p);
   assert.equal(precacheList().some(p => p.includes('og.png') || p.includes('motion')), false, 'og.png와 예시 WebP는 미리 담지 않아요');
+});
+
+// 옛 파일을 가지고 있는 방문자도 새 페이지를 새 스타일로 봐야 해요: 내용이 바뀌면 주소도 바뀌어요
+test('안내 페이지의 공용 CSS·통계 스크립트 주소에 내용 해시가 붙어요 (어긋나면 node tests/pwa-version.mjs --write)', async () => {
+  const [css, js] = SHARED.map(sharedUrl);
+  assert.deepEqual(htmlPages().map(p => fileOf(p).slice(root.length)).sort(), [...PAGES].sort(), 'HTML은 모두 캐시 목록에 있어요');
+  for (const p of PAGES) {
+    const used = [...readFileSync(root + p, 'utf8').matchAll(/(?:href|src)="(\/assets\/(?:guide\.css|track\.js)[^"]*)"/g)].map(m => m[1]);
+    assert.deepEqual(used, p === 'index.html' ? [] : /^(terms|privacy|404)/.test(p) ? [css] : [css, js], p);
+  }
+  const sw = loadSw({ network: async req => basic('new:' + req.url) });
+  sw.store.set(origin + SHARED[0] + '?v=00000000', basic('old'));
+  assert.equal(await (await sw.run(origin + css)).text(), 'new:' + origin + css, '옛 스타일이 저장돼 있어도 새 주소는 네트워크에서 받아요');
 });
 
 test('VERSION이 캐시 목록 파일 내용과 맞아요 (어긋나면 node tests/pwa-version.mjs --write)', () => {

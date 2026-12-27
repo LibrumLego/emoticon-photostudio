@@ -65,13 +65,13 @@ test('head: title·description·canonical, 서비스 이름에는 카카오를 �
 });
 
 test('실행 스크립트는 같은 출처 track.js뿐이고 외부 출처가 없어요', () => {
-  assert.deepEqual([...page.matchAll(/<script\b([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"' && a !== 'src="/assets/track.js" defer'), []);  // 같은 출처 통계 스크립트(assets/track.js)만 허용
+  assert.deepEqual([...page.matchAll(/<script\b([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"' && !/^src="\/assets\/track\.js\?v=[0-9a-f]{8}" defer$/.test(a)), []);  // 같은 출처 통계 스크립트(assets/track.js)만 허용
   assert.deepEqual([...page.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map(m => m[1])
     .filter(u => !u.startsWith('https://emoticonphoto.com/') && !u.startsWith('https://github.com/LibrumLego/')), []);
 });
 
 test('JSON-LD가 파싱되고 Article·BreadcrumbList만 있어요 (FAQPage 없음)', () => {
-  for (const [p, url] of [['guide/index.html', 'guide'], ['mini/index.html', 'mini'], ['animated/index.html', 'animated'], ['margin/index.html', 'margin'], ['still/index.html', 'still'], ['large/index.html', 'large']]) {
+  for (const [p, url] of [['guide/index.html', 'guide'], ['mini/index.html', 'mini'], ['animated/index.html', 'animated'], ['margin/index.html', 'margin'], ['still/index.html', 'still'], ['large/index.html', 'large'], ['make/index.html', 'make']]) {
     const html = read(p);
     const blocks = ldBlocks(html);
     assert.equal(blocks.length, 1, p);
@@ -80,7 +80,7 @@ test('JSON-LD가 파싱되고 Article·BreadcrumbList만 있어요 (FAQPage 없�
     assert.ok(!/FAQPage/.test(html), `${p} FAQPage 금지`);
     const [a, b] = blocks[0]['@graph'];
     assert.equal(a.inLanguage, 'ko');
-    assert.equal(a.datePublished, { margin: '2026-12-12', still: '2026-12-20', large: '2026-12-20' }[url] || '2026-12-11');
+    assert.equal(a.datePublished, { margin: '2026-12-12', still: '2026-12-20', large: '2026-12-20', make: '2026-12-27' }[url] || '2026-12-11');
     assert.ok(a.dateModified >= a.datePublished);
     assert.equal(a.publisher['@type'], 'Organization');
     assert.equal(a.publisher.name, '이모티콘 사진관');
@@ -115,11 +115,11 @@ test('feed.xml이 RSS 2.0이고 항목 주소가 sitemap에 있어요', () => {
   }
   assert.deepEqual(stack, []);
   const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
-  assert.equal(items.length, 6);
+  assert.equal(items.length, 7);
   const sitemap = read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const links = items.map(i => i.match(/<link>([^<]+)<\/link>/)[1]);
-  assert.deepEqual(links, ['https://emoticonphoto.com/guide/', 'https://emoticonphoto.com/mini/', 'https://emoticonphoto.com/animated/', 'https://emoticonphoto.com/margin/', 'https://emoticonphoto.com/still/', 'https://emoticonphoto.com/large/']);
+  assert.deepEqual(links, ['https://emoticonphoto.com/guide/', 'https://emoticonphoto.com/mini/', 'https://emoticonphoto.com/animated/', 'https://emoticonphoto.com/margin/', 'https://emoticonphoto.com/still/', 'https://emoticonphoto.com/large/', 'https://emoticonphoto.com/make/']);
   for (const [i, it] of items.entries()) {
     assert.ok(locs.includes(links[i]), links[i]);
     assert.ok(it.includes(`<guid isPermaLink="true">${links[i]}</guid>`));
@@ -135,8 +135,11 @@ test('feed.xml이 RSS 2.0이고 항목 주소가 sitemap에 있어요', () => {
   assert.equal(redirects.some(f => f === '/feed.xml' || f === '/guide' || f === '/guide/*' || f === '/guide/'), false, '_redirects가 막지 않아요');
 });
 
-test('모든 페이지 footer에 /guide/ 링크가 있어요', () => {
-  for (const p of ['index.html', 'terms/index.html', 'privacy/index.html', '404.html']) assert.ok(read(p).includes('<a href="/guide/">규격 정리</a>'), p);
+test('모든 페이지 footer에 /guide/와 /make/ 링크가 있어요', () => {
+  for (const p of ['index.html', 'terms/index.html', 'privacy/index.html', '404.html', ...['guide', 'make', 'mini', 'animated', 'margin', 'still', 'large'].map(d => d + '/index.html')]) {
+    const foot = read(p).slice(read(p).indexOf('<footer'));
+    assert.ok(foot.includes('<a href="/guide/">규격 정리</a>') && foot.includes('<a href="/make/">만들기 순서</a>'), p);
+  }
 });
 
 test('/margin/ 페이지: 제목·설명 길이, 수치, 고지, 스크립트 없음', () => {
@@ -201,7 +204,7 @@ for (const [dir, id, ogAlt] of [['still', 'still', '멈춰있는'], ['large', 'l
     assert.deepEqual([og.readUInt32BE(16), og.readUInt32BE(20)], [1200, 630]);
     for (const key of ['og:description', 'twitter:description']) assert.ok(h.match(new RegExp(`${key}" content="([^"]+)"`))[1].length <= 60, key);
     // 스크립트는 track.js뿐, 외부 출처 없음, 그림은 같은 출처 파일
-    assert.deepEqual([...h.matchAll(/<script\b([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"' && a !== 'src="/assets/track.js" defer'), []);
+    assert.deepEqual([...h.matchAll(/<script\b([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"' && !/^src="\/assets\/track\.js\?v=[0-9a-f]{8}" defer$/.test(a)), []);
     assert.deepEqual([...h.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map(m => m[1]).filter(u => !u.startsWith('https://emoticonphoto.com/') && !u.startsWith('https://github.com/LibrumLego/')), []);
     const figs = [...mb.matchAll(/<figure[\s\S]*?<\/figure>/g)].map(m => m[0]).join('');
     const srcs = [...figs.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]);
@@ -215,6 +218,75 @@ for (const [dir, id, ogAlt] of [['still', 'still', '멈춰있는'], ['large', 'l
     for (const href of ['/guide/', `/?demo=${id}`, '/animated/']) assert.ok(mb.includes(`href="${href}"`), href);
   });
 }
+
+// /make/: 만들기 순서 7단계. 순서·기간·이름 규칙은 카카오 이모티콘 스튜디오 안내서(작가 안내서·운영 원칙)를 2026-12-27에 읽고 적었어요
+test('/make/ 페이지: 7단계 순서, 수치, 출처·고지, 바깥 링크', () => {
+  const h = read('make/index.html');
+  const mb = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+  const kinds = Object.values(KINDS);
+  // head: 제목에 카카오톡은 무엇에 대한 글인지 설명하는 말로만 쓰고 비공식을 함께 적어요
+  const title = h.match(/<title>([^<]+)<\/title>/)[1];
+  assert.ok(title.startsWith('카카오톡 이모티콘 만들기') && title.includes('(비공식)'));
+  assert.ok(h.match(/name="description" content="([^"]+)"/)[1].length <= 120);
+  for (const k of ['og:description', 'twitter:description']) assert.ok(h.match(new RegExp(`${k}" content="([^"]+)"`))[1].length <= 60, k);
+  assert.ok(h.includes('<link rel="canonical" href="https://emoticonphoto.com/make/">') && h.includes('<meta property="og:url" content="https://emoticonphoto.com/make/">'));
+  assert.ok(h.includes('https://emoticonphoto.com/assets/og/make.png?v=1'));
+  const og = readFileSync(new URL('../assets/og/make.png', import.meta.url));
+  assert.deepEqual([og.subarray(1, 4).toString(), og.readUInt32BE(16), og.readUInt32BE(20)], ['PNG', 1200, 630]);
+  // 순서 목록 7개가 같은 순서의 단계 제목으로 이어져요
+  const flow = mb.slice(mb.indexOf('class="flow"'), mb.indexOf('</nav>', mb.indexOf('class="flow"')));
+  const ids = [...flow.matchAll(/<a href="#([a-z]+)">/g)].map(m => m[1]);
+  assert.equal(ids.length, 7);
+  const heads = [...mb.matchAll(/<h2 id="([a-z]+)"><span class="no">(\d)단계<\/span>/g)].map(m => [m[1], Number(m[2])]);
+  assert.deepEqual(heads, ids.map((id, i) => [id, i + 1]));
+  // 수치는 KINDS와 같아요
+  const table = mb.slice(mb.indexOf('<table'), mb.indexOf('</table>'));
+  const rows = Object.fromEntries([...table.matchAll(/<tr><th scope="row"><a href="[^"]+">([^<]+)<\/a><\/th>([\s\S]*?)<\/tr>/g)].map(m => [m[1], m[2]]));
+  const faq = mb.slice(mb.indexOf('id="faq"'));
+  for (const k of kinds) {
+    assert.ok(rows[k.name]?.includes(`${k.need}개`), `${k.name} 개수`);
+    for (const [w, x] of k.dims) assert.ok(rows[k.name].includes(`${w}×${x}`), `${k.name} ${w}×${x}`);
+    assert.ok(k.motion ? rows[k.name].includes(`WebP ${k.motion.min}개 이상`) : rows[k.name].includes('PNG만'), `${k.name} 움직임`);
+    assert.ok(faq.includes(`${k.need}개`), `FAQ ${k.name} 개수`);
+  }
+  const needs = kinds.map(k => k.need);
+  assert.equal(mb.match(new RegExp(`${Math.min(...needs)}개에서 ${Math.max(...needs)}개`, 'g'))?.length, 2, '개수 범위');
+  assert.ok(mb.includes(`장면은 ${KINDS.anim.motion.maxFrames}장까지, 움직이는 미니는 ${KINDS.animmini.motion.maxFrames}장까지`) && KINDS.large.motion.maxFrames === KINDS.anim.motion.maxFrames);
+  assert.ok(mb.includes('1080×1260px') && mb.includes('78×78px') && mb.includes('16KB 이하'));
+  // 안내서에서 확인한 기간과 조건
+  for (const s of ['2~4주', '24시간 안에는', '30일 안에', '180일 안에', '약 1~3개월', '원천세 3.3%', '생성형 AI', '만 14세 미만', '한글로 15자', '한글 22자']) assert.ok(mb.includes(s), s);
+  assert.ok(mb.includes('카카오 이모티콘 스튜디오가 공개한 안내서(2026년 12월 기준), 바뀔 수 있어요') && mb.includes('확인일 2026-12-27, 글 작성 2026-12-27'));
+  assert.ok(mb.includes('비공식') && h.includes('카카오와 관련 없는 개인 도구예요'));
+  assert.ok(!/공식 (도구|검수 서비스)입니다|카카오 공식|FAQPage|HowTo/.test(h));
+  // 바깥 링크는 안내서 원문과 소스 코드뿐이고, 스크립트는 track.js뿐이에요
+  const out = [...h.matchAll(/<a\b([^>]*)>/g)].map(m => m[1]).filter(a => /href="https?:/.test(a));
+  for (const a of out) assert.ok(a.includes('rel="noopener"') && /href="https:\/\/(emoticonstudio\.kakao\.com\/(webp-animator|guideline|guide)?|github\.com\/LibrumLego\/emoticon-photostudio)"/.test(a), a);
+  assert.equal(out.length, 5);
+  assert.deepEqual([...h.matchAll(/<script\b([^>]*)>/gi)].map(m => m[1].trim()).filter(a => a !== 'type="application/ld+json"' && !/^src="\/assets\/track\.js\?v=[0-9a-f]{8}" defer$/.test(a)), []);
+  // 그림은 자체 예시 파일이고 인라인 스타일이 없어요
+  assert.ok(!/\sstyle=|<style/.test(mb), 'CSP style-src self: 인라인 스타일 없음');
+  const imgs = [...mb.matchAll(/<img\b([^>]*)>/g)].map(m => m[1]).filter(a => !a.includes('/favicon.svg'));
+  assert.ok(imgs.length >= 3, '예시 그림');
+  for (const a of imgs) {
+    assert.ok(/ width="\d+"/.test(a) && / height="\d+"/.test(a) && / alt="/.test(a) && a.includes('loading="lazy"'), a);
+    const src = a.match(/src="([^"]+)"/)[1];
+    assert.ok(/^\/assets\/(samples|motion\/v3)\//.test(src) && readFileSync(new URL('..' + src, import.meta.url)).length > 500, src);
+  }
+  if (mb.includes('/assets/motion/')) assert.ok(mb.includes('<source media="(prefers-reduced-motion: reduce)"'), '움직임 줄이기에서는 멈춘 그림');
+  for (const href of ['/', '/?demo=still', '/guide/', '/mini/', '/animated/', '/still/', '/large/', '/margin/']) assert.ok(mb.includes(`href="${href}"`), href);
+});
+
+test('홈과 다른 안내 페이지가 만들기 순서로 이어져요', () => {
+  const home = read('index.html');
+  assert.ok(home.includes('<a href="/make/">이모티콘 만들기 순서 ›</a>') && home.includes('<summary>이모티콘은 어떤 순서로 만드나요?</summary>'));
+  for (const p of ['guide', 'mini', 'animated', 'still', 'large']) {
+    const h = read(p + '/index.html');
+    assert.ok(h.slice(h.indexOf('<main'), h.indexOf('</main>')).includes('처음 만든다면 <a href="/make/">이모티콘 만들기 순서</a>부터 보세요'), p);
+  }
+  assert.ok(read('sitemap.xml').includes('<loc>https://emoticonphoto.com/make/</loc>'));
+  assert.ok(read('README.md').includes('"https://emoticonphoto.com/make/"'), 'IndexNow 주소 목록');
+  assert.ok(read('privacy/index.html').includes('/make/, /mini/'), '방침의 안내 페이지 목록');
+});
 
 test('홈 규격표·규격 정리·움직이는 가이드가 새 가이드로 이어져요', () => {
   const home = read('index.html');

@@ -3,9 +3,9 @@
   <channel>
     <title>이모티콘 사진관 가이드</title>
     <link>https://emoticonphoto.com/</link>
-    <description>카카오톡 이모티콘 제안 전 점검 가이드(비공식 개인 도구). 종류별 사이즈·개수·용량·프레임 수를 정리해요.</description>
+    <description>카카오톡 이모티콘 제안 전 점검 가이드(비공식 개인 도구). 종류별 사이즈·개수·용량·프레임 수와 만드는 순서를 정리해요.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 23 Dec 2026 02:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0900</lastBuildDate>
     <atom:link href="https://emoticonphoto.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>카카오톡 이모티콘 규격 정리: 사이즈·해상도·용량·프레임 수 (비공식)</title>
@@ -48,6 +48,13 @@
       <guid isPermaLink="true">https://emoticonphoto.com/large/</guid>
       <pubDate>Sun, 20 Dec 2026 10:00:00 +0900</pubDate>
       <description>큰 이모티콘은 540×540·540×300·300×540px 중 하나로 16개, 한 장에 1MB 이하예요. 움직이는 WebP 3개와 24프레임까지 제안 전에 점검해요.</description>
+    </item>
+    <item>
+      <title>카카오톡 이모티콘 만들기: 처음부터 제안까지 7단계 순서 (비공식)</title>
+      <link>https://emoticonphoto.com/make/</link>
+      <guid isPermaLink="true">https://emoticonphoto.com/make/</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0900</pubDate>
+      <description>종류 고르기, 캔버스 맞추기, 한 장 먼저 그리기, 개수 채우기, 규격 점검, 제안, 심사까지 카카오톡 이모티콘을 만드는 순서를 7단계로 정리했어요.</description>
     </item>
   </channel>
 </rss>

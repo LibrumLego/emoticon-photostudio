@@ -1,4 +1,4 @@
-// 안내 페이지(/guide/, /mini/, /animated/, /margin/, /still/, /large/)용 assets/track.js: 방문 1회와 go 1회, 보내지 않는 조건, CSP
+// 안내 페이지(/guide/, /make/, /mini/, /animated/, /margin/, /still/, /large/)용 assets/track.js: 방문 1회와 go 1회, 보내지 않는 조건, CSP
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -79,15 +79,20 @@ test('안내 페이지: / 로 시작하는 홈 링크도 go로 세고, 안내가
   const a = load({ pathname: '/guide/' });
   a.click('/');
   assert.deepEqual(a.sent[1].body.payload.data, { page: 'guide' });
+  const m = load({ pathname: '/make/' });
+  m.click('https://emoticonstudio.kakao.com/');
+  assert.equal(m.sent.length, 1, '바깥 링크는 세지 않아요');
+  m.click('/');
+  assert.deepEqual(m.sent[1].body.payload.data, { page: 'make' });
   const b = load({ pathname: '/privacy/' });
   b.click('/');
   assert.equal(b.sent.length, 1);
 });
 
-test('안내 페이지 여섯 곳이 track.js를 불러오고 CSP가 script-src self·통계 주소만 열어요', () => {
-  for (const p of ['guide', 'mini', 'animated', 'margin', 'still', 'large']) {
+test('안내 페이지 일곱 곳이 track.js를 불러오고 CSP가 script-src self·통계 주소만 열어요', () => {
+  for (const p of ['guide', 'make', 'mini', 'animated', 'margin', 'still', 'large']) {
     const t = readFileSync(`${root}${p}/index.html`, 'utf8');
-    assert.equal(t.match(/<script src="\/assets\/track\.js" defer><\/script>/g)?.length, 1, p);
+    assert.equal(t.match(/<script src="\/assets\/track\.js\?v=[0-9a-f]{8}" defer><\/script>/g)?.length, 1, p);
     const csp = t.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
     const dir = Object.fromEntries(csp.split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
     assert.deepEqual(dir['script-src'], ["'self'"], p);
