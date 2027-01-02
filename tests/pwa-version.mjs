@@ -18,7 +18,7 @@ export function fileOf(path) {
   return root + rel.slice(1);
 }
 // 안내 페이지가 함께 쓰는 파일이에요. 주소에 내용 해시(?v=)를 붙여서, 내용이 바뀌면 브라우저와 서비스 워커에 남은 옛 파일 대신 새 파일을 받아요
-export const SHARED = ['/assets/guide.css', '/assets/track.js'];
+export const SHARED = ['/assets/guide.css', '/assets/track.js', '/assets/ogq.css', '/assets/ogq.js'];
 export const htmlPages = (sw = readSw()) => precacheList(sw).filter(p => p.endsWith('/') || p.endsWith('.html'));
 export function sharedUrl(path) {
   const text = readFileSync(fileOf(path), 'utf8').replace(/\r\n/g, '\n');

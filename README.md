@@ -29,14 +29,16 @@
 | 멈춰있는 | 32 | 360×360 | 150KB | PNG |
 | 움직이는 | 24 | 360×360 | 650KB | WebP 3개 이상(실제로 움직여야 해요) + PNG, 24프레임 이하 |
 | 큰 이모티콘 | 16 | 540×540 / 540×300 / 300×540 | 1MB | WebP 3개 이상 + PNG, 24프레임 이하 |
+| 네이버 OGQ 스티커 (`/ogq/`) | 24 (+ 메인 1·탭 1) | 740×640 (메인 240×240, 탭 96×74) | 1MB | PNG, 투명 배경, RGB, 72dpi 이상 |
 
-규격은 카카오 이모티콘 스튜디오가 공개한 안내서를 바탕으로 했어요(2026년 12월 기준). 규격은 바뀔 수 있어요. 다섯 종류 페이지(`emoticonstudio.kakao.com/guide/image/` 아래 `still-mini`·`animated-mini`·`still`·`animated`·`big`)를 2026-12-23에 모두 확인했고, 프레임 기준은 움직이는·큰 24, 움직이는 미니 18이에요.
+규격은 카카오 이모티콘 스튜디오가 공개한 안내서를 바탕으로 했어요(2026년 12월 기준). 규격은 바뀔 수 있어요. 다섯 종류 페이지(`emoticonstudio.kakao.com/guide/image/` 아래 `still-mini`·`animated-mini`·`still`·`animated`·`big`)를 2026-12-23에 모두 확인했고, 프레임 기준은 움직이는·큰 24, 움직이는 미니 18이에요. 네이버 OGQ 스티커(`/ogq/`) 규격은 OGQ 크리에이터 스튜디오 공식 가이드(가이드 날짜 2026-09-08)를 2027-01-02에 확인했어요.
 
-카카오와 무관한 개인 도구예요. 카카오 이모티콘 스튜디오의 공식 검수가 아니에요. 카카오톡은 (주)카카오의 상표예요.
+카카오·네이버·OGQ와 무관한 개인 도구예요. 공식 검수가 아니에요. 카카오톡은 (주)카카오의 상표예요.
 
 ## 파일 구조
 - `index.html`은 홈과 검사 도구, `guide/index.html`은 다섯 종류 규격을 한 번에 정리한 글(`tests/guide.test.mjs`가 `KINDS`와 같은지 확인해요), `mini/index.html`은 미니 시트 검수·분할 가이드예요. `margin/index.html`은 글씨 잘림·여백·다크모드 확인법 가이드예요(`tests/guide.test.mjs`가 확인해요). `animated/index.html`은 움직이는·움직이는 미니·큰 이모티콘 WebP 점검 가이드예요(규격 수치는 `KINDS`와 같아야 하고 `tests/animated.test.mjs`가 확인해요). `still/index.html`은 멈춰있는 이모티콘(360×360·32개·150KB PNG, 360px 시트) 가이드, `large/index.html`은 큰 이모티콘(세 가지 크기·16개·1MB) 가이드예요(`tests/guide.test.mjs`가 `KINDS`와 같은지 확인해요). `make/index.html`은 처음 만드는 사람을 위한 만들기 순서 7단계예요. 순서·심사 기간·이름 글자 수·아이콘 크기는 스튜디오 작가 안내서(`emoticonstudio.kakao.com/guide`)와 운영 원칙(`/guideline`)을 2026-12-27에 읽고 적었어요. 안내서가 바뀌면 이 페이지도 같이 고쳐요. 두 페이지의 예시 그림은 사진관 데모에서 뽑은 자체 제작 그림(`assets/samples/`, `assets/motion/v3/`)이에요.
-- `feed.xml`은 가이드 일곱 페이지(`/guide/`·`/mini/`·`/animated/`·`/margin/`·`/still/`·`/large/`·`/make/`)의 RSS 2.0 피드예요(네이버 서치어드바이저 RSS 제출용). 가이드를 추가·고치면 항목과 `pubDate`를 같이 고치고, `sitemap.xml`의 lastmod도 맞춰요.
+- `ogq/index.html`, `assets/ogq.js`, `assets/ogq.css`는 네이버 OGQ 스티커 전용 페이지예요. 크기가 다른 그림을 투명 여백을 자르고 740×640px 24개로 맞추며, 흰 테두리·단색 배경 지우기·24칸(6×4·4×6) 시트 나누기·메인(240×240)·탭(96×74) ZIP 받기와 제출 전 점검을 모두 브라우저 메모리에서만 처리해요. 아래에 OGQ 규격·반려 사유·AI 표시 규칙·카카오와의 차이·FAQ를 정리했어요(`tests/ogq.test.mjs`가 확인해요).
+- `feed.xml`은 가이드·OGQ 여덟 페이지(`/guide/`·`/mini/`·`/animated/`·`/margin/`·`/still/`·`/large/`·`/make/`·`/ogq/`)의 RSS 2.0 피드예요(네이버 서치어드바이저 RSS 제출용). 가이드를 추가·고치면 항목과 `pubDate`를 같이 고치고, `sitemap.xml`의 lastmod도 맞춰요.
 - `terms/index.html`은 이용약관, `privacy/index.html`은 개인정보 처리방침이에요(시행일 2026-12-01). 통계 항목을 바꾸면 이 둘과 아래 "익명 통계"를 함께 고쳐요.
 - `404.html`은 Cloudflare Pages에서 일치하는 경로가 없을 때 보여 주는 404 페이지예요. 가이드와 404는 `assets/guide.css`를 같이 쓰고 스크립트 없이 열려요.
 - `assets/motion/v3/`에는 사진관 친구들 8프레임 WebP 예시가 있어요(움직이는 미니 9개, 움직이는 9개, 큰 5개). 정지 그림과 동작의 원화는 `index.html`의 `drawFriend`와 `renderSample`에서 만들어요. 긴 캐시 때문에 그림을 교체할 때는 새 파일명을 `motionId`에 반영해요. 큰 1번은 `large-01-wag.webp`예요. 폴더 버전이 바뀌면 CSP 허용 경로도 같이 바꿔요.
@@ -45,7 +47,7 @@
 - `7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt`는 IndexNow(네이버·Bing 등에 새 주소를 바로 알리는 방식) 소유 확인 키예요. 지우지 마세요. 페이지를 추가·크게 바꾸면 `sitemap.xml`의 lastmod를 그날로 고치고, 배포 뒤 아래처럼 알려요(구글은 IndexNow를 쓰지 않아 서치콘솔 sitemap으로 알려요).
   ```bash
   for ep in https://searchadvisor.naver.com/indexnow https://api.indexnow.org/indexnow; do curl -s -o /dev/null -w "%{http_code} $ep
-" -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/","https://emoticonphoto.com/animated/","https://emoticonphoto.com/guide/","https://emoticonphoto.com/margin/","https://emoticonphoto.com/still/","https://emoticonphoto.com/large/","https://emoticonphoto.com/make/"]}'; done
+" -X POST "$ep" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"emoticonphoto.com","key":"7a8f3f1ff9dba6cfa4b8b25c5794a2f5","keyLocation":"https://emoticonphoto.com/7a8f3f1ff9dba6cfa4b8b25c5794a2f5.txt","urlList":["https://emoticonphoto.com/","https://emoticonphoto.com/mini/","https://emoticonphoto.com/animated/","https://emoticonphoto.com/guide/","https://emoticonphoto.com/margin/","https://emoticonphoto.com/still/","https://emoticonphoto.com/large/","https://emoticonphoto.com/make/","https://emoticonphoto.com/ogq/"]}'; done
   ```
 - `_redirects`는 사이트에 쓰지 않는 저장소 파일(문서, `tests/`, `docs/`, 설정 파일)이 공개 주소에서 열리지 않게 해요. 루트에 새 내부 파일을 추가하면 여기에도 추가해요.
 
@@ -77,12 +79,12 @@
 
 ## 익명 통계 (Umami Cloud)
 방문 수와 기능 사용 횟수만 익명으로 세요. 파일 이름, 이미지, 배경 사진, 크기·용량 숫자, 검사 결과는 보내지 않아요.
-- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo`, 홍보 링크는 허용된 `?from=` 값만 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리), `print`, `zip`(시트 낱장 ZIP 내려받기, 종류), `fix`(크기 맞춘 PNG 내려받기, 종류와 파일 개수 구간, 종류·구간별 첫 1회), `collage`(세트를 모은 그림 한 장 받기·공유, 종류, 종류별 첫 1회, 예시는 세지 않음), `share`(주소 복사), `guide`(사용법·종류별 안내·체크리스트 펼치기), `contact`(문의 링크 클릭), `filter`(검정 배경 또는 표시가 있는 칸만 켜기), `skin`(대화방 색 견본·밝기·직접 고르기·배경 사진 적용), `scene`(대화 상황 전환), `go`(안내 페이지에서 검사 화면으로 가는 링크 클릭, `page`는 `guide`·`make`·`mini`·`animated`·`margin`·`still`·`large`, 안내 페이지당 첫 1회) — `tab`·`zip`·`fix`·`collage`·`share`·`guide`·`contact`·`filter`·`skin`·`scene`은 페이지를 열 때마다 항목당 첫 1회만 보내요.
+- **보내는 것:** 방문 및 이벤트에는 페이지 경로(예시 링크는 `?demo`, 홍보 링크는 허용된 `?from=` 값만 포함), 호스트, 페이지 제목, 브라우저 언어, 화면 해상도가 포함돼요. 방문 외에 `upload`(종류, 파일 개수 구간 1·2-10·11-50·51+, 시트 여부, 종류 자동 전환 여부 — `/ogq/` 업로드는 `kind: 'ogq'`), `sample`(종류), `tab`(실제 크기·비슷한 짝 또는 테마 갤러리), `print`, `zip`(시트 낱장 ZIP 내려받기, 종류), `fix`(크기 맞춘 PNG 내려받기, 종류와 파일 개수 구간, 종류·구간별 첫 1회), `collage`(세트를 모은 그림 한 장 받기·공유, 종류, 종류별 첫 1회, 예시는 세지 않음), `share`(주소 복사), `guide`(사용법·종류별 안내·체크리스트 펼치기), `contact`(문의 링크 클릭), `filter`(검정 배경 또는 표시가 있는 칸만 켜기), `skin`(대화방 색 견본·밝기·직접 고르기·배경 사진 적용), `scene`(대화 상황 전환), `go`(안내·OGQ 페이지에서 검사 화면으로 가는 링크 클릭, `page`는 `guide`·`make`·`ogq`·`mini`·`animated`·`margin`·`still`·`large`, 페이지당 첫 1회) — `tab`·`zip`·`fix`·`collage`·`share`·`guide`·`contact`·`filter`·`skin`·`scene`은 페이지를 열 때마다 항목당 첫 1회만 보내요.
 - **안 보내는 경우:** 로컬이나 파일로 연 경우, 브라우저의 Do Not Track 또는 Global Privacy Control이 켜진 경우, 주소에 `?notrack`이 있는 경우, 자동화 브라우저(`navigator.webdriver`)이거나 User-Agent가 검색·미리보기 봇·헤드리스 브라우저인 경우(`BOT_UA`). 카카오톡·네이버·다음·스레드 앱 안 브라우저는 사람으로 세요(테스트로 확인)
 - **운영자 자기 방문 제외:** 주소 끝에 `?notrack`을 붙이면 그 주소로 연 페이지에서는 보내지 않아요.
 - 보내는 주소는 `https://gateway.umami.is/api/send` 하나예요. 외부 추적 스크립트는 넣지 않아요.
 - 요청에는 이 사이트의 Umami 사이트 ID(`website`, `x-umami-website-id` 헤더)와 호스트 헤더가 함께 가고, 쿠키는 보내지 않아요(`credentials: 'omit'`). 이벤트 값은 모두 고정 영어 코드(`mini`·`animmini`·`still`·`anim`·`large`, `look`·`themes`, `howto`·`spec`·`checklist`, `night`·`only_bad`, `preset`·`tone`·`color`·`photo`, `couple`·`group`·`work`)로 보내요.
-- **안내 페이지 통계:** `/guide/`·`/mini/`·`/animated/`·`/margin/`·`/still/`·`/large/`·`/make/`는 `assets/track.js`가 같은 규칙(호스트 제한·DNT·GPC·`?notrack`·webdriver·`BOT_UA`)으로 방문 1회와 `go` 1회만 보내요. 이 일곱 페이지의 CSP는 `script-src 'self'`, `connect-src https://gateway.umami.is`예요. `terms`·`privacy`·404는 세지 않아요.
+- **안내·OGQ 페이지 통계:** `/guide/`·`/mini/`·`/animated/`·`/margin/`·`/still/`·`/large/`·`/make/`·`/ogq/`는 `assets/track.js`가 같은 규칙(호스트 제한·DNT·GPC·`?notrack`·webdriver·`BOT_UA`)으로 방문 1회와 `go` 1회만 보내요. `/ogq/`는 실제 파일 업로드 시 `assets/ogq.js`가 허용된 `upload`(`kind: 'ogq'`, 파일 개수 구간, 시트 여부, `switched: false`)만 추가로 보내요. 이 페이지들의 CSP는 `script-src 'self'`, `connect-src https://gateway.umami.is`예요. `terms`·`privacy`·404는 세지 않아요.
 - **유입 사이트(referrer):** 다른 출처에서 왔을 때만 `document.referrer`의 출처(`https://example.com/`)만 `referrer`로 보내요. 경로와 검색어는 버려요. 같은 출처면 보내지 않아요.
 - **홍보 링크 출처 표시(`?from=`):** 정해진 값 `threads`·`blog`·`cafe`·`insta`·`x`·`kakao`·`band`·`qr`만 `url`에 `?from=값`으로 남겨요(대소문자는 소문자로 바꿔요). 다른 값과 다른 쿼리는 버리고 원래 쿼리 문자열은 보내지 않아요. 값을 늘릴 때는 `index.html`의 `FROM_OK`, `assets/track.js`, 이 목록, 테스트를 함께 고쳐요. 예시 링크:
   - `https://emoticonphoto.com/?from=threads`

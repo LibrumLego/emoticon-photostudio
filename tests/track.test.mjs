@@ -84,13 +84,16 @@ test('안내 페이지: / 로 시작하는 홈 링크도 go로 세고, 안내가
   assert.equal(m.sent.length, 1, '바깥 링크는 세지 않아요');
   m.click('/');
   assert.deepEqual(m.sent[1].body.payload.data, { page: 'make' });
+  const o = load({ pathname: '/ogq/' });
+  o.click('/');
+  assert.deepEqual(o.sent[1].body.payload.data, { page: 'ogq' });
   const b = load({ pathname: '/privacy/' });
   b.click('/');
   assert.equal(b.sent.length, 1);
 });
 
-test('안내 페이지 일곱 곳이 track.js를 불러오고 CSP가 script-src self·통계 주소만 열어요', () => {
-  for (const p of ['guide', 'make', 'mini', 'animated', 'margin', 'still', 'large']) {
+test('안내·OGQ 페이지 여덟 곳이 track.js를 불러오고 CSP가 script-src self·통계 주소만 열어요', () => {
+  for (const p of ['guide', 'make', 'ogq', 'mini', 'animated', 'margin', 'still', 'large']) {
     const t = readFileSync(`${root}${p}/index.html`, 'utf8');
     assert.equal(t.match(/<script src="\/assets\/track\.js\?v=[0-9a-f]{8}" defer><\/script>/g)?.length, 1, p);
     const csp = t.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://gateway.umami.is; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<title>네이버 OGQ 스티커 만들기: 740×640 크기 맞춤·흰 테두리·ZIP (비공식)</title>
+<meta name="description" content="OGQ 스티커 24개를 740×640px에 맞추고 흰 테두리, 메인(240×240)·탭(96×74)까지 ZIP으로 한 번에 만들어요. 서버 전송 없이 브라우저 안에서 처리해요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://emoticonphoto.com/ogq/">
+<link rel="alternate" type="application/rss+xml" title="이모티콘 사진관 가이드" href="https://emoticonphoto.com/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#107456">
+<link rel="stylesheet" href="/assets/guide.css?v=2102fd18">
+<link rel="stylesheet" href="/assets/ogq.css?v=1f7f47b5">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="이모티콘 사진관">
+<meta property="og:title" content="네이버 OGQ 스티커 만들기: 740×640 크기 맞춤·흰 테두리·ZIP (비공식)">
+<meta property="og:description" content="740×640 크기 맞춤, 흰 테두리, 메인·탭 이미지까지 ZIP으로 한 번에.">
+<meta property="og:url" content="https://emoticonphoto.com/ogq/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://emoticonphoto.com/assets/og/ogq.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="네이버 OGQ 스티커 740×640 크기 맞춤, 흰 테두리, 메인·탭 ZIP 정리 안내 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="네이버 OGQ 스티커 만들기: 740×640 크기 맞춤·흰 테두리·ZIP (비공식)">
+<meta name="twitter:description" content="740×640 크기 맞춤, 흰 테두리, 메인·탭 이미지까지 ZIP으로 한 번에.">
+<meta name="twitter:image" content="https://emoticonphoto.com/assets/og/ogq.png?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "네이버 OGQ 스티커 만들기: 740×640 크기 맞춤·흰 테두리·ZIP (비공식)",
+      "inLanguage": "ko",
+      "datePublished": "2027-01-02",
+      "dateModified": "2027-01-02",
+      "mainEntityOfPage": "https://emoticonphoto.com/ogq/",
+      "image": "https://emoticonphoto.com/assets/og/ogq.png?v=1",
+      "author": { "@type": "Organization", "name": "이모티콘 사진관", "url": "https://emoticonphoto.com/" },
+      "publisher": { "@type": "Organization", "name": "이모티콘 사진관", "url": "https://emoticonphoto.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://emoticonphoto.com/" },
+        { "@type": "ListItem", "position": 2, "name": "OGQ 스티커 만들기", "item": "https://emoticonphoto.com/ogq/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="ogq-veil" id="ogqVeil" aria-hidden="true">여기에 놓으면 바로 올려져요</div>
+<main class="card doc ogq-page">
+  <div class="ogq-top">
+    <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="">이모티콘 사진관</a>
+    <a class="ogq-home-link" href="/">카카오톡 이모티콘 검사기</a>
+  </div>
+  <p class="meta">네이버 OGQ 스티커 준비 · 네이버·OGQ와 관련 없는 비공식 개인 도구</p>
+  <h1>네이버 OGQ 스티커 만들기</h1>
+  <p>크기가 제각각인 그림을 올리면 투명 여백을 자르고 740×640px 스티커 24개에 되도록 크게 맞춰 줘요. 흰 테두리, 배경 지우기, 메인(240×240)·탭(96×74) 그림까지 ZIP 하나로 한 번에 받을 수 있어요.</p>
+
+  <section class="ogq-tool" aria-label="OGQ 스티커 크기 맞춤과 ZIP 도구">
+    <input type="file" id="ogqPicker" accept=".png,.webp,.jpg,.jpeg,image/png,image/webp,image/jpeg" multiple hidden>
+
+    <div class="ogq-drop" id="ogqDrop">
+      <div class="ogq-drop-acts">
+        <button type="button" class="ogq-btn ogq-btn-main" id="ogqPickBtn">내 그림 올리기</button>
+        <button type="button" class="ogq-btn ogq-btn-line" id="ogqDemoBtn">예시 24개로 써 보기</button>
+      </div>
+      <p class="ogq-drop-hint">PNG·WebP·JPG 여러 장을 한 번에 올리거나, 24칸 시트 한 장을 올릴 수 있어요.</p>
+      <p class="ogq-drop-privacy">그림과 파일 이름은 서버로 보내지 않고 이 브라우저 안에서만 처리해요. 탭을 닫으면 사라져요.</p>
+      <div class="ogq-inapp" id="ogqInApp" hidden></div>
+    </div>
+
+    <p class="ogq-err" id="ogqErr" role="alert" hidden></p>
+    <div class="ogq-sheet-bar" id="ogqSheetBar" hidden></div>
+
+    <div class="ogq-desk" id="ogqDesk" hidden>
+      <div class="ogq-bar">
+        <div class="ogq-toggles" role="group" aria-label="편집과 보기 옵션">
+          <span class="ogq-count-badge" id="ogqCountBadge">0 / 24개</span>
+          <button type="button" class="ogq-pill" id="ogqOutline" aria-pressed="false">흰 테두리</button>
+          <button type="button" class="ogq-pill" id="ogqCutout" aria-pressed="false">배경 지우기</button>
+          <button type="button" class="ogq-pill" id="ogqDark" aria-pressed="false">어두운 배경</button>
+        </div>
+        <div class="ogq-actions">
+          <button type="button" class="ogq-btn ogq-btn-line" id="ogqAddBtn">그림 더 올리기</button>
+          <button type="button" class="ogq-btn ogq-btn-line" id="ogqReplaceBtn">새로 올리기</button>
+          <button type="button" class="ogq-btn ogq-btn-ghost" id="ogqClearBtn">비우기</button>
+          <button type="button" class="ogq-btn ogq-btn-main" id="ogqZipBtn">ZIP 한 번에 받기</button>
+        </div>
+      </div>
+
+      <div class="ogq-inapp" id="ogqInAppDesk" hidden></div>
+      <p class="ogq-status" id="ogqStatus" role="status" hidden></p>
+
+      <div class="ogq-check-panel" aria-label="제출 전 점검">
+        <ul class="ogq-checks" id="ogqChecks"></ul>
+        <p class="ogq-similar-note" id="ogqSimilarNote" hidden></p>
+      </div>
+
+      <div class="ogq-meta-cards" id="ogqMetaCards">
+        <div class="ogq-meta-card">
+          <div class="ogq-meta-stage"><img id="ogqMainImg" width="240" height="240" alt="메인 이미지 미리보기"></div>
+          <div class="ogq-meta-info">
+            <span class="ogq-meta-title">메인 이미지 (main.png)</span>
+            <span class="ogq-meta-sub" id="ogqMainMeta">240×240px</span>
+            <label class="small" for="ogqMainSelect">메인에 쓸 그림</label>
+            <select class="ogq-select" id="ogqMainSelect"></select>
+          </div>
+        </div>
+        <div class="ogq-meta-card">
+          <div class="ogq-meta-stage"><img id="ogqTabImg" width="96" height="74" alt="탭 이미지 미리보기"></div>
+          <div class="ogq-meta-info">
+            <span class="ogq-meta-title">탭 이미지 (tab.png)</span>
+            <span class="ogq-meta-sub" id="ogqTabMeta">96×74px</span>
+            <label class="small" for="ogqTabSelect">탭에 쓸 그림</label>
+            <select class="ogq-select" id="ogqTabSelect"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ogq-grid" id="ogqGrid" aria-label="스티커 740×640 미리보기 목록"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="spec">
+    <h2 id="spec">네이버 OGQ 스티커 규격 한눈에 보기</h2>
+    <p>멈춰있는 스티커(PNG) 기준이에요. 움직이는 스티커(GIF)는 이 도구에서 아직 지원하지 않아요.</p>
+    <table class="info wide">
+      <thead>
+        <tr><th scope="col">구분</th><th scope="col">개수</th><th scope="col">크기(px)</th><th scope="col">형식·배경</th><th scope="col">용량·해상도</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">스티커 이미지</th><td data-label="개수">24개</td><td data-label="크기(px)">740×640</td><td data-label="형식·배경">PNG, 투명 배경, RGB</td><td data-label="용량·해상도">각 1MB 이하, 72dpi 이상</td></tr>
+        <tr><th scope="row">메인 이미지</th><td data-label="개수">1개</td><td data-label="크기(px)">240×240</td><td data-label="형식·배경">PNG, 투명 배경, RGB</td><td data-label="용량·해상도">1MB 이하, 72dpi 이상</td></tr>
+        <tr><th scope="row">탭 이미지</th><td data-label="개수">1개</td><td data-label="크기(px)">96×74</td><td data-label="형식·배경">PNG, 투명 배경, RGB</td><td data-label="용량·해상도">1MB 이하, 72dpi 이상</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>여백과 크기.</strong> 빈 여백을 줄이고 740×640px 안에 되도록 크게 채우는 것이 좋아요.</li>
+      <li><strong>흰 테두리.</strong> 어두운 화면에서도 캐릭터와 글자가 묻히지 않게 흰 테두리를 넣으면 좋아요.</li>
+      <li><strong>금지 항목.</strong> 서명·닉네임·광고 문구·URL·QR 코드는 그림 안에 넣지 마세요.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="reject">
+    <h2 id="reject">자주 반려되는 이유</h2>
+    <ul>
+      <li><strong>같은·비슷한 내용 반복.</strong> 24개 안에 표정이나 구도가 거의 같은 스티커가 여러 개 들어가면 반려될 수 있어요.</li>
+      <li><strong>흰 테두리 없음.</strong> 어두운 배경에서 선이나 어두운 글자가 안 보이면 반려 사유가 돼요. 위 「어두운 배경」으로 먼저 확인해 보세요.</li>
+      <li><strong>투명하지 않은 배경.</strong> 흰색이나 단색 네모 배경이 그대로 남아 있으면 반려돼요.</li>
+      <li><strong>낮은 완성도와 오타.</strong> 거친 마감, 읽히지 않는 작은 글자, 오타, 서명·닉네임·URL·QR 포함도 반려 대상이에요.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="steps">
+    <h2 id="steps">OGQ 스티커 만드는 순서</h2>
+    <ol>
+      <li><strong>스티커 24개 준비.</strong> 직접 그리거나 생성형 AI를 활용해 서로 다른 상황의 그림 24개를 만들어요.</li>
+      <li><strong>크기·테두리 정리.</strong> 위 도구에 그림을 올려 740×640px에 맞추고, 필요하면 「배경 지우기」와 「흰 테두리」를 켜요.</li>
+      <li><strong>메인·탭 고르고 점검.</strong> 메인(240×240)·탭(96×74)에 쓸 그림을 고르고, 24개·1MB 이하·투명 배경·비슷한 그림을 확인한 뒤 ZIP으로 받아요.</li>
+      <li><strong>스튜디오에 등록.</strong> <a href="https://creators.ogq.me/" rel="noopener">OGQ 크리에이터 스튜디오</a>에 압축을 푼 <code>main.png</code>, <code>tab.png</code>, <code>01.png</code>~<code>24.png</code>를 올리고 AI 활용 여부를 선택해요.</li>
+      <li><strong>심사 기다리기.</strong> 심사는 영업일 기준 15일 이내, 반려 후 재심사는 5~7일 정도 걸려요.</li>
+    </ol>
+  </section>
+
+  <section class="ogq-before" aria-labelledby="ai-rule">
+    <h2 id="ai-rule">생성형 AI 그림 표시 규칙</h2>
+    <p>네이버 OGQ 마켓은 생성형 AI로 만든 스티커도 심사를 받아요. 등록할 때 아래 세 가지 중 하나를 사실대로 골라야 해요. 사실과 다르게 표시하면 반려될 수 있어요.</p>
+    <ul>
+      <li><strong>AI 미사용:</strong> 생성형 AI를 쓰지 않고 직접 만든 스티커예요.</li>
+      <li><strong>AI 일부 활용:</strong> 일부 과정에 AI를 썼을 때 선택해요 (수익 배분 −10%p).</li>
+      <li><strong>AI 전부 생성:</strong> 이미지 전체를 AI로 만들었을 때 선택해요 (수익 배분 −30%p).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="diff">
+    <h2 id="diff">카카오톡 이모티콘과 다른 점</h2>
+    <table class="info wide">
+      <thead>
+        <tr><th scope="col">항목</th><th scope="col">네이버 OGQ (멈춤)</th><th scope="col">카카오톡 (멈춰있는 기준)</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">스티커 개수·크기</th><td data-label="네이버 OGQ (멈춤)">24개 · 740×640px (+ 메인·탭)</td><td data-label="카카오톡 (멈춰있는 기준)">32개 · 360×360px (미니 42개 등)</td></tr>
+        <tr><th scope="row">한 장 용량</th><td data-label="네이버 OGQ (멈춤)">1MB 이하</td><td data-label="카카오톡 (멈춰있는 기준)">150KB 이하 (종류마다 다름)</td></tr>
+        <tr><th scope="row">생성형 AI</th><td data-label="네이버 OGQ (멈춤)">표시 후 접수 가능</td><td data-label="카카오톡 (멈춰있는 기준)">현재 제안 제한</td></tr>
+        <tr><th scope="row">심사 기간</th><td data-label="네이버 OGQ (멈춤)">영업일 15일 이내 (재심사 5~7일)</td><td data-label="카카오톡 (멈춰있는 기준)">보통 2~4주</td></tr>
+      </tbody>
+    </table>
+    <p>카카오톡 이모티콘을 준비한다면 <a href="/">카카오톡 규격 검사기</a>와 <a href="/make/">이모티콘 만들기 7단계 순서</a>를 참고해 주세요.</p>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">자주 묻는 질문</h2>
+    <h3>올린 그림은 서버로 전송되나요?</h3>
+    <p>아니요. 크기 맞추기, 배경 지우기, 흰 테두리, ZIP 만들기까지 모두 이 브라우저 메모리 안에서만 처리해요. 파일 이름과 그림은 서버로 보내지 않고 탭을 닫으면 사라져요.</p>
+    <h3>크기가 제각각인 그림을 올려도 되나요?</h3>
+    <p>네. 각 그림의 투명 여백을 먼저 자른 뒤 740×640px 안에 비율을 지켜 되도록 크게 맞춰요. 작은 원본을 크게 키워서 흐려질 수 있는 그림은 「확대」 참고 표시로 알려 드려요.</p>
+    <h3>배경이 흰색인 그림도 투명하게 만들 수 있나요?</h3>
+    <p>단색 배경이라면 위 「배경 지우기」 버튼을 켜 보세요. 바깥 가장자리부터 이어진 배경 색을 투명하게 지워요. 배경이 복잡하거나 캐릭터 안쪽과 색이 같으면 그림 편집 앱에서 직접 지우는 편이 깔끔해요.</p>
+    <h3>큰 그림 한 장에 24개를 그려 뒀어요. 나눌 수 있나요?</h3>
+    <p>네. 6×4나 4×6으로 배치한 큰 그림 한 장을 올리면 위쪽 막대에서 6×4(24칸) 또는 4×6(24칸)으로 바로 나눌 수 있어요.</p>
+    <h3>움직이는 OGQ 스티커(GIF)도 만들 수 있나요?</h3>
+    <p>지금은 멈춘 PNG 스티커만 지원해요. 움직이는 GIF 스티커는 지원하지 않아요.</p>
+    <h3>네이버 앱·카카오톡 안에서 ZIP 저장이 안 돼요</h3>
+    <p>앱 안에 뜬 브라우저에서는 브라우저가 만든 ZIP 파일 저장이 막히는 경우가 많아요. 크롬이나 사파리에서 이 주소를 열어 받아 주세요.</p>
+  </section>
+
+  <div class="page-note">
+    <p>규격과 심사 안내는 OGQ 크리에이터 스튜디오가 공개한 <a href="https://sixth-maple-b6a.notion.site/e5ad43730a0d82fc91fd8177ae0536a5" rel="noopener">스티커 가이드</a>(가이드 날짜 2026-09-08)와 <a href="https://sixth-maple-b6a.notion.site/OGQ-4ebd43730a0d82a69fd9811d7486cdcd" rel="noopener">OGQ 크리에이터 전체 가이드</a>를 바탕으로 정리했어요. 바뀔 수 있으니 등록 전에 <a href="https://creators.ogq.me/" rel="noopener">OGQ 크리에이터 스튜디오</a>에서 한 번 더 확인해 주세요.</p>
+    <p>이 페이지는 네이버·OGQ와 관련 없는 비공식 개인 도구이며 공식 검수가 아니에요. 확인일 2027-01-02, 글 작성 2027-01-02</p>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="foot-card">
+    <div class="foot-about">
+      <p class="foot-note">© 2026–2027 이모티콘 사진관 · 네이버·OGQ·카카오와 관련 없는 개인 도구예요. 카카오톡은 (주)카카오의 상표예요.</p>
+    </div>
+    <nav class="foot-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보 처리방침</a>
+      <a href="/make/">만들기 순서</a>
+      <a href="/ogq/">OGQ 스티커</a>
+      <a href="/mini/">미니 가이드</a>
+      <a href="/guide/">규격 정리</a>
+      <a href="/#feedback">피드백</a>
+      <!--email_off--><a href="mailto:hello@emoticonphoto.com?subject=%5B%EC%9D%B4%EB%AA%A8%ED%8B%B0%EC%BD%98%20%EC%82%AC%EC%A7%84%EA%B4%80%5D%20%EC%9D%98%EA%B2%AC%C2%B7%EB%AC%B8%EC%9D%98">메일 문의</a><!--/email_off-->
+      <a href="https://github.com/LibrumLego/emoticon-photostudio" rel="noopener">소스 코드</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/ogq.js?v=b7a024c3" defer></script>
+<script src="/assets/track.js?v=3f1624f3" defer></script>
+</body>
+</html>

@@ -71,7 +71,7 @@ test('실행 스크립트는 같은 출처 track.js뿐이고 외부 출처가 �
 });
 
 test('JSON-LD가 파싱되고 Article·BreadcrumbList만 있어요 (FAQPage 없음)', () => {
-  for (const [p, url] of [['guide/index.html', 'guide'], ['mini/index.html', 'mini'], ['animated/index.html', 'animated'], ['margin/index.html', 'margin'], ['still/index.html', 'still'], ['large/index.html', 'large'], ['make/index.html', 'make']]) {
+  for (const [p, url] of [['guide/index.html', 'guide'], ['mini/index.html', 'mini'], ['animated/index.html', 'animated'], ['margin/index.html', 'margin'], ['still/index.html', 'still'], ['large/index.html', 'large'], ['make/index.html', 'make'], ['ogq/index.html', 'ogq']]) {
     const html = read(p);
     const blocks = ldBlocks(html);
     assert.equal(blocks.length, 1, p);
@@ -80,7 +80,7 @@ test('JSON-LD가 파싱되고 Article·BreadcrumbList만 있어요 (FAQPage 없�
     assert.ok(!/FAQPage/.test(html), `${p} FAQPage 금지`);
     const [a, b] = blocks[0]['@graph'];
     assert.equal(a.inLanguage, 'ko');
-    assert.equal(a.datePublished, { margin: '2026-12-12', still: '2026-12-20', large: '2026-12-20', make: '2026-12-27' }[url] || '2026-12-11');
+    assert.equal(a.datePublished, { margin: '2026-12-12', still: '2026-12-20', large: '2026-12-20', make: '2026-12-27', ogq: '2027-01-02' }[url] || '2026-12-11');
     assert.ok(a.dateModified >= a.datePublished);
     assert.equal(a.publisher['@type'], 'Organization');
     assert.equal(a.publisher.name, '이모티콘 사진관');
@@ -115,11 +115,11 @@ test('feed.xml이 RSS 2.0이고 항목 주소가 sitemap에 있어요', () => {
   }
   assert.deepEqual(stack, []);
   const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
-  assert.equal(items.length, 7);
+  assert.equal(items.length, 8);
   const sitemap = read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const links = items.map(i => i.match(/<link>([^<]+)<\/link>/)[1]);
-  assert.deepEqual(links, ['https://emoticonphoto.com/guide/', 'https://emoticonphoto.com/mini/', 'https://emoticonphoto.com/animated/', 'https://emoticonphoto.com/margin/', 'https://emoticonphoto.com/still/', 'https://emoticonphoto.com/large/', 'https://emoticonphoto.com/make/']);
+  assert.deepEqual(links, ['https://emoticonphoto.com/guide/', 'https://emoticonphoto.com/mini/', 'https://emoticonphoto.com/animated/', 'https://emoticonphoto.com/margin/', 'https://emoticonphoto.com/still/', 'https://emoticonphoto.com/large/', 'https://emoticonphoto.com/make/', 'https://emoticonphoto.com/ogq/']);
   for (const [i, it] of items.entries()) {
     assert.ok(locs.includes(links[i]), links[i]);
     assert.ok(it.includes(`<guid isPermaLink="true">${links[i]}</guid>`));
@@ -135,10 +135,10 @@ test('feed.xml이 RSS 2.0이고 항목 주소가 sitemap에 있어요', () => {
   assert.equal(redirects.some(f => f === '/feed.xml' || f === '/guide' || f === '/guide/*' || f === '/guide/'), false, '_redirects가 막지 않아요');
 });
 
-test('모든 페이지 footer에 /guide/와 /make/ 링크가 있어요', () => {
-  for (const p of ['index.html', 'terms/index.html', 'privacy/index.html', '404.html', ...['guide', 'make', 'mini', 'animated', 'margin', 'still', 'large'].map(d => d + '/index.html')]) {
+test('모든 페이지 footer에 /guide/, /make/, /ogq/ 링크가 있어요', () => {
+  for (const p of ['index.html', 'terms/index.html', 'privacy/index.html', '404.html', ...['guide', 'make', 'ogq', 'mini', 'animated', 'margin', 'still', 'large'].map(d => d + '/index.html')]) {
     const foot = read(p).slice(read(p).indexOf('<footer'));
-    assert.ok(foot.includes('<a href="/guide/">규격 정리</a>') && foot.includes('<a href="/make/">만들기 순서</a>'), p);
+    assert.ok(foot.includes('<a href="/guide/">규격 정리</a>') && foot.includes('<a href="/make/">만들기 순서</a>') && foot.includes('<a href="/ogq/">OGQ 스티커</a>'), p);
   }
 });
 
@@ -285,7 +285,7 @@ test('홈과 다른 안내 페이지가 만들기 순서로 이어져요', () =>
   }
   assert.ok(read('sitemap.xml').includes('<loc>https://emoticonphoto.com/make/</loc>'));
   assert.ok(read('README.md').includes('"https://emoticonphoto.com/make/"'), 'IndexNow 주소 목록');
-  assert.ok(read('privacy/index.html').includes('/make/, /mini/'), '방침의 안내 페이지 목록');
+  assert.ok(read('privacy/index.html').includes('/make/, /ogq/, /mini/'), '방침의 안내 페이지 목록');
 });
 
 test('홈 규격표·규격 정리·움직이는 가이드가 새 가이드로 이어져요', () => {
